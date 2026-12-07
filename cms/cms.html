@@ -175,14 +175,47 @@ function pCopy(p){
    return `<label class="cw"><input type="checkbox" data-cw="${c.id}" ${on?'checked':''}><span><b>${c.name}</b><br><span class="muted">${c.note}</span></span>
    <span class="st">${written?(on?'<span class="pill">In A/B test</span>':'<span class="muted">Written · paused</span>'):(on?'<span class="pill demo">Queued for pipeline</span>':'<span class="muted">Not written</span>')}</span></label>`}).join('')}
   </div>${Object.entries(p.variants).map(([v,c])=>`<div class="variant"><span class="muted">${config.copywriters.find(x=>x.id===v)?.name}</span><h4>${c.headline}</h4><p class="muted" style="margin:0 0 8px">${c.subhead}</p>
-   <a class="lnk" target="_blank" href="products/${p.slug}/index.html?v=${v}">Preview this version ↗</a> · <a class="lnk" target="_blank" href="https://github.com/bigbirdvc/cmsdemo/blob/main/products/${p.slug}/copy.md">copy.md</a></div>`).join('')}`}
+   <a class="lnk" target="_blank" href="products/${p.slug}/index.html?v=${v}">Preview this version ↗</a> · <a class="lnk" target="_blank" href="https://github.com/bigbirdvc/cmsdemo/blob/main/products/${p.slug}/copy.md">copy.md</a>
+   ${p.template?` · <a class="lnk" href="#" data-secedit="${v}">${state.secEdit===v?'Close sections':'Edit sections ('+secList(p,v).length+')'}</a>`:''}
+   ${state.secEdit===v?secEditor(p,v):''}</div>`).join('')}`}
+/* ---------- long-copy sections editor (template pages) ---------- */
+const SEC_TYPES={prose:'Prose (paragraphs)',panel:'Panel (titled points)',list:'Sparkle list',chapters:'Numbered chapters',twoCol:'Two columns (for / not for)',reviews:'Reviews (real only)',price:'Price + inline buy link',faq:'FAQ'};
+const secList=(p,v)=>JSON.parse(JSON.stringify(ov.products[p.slug]?.sections?.[v]||p.variants[v].sections||[]));
+const lines=a=>(a||[]).join('\n'), pairs=(a,k1,k2)=>(a||[]).map(i=>i[k1]+' | '+i[k2]).join('\n');
+const unlines=t=>t.split('\n').map(s=>s.trim()).filter(Boolean), unpairs=(t,k1,k2)=>unlines(t).map(l=>{const i=l.indexOf('|');return i<0?{[k1]:l,[k2]:''}:{[k1]:l.slice(0,i).trim(),[k2]:l.slice(i+1).trim()}});
+function secFields(s,i){const ta=(k,val,ph,rows=4)=>`<label class="muted" style="display:block;margin-top:8px">${ph}<textarea data-sf="${i}.${k}" rows="${rows}" style="width:100%">${esc(val)}</textarea></label>`, inp=(k,val,ph)=>`<label class="muted" style="display:block;margin-top:8px">${ph}<input data-sf="${i}.${k}" value="${esc(val)}" style="width:100%"></label>`;
+  switch(s.type){
+   case 'prose': return ta('paras',(s.paras||[]).join('\n\n'),'Paragraphs (blank line between)',6)+`<label class="muted"><input type="checkbox" data-sf="${i}.dropcap" ${s.dropcap?'checked':''}> Drop cap on first paragraph</label>`;
+   case 'panel': case 'chapters': return ta('items',pairs(s.items,'title','text'),'One per line: Title | Text');
+   case 'list': return inp('intro',s.intro,'Intro')+ta('items',lines(s.items),'Items, one per line')+inp('outro',s.outro,'Outro');
+   case 'twoCol': return inp('left.title',s.left?.title,'Left title')+ta('left.items',lines(s.left?.items),'Left items, one per line',3)+inp('right.title',s.right?.title,'Right title')+ta('right.items',lines(s.right?.items),'Right items, one per line',3);
+   case 'reviews': return ta('items',lines(s.items),'Real reviews only, one per line (empty = 3 placeholder slots)',3);
+   case 'price': return ta('paras',(s.paras||[]).join('\n\n'),'Paragraphs (blank line between)',3)+ta('items',lines(s.items),'What they get, one per line',3);
+   case 'faq': return ta('items',pairs(s.items,'q','a'),'One per line: Question | Answer',6);}
+  return ''}
+function secEditor(p,v){const L=state.secDraft||(state.secDraft=secList(p,v));
+  return `<div style="margin-top:12px">${L.map((s,i)=>`<div class="variant" style="background:rgba(0,0,0,.02)">
+   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${i+1}.</b><select data-sf="${i}.type">${Object.entries(SEC_TYPES).map(([k,n])=>`<option value="${k}" ${s.type===k?'selected':''}>${n}</option>`).join('')}</select>
+   <span style="flex:1"></span><button class="btn sec sm" data-smv="${i},-1" ${i?'':'disabled'}>↑</button><button class="btn sec sm" data-smv="${i},1" ${i<L.length-1?'':'disabled'}>↓</button><button class="btn sec sm" data-srm="${i}">Remove</button></div>
+   ${'<div style="display:grid;grid-template-columns:1fr 2fr;gap:8px">'}<label class="muted">Kicker<input data-sf="${i}.kicker" value="${esc(s.kicker)}" style="width:100%"></label><label class="muted">Heading<input data-sf="${i}.heading" value="${esc(s.heading)}" style="width:100%"></label></div>
+   ${secFields(s,i)}</div>`).join('')}
+   <p class="muted">The hero stays first and the buy section stays last. With no sections, the page uses the short layout.</p>
+   <button class="btn sec sm" id="sadd">+ Add section</button> <button class="btn sm" id="ssave">Save sections</button> <button class="btn sec sm" id="scopy">Copy for Claude</button> <button class="btn sec sm" id="sreset">Reset to written version</button></div>`}
+function secCollect(){const L=state.secDraft;
+  document.querySelectorAll('[data-sf]').forEach(e=>{const [i,...path]=e.dataset.sf.split('.'), s=L[+i], k=path.join('.');
+   if(k==='type') return; const val=e.type==='checkbox'?e.checked:e.value;
+   if(k==='dropcap') s.dropcap=val;
+   else if(k==='paras') s.paras=val.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+   else if(k==='items') s.items=s.type==='panel'||s.type==='chapters'?unpairs(val,'title','text'):s.type==='faq'?unpairs(val,'q','a'):unlines(val);
+   else if(path.length===2){s[path[0]]=s[path[0]]||{}; s[path[0]][path[1]]=path[1]==='items'?unlines(val):val}
+   else s[k]=val;})}
 /* ---------- emails ---------- */
 const eStore=()=>store.get('cms_emails',{});
 function seq(slug,seg){const o=eStore()[slug]?.[seg]; return (o||emails[slug][seg]).slice().sort((a,b)=>a.day-b.day)}
 function setSeq(slug,seg,list){const all=eStore(); all[slug]=all[slug]||{}; all[slug][seg]=list; store.set('cms_emails',all)}
 const sentLog=()=>store.get('cms_sent',[]);
 function emailStats(id){let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return {open:.32+(h%140)/1000,click:.03+(h%50)/1000}}
-const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function pEmails(p){
   const segName={free:'Free signups',buyer:'Buyers'}, list=seq(p.slug,state.seg), es=stats.products[p.slug].email;
   const audience=state.seg==='free'?Math.round(es.list_size*.7):Math.round(es.list_size*.3);
@@ -278,6 +311,15 @@ function bind(){
     const ticked=[...document.querySelectorAll('[data-cw]:checked')].map(x=>x.dataset.cw);
     if(!ticked.some(id=>p.variants[id])){c.checked=true;toast('Keep at least one written version live');return}
     o.activeVariants=ticked.filter(id=>p.variants[id]); o.queued=ticked.filter(id=>!p.variants[id]); save(); render()});
+  document.querySelectorAll('[data-secedit]').forEach(a=>a.onclick=e=>{e.preventDefault();state.secEdit=state.secEdit===a.dataset.secedit?null:a.dataset.secedit;state.secDraft=null;render()});
+  if(state.secEdit&&$('#ssave')){const p=P(state.product),v=state.secEdit,L=state.secDraft;
+    document.querySelectorAll('select[data-sf]').forEach(s=>s.onchange=()=>{secCollect();L[+s.dataset.sf.split('.')[0]].type=s.value;render()});
+    document.querySelectorAll('[data-smv]').forEach(b=>b.onclick=()=>{secCollect();const [i,d]=b.dataset.smv.split(',').map(Number);[L[i],L[i+d]]=[L[i+d],L[i]];render()});
+    document.querySelectorAll('[data-srm]').forEach(b=>b.onclick=()=>{secCollect();L.splice(+b.dataset.srm,1);render()});
+    $('#sadd').onclick=()=>{secCollect();L.push({type:'prose',kicker:'',heading:'New section',paras:[]});render()};
+    $('#ssave').onclick=()=>{secCollect();const o=ov.products[p.slug]=ov.products[p.slug]||{};o.sections=o.sections||{};o.sections[v]=JSON.parse(JSON.stringify(L));save()};
+    $('#scopy').onclick=()=>{secCollect();copyText(`Update the "sections" for ${p.name}, copy variant "${v}", in bigbirdvc/cmsdemo data/products.json to:\n`+JSON.stringify(L,null,1),'Sections copied — paste them in a Claude chat')};
+    $('#sreset').onclick=()=>{const o=ov.products[p.slug]||{};if(o.sections)delete o.sections[v];state.secDraft=null;save();render()};}
   const sd=$('#savedesign'); if(sd){
     const collect=()=>{const p=P(state.product), o=ov.products[p.slug]=ov.products[p.slug]||{}; o.palette={};
       document.querySelectorAll('[data-col]').forEach(i=>o.palette[i.dataset.col]=i.value); o.scroller=$('#scroller').value;
@@ -287,7 +329,7 @@ function bind(){
   }
   const sf=$('#saveflow'); if(sf) sf.onclick=()=>{ov.flow={...(ov.flow||{}),frontPrice:+$('#fp').value,upsellPrice:+$('#upp').value,buyLabel:$('#bl').value};save()};
 }
-function open(slug){state.view='product';state.product=slug;state.tab='stats';render()}
+function open(slug){state.secEdit=null;state.secDraft=null;state.view='product';state.product=slug;state.tab='stats';render()}
 $('#plist').innerHTML=products.map(p=>`<button class="nav" data-p="${p.slug}"><span class="dot" style="background:${theme(p).palette.accent}"></span>${p.name}</button>`).join('');
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>open(b.dataset.p));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{state.view=b.dataset.go;render()});

@@ -26,6 +26,8 @@ for p in products:
         name = next(x["name"] for x in config["copywriters"] if x["id"] == v)
         md += [f"\n## Variant: {v} (style of {name})\n", f"**Eyebrow:** {c['eyebrow']}\n", f"# {c['headline']}\n", f"*{c['subhead']}*\n",
                *[para + "\n" for para in c["body"]], *[f"- {b}" for b in c["bullets"]], f"\n**Close:** {c['close']}\n"]
+        for i, s in enumerate(c.get("sections", []), 1):
+            md += [f"\n### Section {i} · {s['type']} — {s.get('kicker','')} / {s.get('heading','')}\n", "```json", json.dumps({k: v for k, v in s.items() if k not in ('type','kicker','heading')}, indent=1, ensure_ascii=False), "```"]
     md += ["\n## Exit popup\n", f"**{p['popup']['headline']}** — {p['popup']['body']}\n", "\n## Upsell\n", f"**{p['upsell']['headline']}** — {p['upsell']['body']}\n", *[f"- {b}" for b in p["upsell"]["bullets"]]]
     (out/"copy.md").write_text("\n".join(md))
     print("built", p["slug"])

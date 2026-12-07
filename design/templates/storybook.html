@@ -234,6 +234,23 @@ details p{margin:0 0 14px}
  document.querySelectorAll('[data-f]').forEach(e=>e.textContent=f[e.dataset.f]);
  document.getElementById('body').innerHTML=c.body.map(p=>`<p>${h(p)}</p>`).join('');
  document.getElementById('bullets').innerHTML=c.bullets.map(b=>`<li>${h(b)}</li>`).join('');
+
+ const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+ const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+ const R={
+  prose:s=>(s.paras||[]).map((p,i)=>`<p${i===0&&s.dropcap?' class="drop"':''}>${esc(p)}</p>`).join(''),
+  panel:s=>`<div class="glass">${(s.items||[]).map(i=>`<h3>${esc(i.title)}</h3><p>${esc(i.text)}</p>`).join('')}</div>`,
+  list:s=>(s.intro?`<p>${esc(s.intro)}</p>`:'')+`<ul class="sparkle-list">${li(s.items)}</ul>`+(s.outro?`<p>${esc(s.outro)}</p>`:''),
+  chapters:s=>`<ol class="chapters">${(s.items||[]).map(i=>`<li><b>${esc(i.title)}</b><span>${esc(i.text)}</span></li>`).join('')}</ol>`,
+  twoCol:s=>`<div class="two">${[s.left,s.right].map(c=>`<div class="glass"><h3>${esc(c?.title)}</h3><ul class="sparkle-list">${li(c?.items)}</ul></div>`).join('')}</div>`,
+  reviews:s=>`<div class="slots">${(s.items&&s.items.length?s.items.map(r=>`<div class="slot" style="font-style:normal;color:var(--ink2)">${esc(r)}</div>`):[1,2,3].map(()=>`<div class="slot">A real reader review goes here.</div>`)).join('')}</div>`,
+  price:s=>(s.paras||[]).map(p=>`<p>${esc(p)}</p>`).join('')+`<ul class="sparkle-list">${li(s.items)}</ul><a class="inline-cta" href="#buy">${esc(S.buyLabel)} ✦</a>`,
+  faq:s=>(s.items||[]).map(i=>`<details><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join('')};
+ if(Array.isArray(c.sections)&&c.sections.length){
+  ['p2','p3'].forEach(id=>document.getElementById(id).remove());
+  document.getElementById('buy').insertAdjacentHTML('beforebegin',c.sections.filter(s=>R[s.type]).map((s,i)=>
+   `<section class="page" id="s${i+1}">${s.kicker?`<p class="kicker">${esc(s.kicker)}</p>`:''}${s.heading?`<h2>${esc(s.heading)}</h2>`:''}${R[s.type](s)}</section>`).join(''));
+ }
  document.getElementById('buyBtn').addEventListener('click',()=>S.buy());
  if(S.banner)document.getElementById('p1').insertAdjacentHTML('afterbegin',S.banner);}}
 </script>

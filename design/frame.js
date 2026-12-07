@@ -47,7 +47,7 @@ const main = document.querySelector('main');
 if (page==='sales'){
   let v = qs.get('v'); if(!P.variants[v]){ v = store.get('variant_'+P.slug,null); if(!active.includes(v)){ v = active[Math.floor(Math.random()*active.length)]||Object.keys(P.variants)[0]; } }
   store.set('variant_'+P.slug, v);
-  const c = P.variants[v];
+  const c = {...P.variants[v]}; if (pov.sections && pov.sections[v]) c.sections = pov.sections[v];
   const fromGift = qs.get('from')==='gift';
   if (tpl){
     window.FRAME_SALES = {product:P, variant:v, copy:c, buyLabel:buyLabel(C.flow.frontPrice),
