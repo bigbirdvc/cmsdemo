@@ -234,9 +234,9 @@ function pDesign(p,t){
   return `<div class="grid2"><div>
   <div class="card"><h3>Uses the core frame</h3><p class="muted" style="margin:0">Frame, headline, Buy button and scroller positions are shared by every product. <a class="lnk" href="#" data-go2="design-core">See the core rules →</a></p></div>
   <div class="card"><h3>Colours</h3><div class="sw">${Object.entries(t.palette).map(([k,v])=>`<label><input type="color" data-col="${k}" value="${v}">${names[k]}</label>`).join('')}</div></div>
-  <div class="card"><h3>Scroller (follows the reader down the page)</h3><select id="scroller">${[['sun-system','Sun & star system'],['tape-measure','Tape measure']].map(([v,n])=>`<option value="${v}" ${t.scroller===v?'selected':''}>${n}</option>`).join('')}</select>
+  <div class="card"><h3>Scroller (follows the reader down the page)</h3><select id="scroller">${DATA.design.scrollers.map(v=>[v,v.replace(/-/g,' ').replace(/^./,x=>x.toUpperCase())]).map(([v,n])=>`<option value="${v}" ${t.scroller===v?'selected':''}>${n}</option>`).join('')}</select>
    <p class="muted" style="margin-bottom:0">Add more scrollers in <code>design/frame.js → scroller()</code>.</p></div>
-  <div class="card"><h3>Motifs</h3><div class="sw">${['candle','seal','scroll','tape','apple','water'].map(m=>`<label><input type="checkbox" style="width:18px;height:18px" data-motif="${m}" ${t.motifs.includes(m)?'checked':''}>${m}</label>`).join('')}</div></div>
+  <div class="card"><h3>Motifs</h3><div class="sw">${DATA.design.motifs.map(m=>`<label><input type="checkbox" style="width:18px;height:18px" data-motif="${m}" ${t.motifs.includes(m)?'checked':''}>${m}</label>`).join('')}</div></div>
   <button class="btn" id="savedesign">Save design</button> <button class="btn sec" id="resetdesign">Reset to default</button>
   </div><div><iframe id="prev" src="products/${p.slug}/index.html"></iframe></div></div>`}
 function pFlow(p){const f=flow(), ft=ov.products[p.slug]?.flowType||f.type;

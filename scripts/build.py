@@ -27,5 +27,13 @@ for p in products:
     (out/"copy.md").write_text("\n".join(md))
     print("built", p["slug"])
 
-cms = (ROOT/"cms/cms.html").read_text().replace("/*__DATA__*/null", json.dumps({"products": products, "config": config, "stats": stats, "emails": emails}))
+import re
+fj = (ROOT/"design/frame.js").read_text()
+motif_src = fj[fj.index("function motif("):fj.index("function scroller(")]
+design = {"motifs": re.findall(r"^\s*,?(\w+):`", motif_src, re.M),
+          "scrollers": sorted(set(re.findall(r"kind===\'([\w-]+)\'", fj[fj.index("function scroller("):])))}
+for p in products:  # every product's own theme must exist in frame.js
+    t = p["theme"]; bad = [m for m in t["motifs"] if m not in design["motifs"]] + ([t["scroller"]] if t["scroller"] not in design["scrollers"] else [])
+    if bad: print("  WARNING:", p["slug"], "uses undefined motif/scroller:", bad)
+cms = (ROOT/"cms/cms.html").read_text().replace("/*__DATA__*/null", json.dumps({"products": products, "config": config, "stats": stats, "emails": emails, "design": design}))
 (ROOT/"index.html").write_text(cms); print("built CMS -> index.html")
