@@ -40,7 +40,13 @@ def main():
         r = seeded(p["slug"], "email")
         email = {"list_size": r.randint(1800, 2600), "open_rate": round(r.uniform(.34, .46), 3), "click_rate": round(r.uniform(.04, .08), 3),
                  "unsub_rate": round(r.uniform(.002, .006), 4), "delivery_emails_sent": None}
-        out["products"][p["slug"]] = {"days": days, "email": email}
+        # flow comparison (demo): gift-first opts in far more people, sells a bit less per visitor up front, more later by email
+        flows = {}
+        for f, (optin, cr, later) in {"sales-first": (.12, .031, .006), "gift-first": (.38, .024, .014)}.items():
+            rr = seeded(p["slug"], f); v = rr.randint(9000, 11000)
+            s1 = int(v * cr * rr.uniform(.9, 1.1)); s2 = int(v * optin * later * 10 * rr.uniform(.9, 1.1))
+            flows[f] = {"visits": v, "optins": int(v * optin * rr.uniform(.9, 1.1)), "sales_now": s1, "sales_email": s2, "upsells": int((s1 + s2) * .27)}
+        out["products"][p["slug"]] = {"days": days, "email": email, "flows": flows}
     (ROOT/"data/stats.json").write_text(json.dumps(out))
     print("stats pulled (demo) ->", out["pulled_at"])
 

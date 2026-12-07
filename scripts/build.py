@@ -16,7 +16,7 @@ PAGE = """<!DOCTYPE html>
 """
 for p in products:
     out = ROOT/"products"/p["slug"]; out.mkdir(parents=True, exist_ok=True)
-    for page, file in [("sales", "index.html"), ("upsell", "upsell.html"), ("thanks", "thanks.html")]:
+    for page, file in [("sales", "index.html"), ("gift", "gift.html"), ("upsell", "upsell.html"), ("thanks", "thanks.html")]:
         (out/file).write_text(PAGE.format(title=p["name"], page=page, product=json.dumps(p), config=json.dumps(config)))
     md = [f"# {p['name']} — sales copy\n"]
     for v, c in p["variants"].items():

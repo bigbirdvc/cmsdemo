@@ -18,10 +18,16 @@ const buyLabel = price => C.flow.buyLabel.replace('${price}', money(price));
 
 /* Tracking (Netlify function stub) */
 const qs = new URLSearchParams(location.search);
+/* Flow type: sales-first | gift-first | split (50/50, sticky per visitor) */
+let flowType = (pov.flowType || C.flow.type || 'sales-first');
+let flow = qs.get('flow') || store.get('flow_'+P.slug, null);
+if (!['sales-first','gift-first'].includes(flow) || (flowType!=='split' && !qs.get('flow'))) flow = flowType==='split' ? (Math.random()<.5?'sales-first':'gift-first') : flowType;
+store.set('flow_'+P.slug, flow);
+if (page==='sales' && flow==='gift-first' && !qs.get('from') && !qs.get('v') && !qs.get('popup')) { location.replace('gift.html'+location.search); return; }
 if (qs.get('utm_source')) sessionStorage.setItem('src', qs.get('utm_source'));
 const source = sessionStorage.getItem('src') || (document.referrer ? 'referral' : 'direct');
 function track(event, data={}){
-  const e = {t:Date.now(), product:P.slug, page, event, source, variant:store.get('variant_'+P.slug,null), ...data};
+  const e = {t:Date.now(), product:P.slug, page, event, source, flow, variant:store.get('variant_'+P.slug,null), ...data};
   const log = store.get('cms_events',[]); log.push(e); store.set('cms_events', log.slice(-500));
   if (location.hostname.endsWith('netlify.app')) { try{navigator.sendBeacon('/.netlify/functions/track', JSON.stringify(e))}catch(_){} }
   console.log('[track]', e);
@@ -39,7 +45,8 @@ if (page==='sales'){
   let v = qs.get('v'); if(!P.variants[v]){ v = store.get('variant_'+P.slug,null); if(!active.includes(v)){ v = active[Math.floor(Math.random()*active.length)]||Object.keys(P.variants)[0]; } }
   store.set('variant_'+P.slug, v);
   const c = P.variants[v];
-  main.innerHTML = `
+  const fromGift = qs.get('from')==='gift';
+  main.innerHTML = (fromGift?`<a class="dl" href="${P.pdfs.free.file}" download style="margin:0 0 40px"><span><b>✓ ${P.gift.bridge}</b><br><small>Grab ${P.pdfs.free.title} now — it's in your inbox too</small></span><span class="btn" style="padding:12px 20px">Download</span></a>`:'') + `
     <p class="eyebrow">${c.eyebrow}</p>
     <h1 class="headline">${c.headline}</h1>
     <p class="subhead">${c.subhead}</p>
@@ -51,7 +58,23 @@ if (page==='sales'){
     <p class="disclaimer">${P.slug.includes('weight')?'This guide is about mindset and habits. It is not medical advice or a diet plan; talk to a doctor before changing how you eat or exercise. Results vary.':'For personal development and entertainment. Results vary and depend on your own actions.'}<br>Demo build · copy variant: ${v}</p>`;
   buyBar(buyLabel(C.flow.frontPrice), ()=>checkout('front', C.flow.frontPrice, ()=>location.href='upsell.html'));
   track('view');
-  exitPopup();
+  if (!fromGift) exitPopup();
+}
+
+/* ---------------- GIFT OPT-IN (gift-first flow) ---------------- */
+if (page==='gift'){
+  const g = P.gift;
+  main.innerHTML = `
+    <p class="eyebrow">${g.eyebrow}</p>
+    <h1 class="headline">${g.headline}</h1>
+    <p class="subhead">${g.subhead}</p>
+    <div class="motif">${theme.motifs.map(motif).join('')}</div>
+    <section class="block"><h2>${P.pdfs.free.title}</h2><ul class="ticks">${g.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+      <form id="optin" style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><input type="email" required placeholder="you@email.com" aria-label="Email" style="flex:1;min-width:200px;padding:16px;border-radius:999px;border:1px solid var(--muted);background:var(--bg);color:var(--ink);font-size:1rem"><button class="btn">Send me the free page</button></form>
+      <p class="demo-note">Free. Unsubscribe any time. Demo: ${C.integrations.email.provider} not connected.</p></section>
+    <p class="disclaimer">${P.slug.includes('weight')?'Mindset and habits only — not medical advice. Results vary.':'For personal development. Results vary.'}</p>`;
+  main.querySelector('#optin').onsubmit = (ev)=>{ev.preventDefault(); track('email_signup',{via:'optin'}); location.href='index.html?from=gift'};
+  track('view');
 }
 
 /* ---------------- UPSELL ---------------- */

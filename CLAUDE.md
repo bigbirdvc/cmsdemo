@@ -14,13 +14,13 @@ Repo: `bigbirdvc/cmsdemo`. This repo is the single source of truth. Chats don't 
 ## Core design rules (never break per product)
 1. Frame border around the whole viewport. 2. Headline centred top, serif, clamp(2.2rem,5.5vw,3.8rem).
 3. Buy bar fixed bottom centre, label from `config.flow.buyLabel` ("Limited: $2.97").
-4. Scroller element in the right gutter that travels with scroll. 5. Exit popup offers the free 1-page PDF.
+4. Scroller element in the right gutter that travels with scroll. 5. Exit popup offers the free 1-page PDF. 6. Flow type (`config.flow.type` or per product in the CMS): sales-first, gift-first (`gift.html` opt-in -> sales page with free download banner) or split 50/50.
 Products only change: palette, motifs, scroller, copy, PDFs.
 
 ## New product pipeline ("New product: <Topic>")
 1. Research the topic on the web -> `products/<slug>/research.md` (sources listed).
 2. Write 3 PDFs in `scripts/make_pdfs.py` CONTENT: free (1 page), main (1 page, front price), upsell (2 pages, upsell price). Sales copy must only promise what the PDFs contain.
-3. Add the product to `data/products.json`: theme, pdfs, popup, upsell, and one copy variant per copywriter in `config.abTest.activeVariants` (or as ticked in the CMS).
+3. Add the product to `data/products.json`: theme, pdfs, popup, gift (opt-in page copy for the gift-first flow), upsell, and one copy variant per copywriter in `config.abTest.activeVariants` (or as ticked in the CMS).
 4. Write the email sequences in `data/emails.json`: `free` (5 emails, days 0/1/3/5/7) and `buyer` (5 emails, days 0/1/3/6/14), same rules as the copy.
 5. Run `python3 scripts/make_pdfs.py && python3 scripts/pull_stats.py && python3 scripts/build.py`. Check no PDF overflow warnings.
 6. Commit and push.
