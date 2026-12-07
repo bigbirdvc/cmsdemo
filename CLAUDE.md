@@ -7,6 +7,7 @@ Repo: `bigbirdvc/cmsdemo`. This repo is the single source of truth. Chats don't 
 - `design/frame.css`, `design/frame.js` — the CORE FRAME. Every product page uses it. Change it here only, in the "CMS Core" chat.
 - `data/products.json` — every product: theme (palette, motifs, scroller), PDFs, popup, upsell, copy variants per copywriter
 - `data/config.json` — shared flow (prices, Buy label), copywriter list, A/B settings, integrations
+- `data/emails.json` — email sequences per product (`free`, `buyer`). New-email requests pasted from the CMS: write the email, add it here, rebuild, push.
 - `data/stats.json` — written by `scripts/pull_stats.py` every 24h (demo data for now)
 - `products/<slug>/` — generated pages (`index.html` sales, `upsell.html`, `thanks.html`), `copy.md`, `research.md`, PDFs
 
@@ -20,8 +21,9 @@ Products only change: palette, motifs, scroller, copy, PDFs.
 1. Research the topic on the web -> `products/<slug>/research.md` (sources listed).
 2. Write 3 PDFs in `scripts/make_pdfs.py` CONTENT: free (1 page), main (1 page, front price), upsell (2 pages, upsell price). Sales copy must only promise what the PDFs contain.
 3. Add the product to `data/products.json`: theme, pdfs, popup, upsell, and one copy variant per copywriter in `config.abTest.activeVariants` (or as ticked in the CMS).
-4. Run `python3 scripts/make_pdfs.py && python3 scripts/pull_stats.py && python3 scripts/build.py`. Check no PDF overflow warnings.
-5. Commit and push.
+4. Write the email sequences in `data/emails.json`: `free` (5 emails, days 0/1/3/5/7) and `buyer` (5 emails, days 0/1/3/6/14), same rules as the copy.
+5. Run `python3 scripts/make_pdfs.py && python3 scripts/pull_stats.py && python3 scripts/build.py`. Check no PDF overflow warnings.
+6. Commit and push.
 
 ## Compliance
 Health / weight topics: no guaranteed results, no numbers of pounds, no medical claims; keep the disclaimer. Manifestation: no guaranteed money or outcomes. "Results vary" on every page.
