@@ -1,35 +1,201 @@
 {
-  "_notes": "Two sequences per product. 'free' = joined via the exit popup (goal: deliver freebie, build trust, sell the $2.97 guide). 'buyer' = bought (goal: deliver, get them using it, offer the upsell once, ask for feedback). Merge tags: {{first_name}}, {{product}}, {{free_link}}, {{download_link}}, {{sales_link}}, {{upsell_link}}, {{front_price}}, {{upsell_price}}. Buyers are removed from the free sequence when they purchase.",
-  "manifestation-mindset": {
-    "free": [
-      {"id": "mm-f1", "day": 0, "subject": "Your 3-Minute Gratitude Reset is here", "body": "Hi {{first_name}},\n\nHere's your free page: {{free_link}}\n\nPrint it or keep it on your phone, and try it tomorrow morning while the kettle boils. Three minutes: three good things, feel one of them, carry it forward.\n\nThat's it. No candles required (though they don't hurt).\n\nTomorrow I'll tell you why most manifesting fizzles out by Thursday — and the boring fix.\n\nTalk soon,\nThe Manifestation Mindset team"},
-      {"id": "mm-f2", "day": 1, "subject": "Why manifesting fizzles out by Thursday", "body": "Hi {{first_name}},\n\nMost people start manifesting on a Monday full of energy. Vision board, affirmations, the lot.\n\nBy Thursday it's forgotten.\n\nThe problem isn't belief. It's that the practice is too big to repeat. Research on goals keeps pointing to the same thing: clear, specific goals plus a belief that you can act on them keep people going.\n\nSo the fix is small and boring: one ritual, same time, every day. Did you try the Gratitude Reset this morning? Hit reply and tell me one of your three good things — I read every reply.\n\nThe Manifestation Mindset team"},
-      {"id": "mm-f3", "day": 3, "subject": "The missing step (gratitude is only one of four)", "body": "Hi {{first_name}},\n\nGratitude is the warm-up. On its own it makes you feel better — but it doesn't move you toward anything.\n\nThe full daily ritual has four steps:\n1. Write one clear intention in the present tense\n2. See it — including the next step, not just the finish line\n3. Feel it — your three good things\n4. Act — one small action, with a time attached\n\nWe put all four on one page you can keep by the kettle. It's {{front_price}}: {{sales_link}}\n\nThe Manifestation Mindset team"},
-      {"id": "mm-f4", "day": 5, "subject": "\"But isn't this just wishful thinking?\"", "body": "Hi {{first_name}},\n\nFair question. On its own, wishing is a weak strategy — even psychologists who study this say so.\n\nWhat does help is self-belief paired with effort: people who believe they can reach a goal tend to start sooner and keep going longer.\n\nThat's why our ritual ends with an action, not an affirmation. Five minutes, every morning, and the last step is always something you actually do.\n\nIf that's the kind of manifesting you want: {{sales_link}} ({{front_price}})\n\nThe Manifestation Mindset team"},
-      {"id": "mm-f5", "day": 7, "subject": "Last note about the one-page ritual", "body": "Hi {{first_name}},\n\nThis is the last email I'll send about Manifestation Mindset.\n\nIf you've been enjoying the Gratitude Reset, the full ritual adds the three steps that turn a good feeling into progress. One page, about five minutes a day, {{front_price}}.\n\nGet it here: {{sales_link}}\n\nEither way, keep the gratitude habit. It's worth it on its own.\n\nThe Manifestation Mindset team\n\nP.S. Results depend on what you do with it — the page just makes doing it easier."}
-    ],
-    "buyer": [
-      {"id": "mm-b1", "day": 0, "subject": "Your Manifestation Mindset ritual (download inside)", "body": "Hi {{first_name}},\n\nThank you — here's your download: {{download_link}}\n\nBest way to start: print it and put it where you'll see it first thing tomorrow. Do all four steps once, even if it feels clunky. It gets quicker by day three.\n\nKeep this email so you can always find the link.\n\nThe Manifestation Mindset team"},
-      {"id": "mm-b2", "day": 1, "subject": "How to write an intention that works", "body": "Hi {{first_name}},\n\nStep 1 is where most people go vague. \"I want to be happier\" gives your mind nothing to look for.\n\nTry: specific, present tense, and something you can picture.\n✗ \"I want more money\"\n✓ \"I am finishing my first paid client project this month\"\n\nRewrite yours today if it's fuzzy. The other three steps get much easier once this one is sharp.\n\nThe Manifestation Mindset team"},
-      {"id": "mm-b3", "day": 3, "subject": "Missed a morning? Read this", "body": "Hi {{first_name}},\n\nIf you've skipped a day already — good, now we can talk about it.\n\nMissing once doesn't matter. Missing twice starts a new habit (the wrong one). So the rule is simple: never miss twice.\n\nIf mornings are chaos, attach the ritual to something you already do every day — coffee, brushing your teeth, the commute. Same anchor, every day.\n\nThe Manifestation Mindset team"},
-      {"id": "mm-b4", "day": 6, "subject": "Turn the ritual into 30 days of momentum", "body": "Hi {{first_name}},\n\nOne week in. If the daily ritual is sticking, this is the moment people ask: \"what next?\"\n\nThe 30-Day Scripting Journal gives you a prompt for every day of the month — writing your day as if the goal is already real — plus a weekly evidence log to notice what's changing.\n\nTwo printable pages, {{upsell_price}}: {{upsell_link}}\n\n(If you already added it at checkout, ignore this — you've got it.)\n\nThe Manifestation Mindset team"},
-      {"id": "mm-b5", "day": 14, "subject": "Quick question (one-line reply is perfect)", "body": "Hi {{first_name}},\n\nTwo weeks with the ritual. I'd love to know:\n\nWhat's one thing that's different since you started?\n\nBig or tiny, hit reply and tell me. It helps us make the guide better — and writing it down is step 3 of the ritual anyway.\n\nThank you,\nThe Manifestation Mindset team"}
-    ]
-  },
-  "weight-loss-mindset": {
-    "free": [
-      {"id": "wl-f1", "day": 0, "subject": "Your Setback Script is here", "body": "Hi {{first_name}},\n\nHere's your free page: {{free_link}}\n\nSave it somewhere you'll find it on a bad day — your phone's lock screen, the fridge, your notes app. You won't need it today. You'll need it the morning after an off day.\n\nTomorrow: why 'starting again on Monday' keeps failing.\n\nThe Weight Loss Mindset team"},
-      {"id": "wl-f2", "day": 1, "subject": "Why \"I'll start again Monday\" never works", "body": "Hi {{first_name}},\n\nMost plans don't fail on day one. They fail the day after a slip, when a little voice says \"well, I've blown it now\" — and one meal becomes a lost week.\n\nResearchers studying this found that people who respond to setbacks with self-compassion get back on track sooner. Not softer on themselves. Faster.\n\nThat's what the Setback Script is for. Next time you slip, read it, then make the very next choice a good one. Not Monday. The next one.\n\nThe Weight Loss Mindset team"},
-      {"id": "wl-f3", "day": 3, "subject": "\"Not yet\" — two words worth keeping", "body": "Hi {{first_name}},\n\nListen for this sentence in your head: \"I always fail at this.\"\n\nNow add one word: \"I haven't got there yet.\"\n\nThat's the growth-mindset reframe, and it's the first of five parts in our one-page Weight Loss Mindset reset — along with the setback script, if-then plans for your hardest moments, a two-minute daily check-in, and setting up your space so the easy choice is the healthy one.\n\nIt's a mindset guide, not a diet. {{front_price}}: {{sales_link}}\n\nThe Weight Loss Mindset team"},
-      {"id": "wl-f4", "day": 5, "subject": "Your 4pm problem (and a 1-line fix)", "body": "Hi {{first_name}},\n\nMost of us have a danger time. Late afternoon. The commute home. Friday night.\n\nWillpower is weakest then — so don't rely on it. Decide in advance with an if-then plan:\n\n\"If I'm hungry at 4pm, then I'll eat the snack I packed.\"\n\nWrite one for your danger time today. The full one-page reset walks you through it, plus four more habits: {{sales_link}} ({{front_price}})\n\nThe Weight Loss Mindset team\n\nThis is mindset and habit guidance, not medical advice. Results vary."},
-      {"id": "wl-f5", "day": 7, "subject": "Last note from me about the reset", "body": "Hi {{first_name}},\n\nThis is my last email about the Weight Loss Mindset reset.\n\nIt's one page: the 'not yet' reframe, the setback script, if-then planning, a two-minute daily check-in, and a few tweaks to your environment. No meal plan, no app, no subscription. {{front_price}}.\n\n{{sales_link}}\n\nWhatever you decide, be kind to yourself on the hard days. It works better than the alternative.\n\nThe Weight Loss Mindset team\n\nNot medical advice — talk to a doctor before changing your diet or exercise."}
-    ],
-    "buyer": [
-      {"id": "wl-b1", "day": 0, "subject": "Your Weight Loss Mindset reset (download inside)", "body": "Hi {{first_name}},\n\nThank you — here's your download: {{download_link}}\n\nTonight, do one thing from it: write a single if-then plan for your hardest time of day. That's it for day one.\n\nKeep this email so you can always find the link.\n\nThe Weight Loss Mindset team"},
-      {"id": "wl-b2", "day": 1, "subject": "Start with the two-minute check-in", "body": "Hi {{first_name}},\n\nIf you only keep one habit from the page, make it the evening check-in:\n\n• What went well today?\n• What was hard?\n• What's my one focus tomorrow?\n\nTwo minutes. Tracking how you're doing — kindly — is one of the things that helps habits stick. Try it tonight.\n\nThe Weight Loss Mindset team"},
-      {"id": "wl-b3", "day": 3, "subject": "Had an off day? Good. Here's what to do", "body": "Hi {{first_name}},\n\nBy now most people have had at least one off day. That's not failure, that's normal.\n\nOpen the page, read the three-line setback script out loud, then pick your very next healthy choice — the next meal, a glass of water, a short walk.\n\nAnd one rule worth remembering: never miss twice.\n\nThe Weight Loss Mindset team"},
-      {"id": "wl-b4", "day": 6, "subject": "Turn the mindset into a weekly plan", "body": "Hi {{first_name}},\n\nOne week in. If the reset is helping, the next step is turning it into habits you can track.\n\nThe 2-Page Habit Planner helps you pick three small habits, write if-then plans for each, tick them off on a weekly tracker, and do a 10-minute Sunday check-in.\n\nPrintable, {{upsell_price}}: {{upsell_link}}\n\n(Already added it at checkout? Then you're set.)\n\nThe Weight Loss Mindset team"},
-      {"id": "wl-b5", "day": 14, "subject": "Can I ask you something?", "body": "Hi {{first_name}},\n\nTwo weeks with the reset. What's one thing that feels easier now than it did before?\n\nHit reply with a line or two. We read every reply, and it helps us improve the guide for the next person.\n\nThank you,\nThe Weight Loss Mindset team\n\nThis guide is about mindset and habits, not medical advice. Results vary."}
-    ]
-  }
+ "_notes": "Two sequences per product. 'free' = joined via the exit popup (goal: deliver freebie, build trust, sell the $2.97 guide). 'buyer' = bought (goal: deliver, get them using it, offer the upsell once, ask for feedback). Merge tags: {{first_name}}, {{product}}, {{free_link}}, {{download_link}}, {{sales_link}}, {{upsell_link}}, {{front_price}}, {{upsell_price}}. Buyers are removed from the free sequence when they purchase.",
+ "manifestation-mindset": {
+  "free": [
+   {
+    "id": "mm-f1",
+    "day": 0,
+    "subject": "Your 3-Minute Gratitude Reset is here",
+    "body": "Hi {{first_name}},\n\nHere's your free page: {{free_link}}\n\nPrint it or keep it on your phone, and try it tomorrow morning while the kettle boils. Three minutes: three good things, feel one of them, carry it forward.\n\nThat's it. No candles required (though they don't hurt).\n\nTomorrow I'll tell you why most manifesting fizzles out by Thursday — and the boring fix.\n\nTalk soon,\nThe Manifestation Mindset team"
+   },
+   {
+    "id": "mm-f2",
+    "day": 1,
+    "subject": "Why manifesting fizzles out by Thursday",
+    "body": "Hi {{first_name}},\n\nMost people start manifesting on a Monday full of energy. Vision board, affirmations, the lot.\n\nBy Thursday it's forgotten.\n\nThe problem isn't belief. It's that the practice is too big to repeat. Research on goals keeps pointing to the same thing: clear, specific goals plus a belief that you can act on them keep people going.\n\nSo the fix is small and boring: one ritual, same time, every day. Did you try the Gratitude Reset this morning? Hit reply and tell me one of your three good things — I read every reply.\n\nThe Manifestation Mindset team"
+   },
+   {
+    "id": "mm-f3",
+    "day": 3,
+    "subject": "The missing step (gratitude is only one of four)",
+    "body": "Hi {{first_name}},\n\nGratitude is the warm-up. On its own it makes you feel better — but it doesn't move you toward anything.\n\nThe full daily ritual has four steps:\n1. Write one clear intention in the present tense\n2. See it — including the next step, not just the finish line\n3. Feel it — your three good things\n4. Act — one small action, with a time attached\n\nWe put all four on one page you can keep by the kettle. It's {{front_price}}: {{sales_link}}\n\nThe Manifestation Mindset team"
+   },
+   {
+    "id": "mm-f4",
+    "day": 5,
+    "subject": "\"But isn't this just wishful thinking?\"",
+    "body": "Hi {{first_name}},\n\nFair question. On its own, wishing is a weak strategy — even psychologists who study this say so.\n\nWhat does help is self-belief paired with effort: people who believe they can reach a goal tend to start sooner and keep going longer.\n\nThat's why our ritual ends with an action, not an affirmation. Five minutes, every morning, and the last step is always something you actually do.\n\nIf that's the kind of manifesting you want: {{sales_link}} ({{front_price}})\n\nThe Manifestation Mindset team"
+   },
+   {
+    "id": "mm-f5",
+    "day": 7,
+    "subject": "Last note about the one-page ritual",
+    "body": "Hi {{first_name}},\n\nThis is the last email I'll send about Manifestation Mindset.\n\nIf you've been enjoying the Gratitude Reset, the full ritual adds the three steps that turn a good feeling into progress. One page, about five minutes a day, {{front_price}}.\n\nGet it here: {{sales_link}}\n\nEither way, keep the gratitude habit. It's worth it on its own.\n\nThe Manifestation Mindset team\n\nP.S. Results depend on what you do with it — the page just makes doing it easier."
+   }
+  ],
+  "buyer": [
+   {
+    "id": "mm-b1",
+    "day": 0,
+    "subject": "Your Manifestation Mindset ritual (download inside)",
+    "body": "Hi {{first_name}},\n\nThank you — here's your download: {{download_link}}\n\nBest way to start: print it and put it where you'll see it first thing tomorrow. Do all four steps once, even if it feels clunky. It gets quicker by day three.\n\nKeep this email so you can always find the link.\n\nThe Manifestation Mindset team"
+   },
+   {
+    "id": "mm-b2",
+    "day": 1,
+    "subject": "How to write an intention that works",
+    "body": "Hi {{first_name}},\n\nStep 1 is where most people go vague. \"I want to be happier\" gives your mind nothing to look for.\n\nTry: specific, present tense, and something you can picture.\n✗ \"I want more money\"\n✓ \"I am finishing my first paid client project this month\"\n\nRewrite yours today if it's fuzzy. The other three steps get much easier once this one is sharp.\n\nThe Manifestation Mindset team"
+   },
+   {
+    "id": "mm-b3",
+    "day": 3,
+    "subject": "Missed a morning? Read this",
+    "body": "Hi {{first_name}},\n\nIf you've skipped a day already — good, now we can talk about it.\n\nMissing once doesn't matter. Missing twice starts a new habit (the wrong one). So the rule is simple: never miss twice.\n\nIf mornings are chaos, attach the ritual to something you already do every day — coffee, brushing your teeth, the commute. Same anchor, every day.\n\nThe Manifestation Mindset team"
+   },
+   {
+    "id": "mm-b4",
+    "day": 6,
+    "subject": "Turn the ritual into 30 days of momentum",
+    "body": "Hi {{first_name}},\n\nOne week in. If the daily ritual is sticking, this is the moment people ask: \"what next?\"\n\nThe 30-Day Scripting Journal gives you a prompt for every day of the month — writing your day as if the goal is already real — plus a weekly evidence log to notice what's changing.\n\nTwo printable pages, {{upsell_price}}: {{upsell_link}}\n\n(If you already added it at checkout, ignore this — you've got it.)\n\nThe Manifestation Mindset team"
+   },
+   {
+    "id": "mm-b5",
+    "day": 14,
+    "subject": "Quick question (one-line reply is perfect)",
+    "body": "Hi {{first_name}},\n\nTwo weeks with the ritual. I'd love to know:\n\nWhat's one thing that's different since you started?\n\nBig or tiny, hit reply and tell me. It helps us make the guide better — and writing it down is step 3 of the ritual anyway.\n\nThank you,\nThe Manifestation Mindset team"
+   }
+  ]
+ },
+ "weight-loss-mindset": {
+  "free": [
+   {
+    "id": "wl-f1",
+    "day": 0,
+    "subject": "Your Setback Script is here",
+    "body": "Hi {{first_name}},\n\nHere's your free page: {{free_link}}\n\nSave it somewhere you'll find it on a bad day — your phone's lock screen, the fridge, your notes app. You won't need it today. You'll need it the morning after an off day.\n\nTomorrow: why 'starting again on Monday' keeps failing.\n\nThe Weight Loss Mindset team"
+   },
+   {
+    "id": "wl-f2",
+    "day": 1,
+    "subject": "Why \"I'll start again Monday\" never works",
+    "body": "Hi {{first_name}},\n\nMost plans don't fail on day one. They fail the day after a slip, when a little voice says \"well, I've blown it now\" — and one meal becomes a lost week.\n\nResearchers studying this found that people who respond to setbacks with self-compassion get back on track sooner. Not softer on themselves. Faster.\n\nThat's what the Setback Script is for. Next time you slip, read it, then make the very next choice a good one. Not Monday. The next one.\n\nThe Weight Loss Mindset team"
+   },
+   {
+    "id": "wl-f3",
+    "day": 3,
+    "subject": "\"Not yet\" — two words worth keeping",
+    "body": "Hi {{first_name}},\n\nListen for this sentence in your head: \"I always fail at this.\"\n\nNow add one word: \"I haven't got there yet.\"\n\nThat's the growth-mindset reframe, and it's the first of five parts in our one-page Weight Loss Mindset reset — along with the setback script, if-then plans for your hardest moments, a two-minute daily check-in, and setting up your space so the easy choice is the healthy one.\n\nIt's a mindset guide, not a diet. {{front_price}}: {{sales_link}}\n\nThe Weight Loss Mindset team"
+   },
+   {
+    "id": "wl-f4",
+    "day": 5,
+    "subject": "Your 4pm problem (and a 1-line fix)",
+    "body": "Hi {{first_name}},\n\nMost of us have a danger time. Late afternoon. The commute home. Friday night.\n\nWillpower is weakest then — so don't rely on it. Decide in advance with an if-then plan:\n\n\"If I'm hungry at 4pm, then I'll eat the snack I packed.\"\n\nWrite one for your danger time today. The full one-page reset walks you through it, plus four more habits: {{sales_link}} ({{front_price}})\n\nThe Weight Loss Mindset team\n\nThis is mindset and habit guidance, not medical advice. Results vary."
+   },
+   {
+    "id": "wl-f5",
+    "day": 7,
+    "subject": "Last note from me about the reset",
+    "body": "Hi {{first_name}},\n\nThis is my last email about the Weight Loss Mindset reset.\n\nIt's one page: the 'not yet' reframe, the setback script, if-then planning, a two-minute daily check-in, and a few tweaks to your environment. No meal plan, no app, no subscription. {{front_price}}.\n\n{{sales_link}}\n\nWhatever you decide, be kind to yourself on the hard days. It works better than the alternative.\n\nThe Weight Loss Mindset team\n\nNot medical advice — talk to a doctor before changing your diet or exercise."
+   }
+  ],
+  "buyer": [
+   {
+    "id": "wl-b1",
+    "day": 0,
+    "subject": "Your Weight Loss Mindset reset (download inside)",
+    "body": "Hi {{first_name}},\n\nThank you — here's your download: {{download_link}}\n\nTonight, do one thing from it: write a single if-then plan for your hardest time of day. That's it for day one.\n\nKeep this email so you can always find the link.\n\nThe Weight Loss Mindset team"
+   },
+   {
+    "id": "wl-b2",
+    "day": 1,
+    "subject": "Start with the two-minute check-in",
+    "body": "Hi {{first_name}},\n\nIf you only keep one habit from the page, make it the evening check-in:\n\n• What went well today?\n• What was hard?\n• What's my one focus tomorrow?\n\nTwo minutes. Tracking how you're doing — kindly — is one of the things that helps habits stick. Try it tonight.\n\nThe Weight Loss Mindset team"
+   },
+   {
+    "id": "wl-b3",
+    "day": 3,
+    "subject": "Had an off day? Good. Here's what to do",
+    "body": "Hi {{first_name}},\n\nBy now most people have had at least one off day. That's not failure, that's normal.\n\nOpen the page, read the three-line setback script out loud, then pick your very next healthy choice — the next meal, a glass of water, a short walk.\n\nAnd one rule worth remembering: never miss twice.\n\nThe Weight Loss Mindset team"
+   },
+   {
+    "id": "wl-b4",
+    "day": 6,
+    "subject": "Turn the mindset into a weekly plan",
+    "body": "Hi {{first_name}},\n\nOne week in. If the reset is helping, the next step is turning it into habits you can track.\n\nThe 2-Page Habit Planner helps you pick three small habits, write if-then plans for each, tick them off on a weekly tracker, and do a 10-minute Sunday check-in.\n\nPrintable, {{upsell_price}}: {{upsell_link}}\n\n(Already added it at checkout? Then you're set.)\n\nThe Weight Loss Mindset team"
+   },
+   {
+    "id": "wl-b5",
+    "day": 14,
+    "subject": "Can I ask you something?",
+    "body": "Hi {{first_name}},\n\nTwo weeks with the reset. What's one thing that feels easier now than it did before?\n\nHit reply with a line or two. We read every reply, and it helps us improve the guide for the next person.\n\nThank you,\nThe Weight Loss Mindset team\n\nThis guide is about mindset and habits, not medical advice. Results vary."
+   }
+  ]
+ },
+ "shaolin-kung-fu-30-days": {
+  "free": [
+   {
+    "id": "sk-f1",
+    "day": 0,
+    "subject": "Your Horse Stance Starter is here",
+    "body": "Hi {{first_name}},\n\nHere's your free page: {{free_link}}\n\nTry the 5-minute session today. Don't go low — go correct. Back straight, knees over toes, breathe.\n\nTomorrow: why Shaolin students start by standing still.\n\nWarm up first, stop if anything hurts, and check with a doctor before starting a new exercise routine. Results vary.\n\nThe Shaolin 30 team"
+   },
+   {
+    "id": "sk-f2",
+    "day": 1,
+    "subject": "Why Shaolin starts with standing still",
+    "body": "Hi {{first_name}},\n\nMost beginners want the kicks. Traditional teachers gave them a stance instead.\n\nMany schools asked students to hold the horse stance for around five minutes before they learned a single form. Not as punishment — because every punch and kick comes out of a stance.\n\nTime yours today and write the number down. That's your Day 1.\n\nThe Shaolin 30 team"
+   },
+   {
+    "id": "sk-f3",
+    "day": 3,
+    "subject": "The other four stances",
+    "body": "Hi {{first_name}},\n\nHorse stance is one of five. The others are bow, empty, drop and rest — and together they make the Five Stances sequence many students learn first.\n\nOur one-page plan, Shaolin Kung Fu In 30 Days, lays them out week by week, then adds your first punch and front kick, and a short qigong cool-down.\n\nIt's {{front_price}}: {{sales_link}}\n\nThe Shaolin 30 team"
+   },
+   {
+    "id": "sk-f4",
+    "day": 5,
+    "subject": "Higher is better (for now)",
+    "body": "Hi {{first_name}},\n\nA common beginner mistake: sinking as low as possible and letting the back round and the knees cave.\n\nStay higher with good form. Depth comes with hip flexibility over weeks, not days.\n\nThe 30-day plan has a simple check for each stance so you know you're doing it right: {{sales_link}} ({{front_price}})\n\nWarm up first, stop if anything hurts, and check with a doctor before starting a new exercise routine. Results vary.\n\nThe Shaolin 30 team"
+   },
+   {
+    "id": "sk-f5",
+    "day": 7,
+    "subject": "Last note about the 30-day plan",
+    "body": "Hi {{first_name}},\n\nThis is my last email about Shaolin Kung Fu In 30 Days.\n\nOne page. Four weeks. Stances, strikes, the Five Stances sequence and a gentle cool-down. About 15–20 minutes a day.\n\nIt won't make you a master. It will give you a real foundation. {{front_price}}: {{sales_link}}\n\nEither way, keep timing that horse stance.\n\nThe Shaolin 30 team"
+   }
+  ],
+  "buyer": [
+   {
+    "id": "sk-b1",
+    "day": 0,
+    "subject": "Your 30-day plan (download inside)",
+    "body": "Hi {{first_name}},\n\nThank you. Here's Shaolin Kung Fu In 30 Days: {{download_link}}\n\nPrint it and put it where you'll practise. Start with Week 1 tomorrow — or today, if you've got 15 minutes.\n\nWarm up first, stop if anything hurts, and check with a doctor before starting a new exercise routine. Results vary.\n\nThe Shaolin 30 team"
+   },
+   {
+    "id": "sk-b2",
+    "day": 1,
+    "subject": "Day 1: time your horse stance",
+    "body": "Hi {{first_name}},\n\nBefore anything else, time how long you can hold a correct horse stance. Write it on the plan.\n\nThat number is your baseline. We'll come back to it on Day 30.\n\nThe Shaolin 30 team"
+   },
+   {
+    "id": "sk-b3",
+    "day": 3,
+    "subject": "Want each day written out?",
+    "body": "Hi {{first_name}},\n\nSome people like the weekly plan. Some like being told exactly what to do today.\n\nIf that's you, The 30-Day Training Cards set out a session for every one of the 30 days, plus a Baduanjin cool-down and a weekly self-check. {{upsell_price}}: {{upsell_link}}\n\nThe one-page plan works on its own too.\n\nThe Shaolin 30 team"
+   },
+   {
+    "id": "sk-b4",
+    "day": 6,
+    "subject": "End of Week 1 — quick check",
+    "body": "Hi {{first_name}},\n\nHow did the stances feel?\n\nThree questions: Which stance felt most stable? Which felt wobbly? Did your horse stance time go up?\n\nNext week you add the straight punch and front kick — from a stance, not from standing tall.\n\nThe Shaolin 30 team"
+   },
+   {
+    "id": "sk-b5",
+    "day": 14,
+    "subject": "Halfway — and a question",
+    "body": "Hi {{first_name}},\n\nYou're halfway through. Re-time your horse stance and compare it with Day 1.\n\nI'd love to know how it's going. Hit reply and tell me one thing that's working and one thing that's hard.\n\nWarm up first, stop if anything hurts, and check with a doctor before starting a new exercise routine. Results vary.\n\nThe Shaolin 30 team"
+   }
+  ]
+ }
 }

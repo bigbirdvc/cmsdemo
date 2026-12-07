@@ -131,6 +131,9 @@ function motif(name){
     tape:`<circle cx="24" cy="27" r="16" fill="${a}"/><circle cx="24" cy="27" r="6" fill="var(--bg)"/><rect x="24" y="36" width="26" height="8" fill="${b}"/><path d="M30 36v4M36 36v4M42 36v4M48 36v4" stroke="var(--bg)" stroke-width="1.5"/>`,
     apple:`<path d="M27 18c-8-5-17 0-15 12 2 10 8 15 15 12 7 3 13-2 15-12 2-12-7-17-15-12z" fill="${a}"/><path d="M27 18c0-5 2-8 6-10" stroke="${b}" stroke-width="3" fill="none"/>`,
     water:`<path d="M27 8c9 12 14 20 14 27a14 14 0 0 1-28 0c0-7 5-15 14-27z" fill="${b}"/><path d="M20 34a7 7 0 0 0 7 7" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>`
+    ,lotus:`<path d="M27 14c5 6 5 14 0 22-5-8-5-16 0-22z" fill="${a}"/><path d="M27 36c-6-2-13-7-15-15 7 0 12 5 15 15zM27 36c6-2 13-7 15-15-7 0-12 5-15 15z" fill="${b}"/><path d="M12 40h30" stroke="${m}" stroke-width="2"/>`,
+    bamboo:`<rect x="22" y="6" width="9" height="42" rx="3" fill="${a}"/><path d="M22 18h9M22 31h9" stroke="var(--bg)" stroke-width="2"/><path d="M31 18c6-4 11-4 14-2-5 3-9 4-14 2z" fill="${b}"/>`,
+    gong:`<path d="M10 10h34M14 10v36M40 10v36" stroke="${m}" stroke-width="3"/><circle cx="27" cy="27" r="11" fill="${a}"/><circle cx="27" cy="27" r="4" fill="${b}"/>`
   }[name]||'';
   return `<svg viewBox="0 0 54 54" aria-hidden="true">${s}</svg>`;
 }
@@ -143,6 +146,11 @@ function scroller(kind){
       <circle cx="60" cy="60" r="16" fill="var(--accent2)"/><circle cx="60" cy="60" r="22" fill="var(--accent)" opacity=".25"/>
       <g id="o1"><circle cx="60" cy="60" r="34" fill="none" stroke="var(--muted)" stroke-opacity=".35"/><circle cx="94" cy="60" r="5" fill="var(--accent)"/></g>
       <g id="o2"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--muted)" stroke-opacity=".25"/><circle cx="60" cy="8" r="4" fill="var(--ink)"/></g></svg>`;
+  } else if (kind==='bamboo-staff'){
+    let nodes=''; for(let i=1;i<20;i++) nodes+=`<line x1="34" y1="${i*50}" x2="56" y2="${i*50}" stroke="var(--bg)" stroke-width="3"/>`;
+    wrap.innerHTML = `<div id="tapeclip" style="position:absolute;top:0;left:40px;width:80px;height:0;overflow:hidden">
+      <svg viewBox="0 0 80 1000" width="80" height="1000" style="position:absolute;left:-40px"><rect x="34" y="0" width="22" height="1000" rx="8" fill="var(--accent)"/>${nodes}</svg></div>
+      <svg id="sc" viewBox="0 0 60 60" style="position:absolute;left:44px;width:60px;height:60px"><circle cx="30" cy="30" r="27" fill="var(--accent2)"/><path d="M30 12c6 7 6 17 0 26-6-9-6-19 0-26z" fill="var(--ink)"/><path d="M30 40c-7-2-13-8-14-15 7 1 12 6 14 15zM30 40c7-2 13-8 14-15-7 1-12 6-14 15z" fill="var(--accent)"/></svg>`;
   } else if (kind==='tape-measure'){
     let ticks=''; for(let i=0;i<=40;i++){const y=i*25; ticks+=`<line x1="${i%4?44:36}" y1="${y}" x2="56" y2="${y}" stroke="var(--bg)" stroke-width="2"/>`+(i%4?'':`<text x="30" y="${y+4}" font-size="11" text-anchor="end" fill="var(--muted)">${i*5}</text>`)}
     wrap.innerHTML = `<div id="tapeclip" style="position:absolute;top:0;left:40px;width:80px;height:0;overflow:hidden">
@@ -155,7 +163,7 @@ function scroller(kind){
     const sc = wrap.querySelector('#sc'); if(!sc) return;
     sc.style.top = y+'px';
     if (kind==='sun-system'){ wrap.querySelector('#o1').setAttribute('transform',`rotate(${p*720} 60 60)`); wrap.querySelector('#o2').setAttribute('transform',`rotate(${-p*360} 60 60)`); }
-    if (kind==='tape-measure'){ wrap.querySelector('#tapeclip').style.height = (y+10)+'px'; }
+    if (kind==='tape-measure'||kind==='bamboo-staff'){ wrap.querySelector('#tapeclip').style.height = (y+10)+'px'; }
   };
   addEventListener('scroll', update, {passive:true}); addEventListener('resize', update); requestAnimationFrame(update);
   return wrap;

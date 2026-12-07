@@ -37,6 +37,32 @@ CONTENT = {
      ("Days 29–30 — Review", "Read your 28 scripts. Circle the lines that felt most true. Rewrite them into one paragraph — your new intention for next month."),
      ("Weekly evidence log", "Each week, list: 3 signs of progress · 1 thing that surprised you · 1 action you're most proud of · what to keep doing next week.")])]
  },
+"shaolin-kung-fu-30-days": {
+  "free": [("The 5-Minute Horse Stance Starter", "A free page from Shaolin Kung Fu In 30 Days", [
+     ("Why the horse stance first", "Ma Bu, the horse stance, is where many Shaolin students begin. Punches, kicks and forms all come out of stances, and the horse stance builds the leg strength and stability they need. Some traditional schools asked students to hold it for around five minutes before learning forms."),
+     ("How to stand", "Feet about two shoulder-widths apart, toes pointing forward. Bend your knees as if sitting on a horse, knees pushed out over your toes. Back straight, chin level, shoulders relaxed. Fists at your hips, palms up."),
+     ("Check this", "Knees out, not caving in. Back upright, not leaning forward. Weight even on both feet. Beginners: stay higher with good form rather than low with bad form."),
+     ("Your 5-minute session", "1 minute: march on the spot and roll shoulders, hips and ankles.  2 minutes: hold the stance for 20 seconds, rest 20 seconds, three times.  1 minute: time one longer hold and write it down.  1 minute: stand tall, breathe slowly, shake out your legs."),
+     ("Safety", "Not medical advice. Stop if you feel pain, especially in the knees. Check with a doctor before starting a new exercise routine.")])],
+  "main": [("Shaolin Kung Fu In 30 Days", "The One-Page Plan — about 15–20 minutes a day", [
+     ("Every session", "Warm up for 3 minutes (marching, joint circles). Do the week's practice. Finish with 3 minutes of Baduanjin-style 'holding up the sky': lift your hands overhead on the in-breath, lower them on the out-breath, slowly, ten times."),
+     ("Week 1 — The five stances (days 1–7)", "Horse (Ma Bu): wide, knees out. Bow (Gong Bu): front knee bent over the ankle, back leg straight. Empty (Xu Bu): weight on the back leg, front toes lightly touching. Drop (Pu Bu): one leg bent, the other straight along the floor; go only as low as is comfortable. Rest (Xie Bu): legs crossed, sitting down onto the back leg. Hold each for 3 x 20 seconds."),
+     ("Week 2 — Punch and kick (days 8–14)", "Straight punch from horse stance: fist from hip, turning palm-down as the arm extends; alternate 20 per side. Front kick: lift the knee, extend the foot, bring it back under control; 10 per leg, slow first. Keep the stances from Week 1 as your warm-up."),
+     ("Week 3 — Link them (days 15–21)", "Practise the Five Stances sequence (Wu Bu Quan): move from bow to kick to horse to drop to rest to empty, with a punch where it feels natural. Go slowly; smooth beats fast. Repeat 3–5 times."),
+     ("Week 4 — Build and flow (days 22–30)", "Add 10 seconds a day to one timed horse stance. Run the sequence 5 times, then one run at your own pace focusing on breathing. On Day 30, compare your horse stance time with Day 1."),
+     ("Important", "A beginner foundation, not mastery or self-defence training. Not medical advice: warm up, stop on pain, and check with a doctor before starting. Results vary.")])],
+  "upsell": [
+    ("The 30-Day Training Cards", "Page 1 — Days 1 to 15", [
+     ("How to use the cards", "Each day: 3-minute warm-up, the card for that day, then the cool-down from page 2. Tick the day when done. Missed one? Do that day's card tomorrow; don't double up."),
+     ("Days 1–7 — Stances", "Day 1: time your horse stance (baseline).  Day 2: horse + bow, 3 x 20s each.  Day 3: add empty stance.  Day 4: add drop stance (high).  Day 5: add rest stance.  Day 6: all five, 2 x 20s each.  Day 7: all five, 3 x 20s + weekly self-check."),
+     ("Days 8–14 — Strikes", "Day 8: straight punch from horse, 2 x 10 per side.  Day 9: front kick, knee-lift only, 10 per leg.  Day 10: full front kick, slow, 10 per leg.  Day 11: punch from bow stance, 20 per side.  Day 12: kick then step into bow + punch, x10.  Day 13: punches 3 x 20, kicks 2 x 10.  Day 14: free practice + weekly self-check."),
+     ("Day 15 — Halfway", "Re-time your horse stance. Write both numbers down. Then walk through the Five Stances sequence slowly, twice, just to learn the order.")]),
+    ("The 30-Day Training Cards", "Page 2 — Days 16 to 30, cool-down and self-check", [
+     ("Days 16–22 — The sequence", "Days 16–18: sequence slowly, 3 runs, one stance at a time.  Days 19–20: 4 runs, add the punches.  Day 21: 5 runs + weekly self-check.  Day 22: 5 runs + horse stance +10s."),
+     ("Days 23–30 — Build and flow", "Days 23–26: 5 runs, horse stance +10s each day.  Days 27–28: 3 slow runs focusing on breathing, 2 at your own pace.  Day 29: rest day, cool-down only.  Day 30: time your horse stance and compare with Day 1, then run the sequence once for yourself."),
+     ("Cool-down — four Baduanjin-style movements (5 min)", "1. Holding up the sky: hands rise overhead on the in-breath, lower on the out-breath, x6.  2. Drawing the bow: step into a high horse stance and draw an imaginary bow each side, x3.  3. Separating heaven and earth: one palm up, one down, switch, x6.  4. Bouncing on the heels: rise onto the toes and drop gently, x7."),
+     ("Weekly self-check", "Horse stance time: ___ s.  Most stable stance: ___.  Wobbliest stance: ___.  One thing to fix next week: ___.  Not medical advice; stop on pain and check with a doctor before starting. Results vary.")])]
+ },
  "weight-loss-mindset": {
   "free": [("The Setback Script", "A free page from Weight Loss Mindset", [
      ("Why setbacks matter most", "Plans rarely fail on day one. They fail the day after a slip, when 'I've blown it' turns one meal into a lost week. Research on self-compassion suggests that treating yourself kindly after a lapse helps people get back on track faster."),
