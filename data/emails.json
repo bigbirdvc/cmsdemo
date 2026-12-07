@@ -159,6 +159,12 @@
     "body": "Hi {{first_name}},\n\nA common beginner mistake: sinking as low as possible and letting the back round and the knees cave.\n\nStay higher with good form. Depth comes with hip flexibility over weeks, not days.\n\nThe 30-day plan has a simple check for each stance so you know you're doing it right: {{sales_link}} ({{front_price}})\n\nWarm up first, stop if anything hurts, and check with a doctor before starting a new exercise routine. Results vary.\n\nThe Shaolin 30 team"
    },
    {
+    "id": "sk-f6",
+    "day": 6,
+    "subject": "It's fun (and better with friends)",
+    "body": "Hi {{first_name}},\n\nQuick reminder: this is meant to be fun.\n\nGrab a friend, your partner or the kids and try the horse stance together. Time each other. See who wobbles first. Count punches out loud. It's hard to take yourself too seriously when someone's laughing next to you, and that's how a habit sticks.\n\nIf you want a plan to follow together, Shaolin Kung Fu In 30 Days lays out four weeks of stances, punches, kicks and a gentle cool-down on one page. Print one copy and train side by side.\n\n{{front_price}}: {{sales_link}}\n\nThe Shaolin 30 team\n\nWarm up first, stop if anything hurts, and check with a doctor before starting a new exercise routine. Results vary."
+   },
+   {
     "id": "sk-f5",
     "day": 7,
     "subject": "Last note about the 30-day plan",
