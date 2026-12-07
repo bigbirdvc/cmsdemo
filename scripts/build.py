@@ -20,6 +20,8 @@ for p in products:
         html = PAGE.format(title=p["name"], page=page, product=json.dumps(p), config=json.dumps(config))
         if page == "sales" and p.get("template"):  # custom sales-page design: design/templates/<template>.html
             html = (ROOT/"design/templates"/(p["template"]+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", json.dumps(p)).replace("{{CONFIG}}", json.dumps(config))
+        elif p.get("template") and (ROOT/"design/templates"/(p["template"]+".skin.html")).exists():  # gift/upsell/thanks: core frame + the template's skin
+            html = html.replace(f'<body data-page="{page}">', f'<body data-page="{page}">' + (ROOT/"design/templates"/(p["template"]+".skin.html")).read_text(), 1)
         (out/file).write_text(html)
     md = [f"# {p['name']} — sales copy\n"]
     for v, c in p["variants"].items():

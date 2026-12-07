@@ -292,7 +292,7 @@ function pos(b,time){
   // gutter centre = 10vw from the edge; swing reaches the page edge and just inside the copy
   const vw=innerWidth,bw=b.el.offsetWidth,gut=vw<=760?vw*.2:vw*.2;
   const centre=b.side<0?gut/2:vw-gut/2;
-  const tt=reduce?0:time;const swing=Math.sin(tt*.0011+b.ph+P*6)*(vw<=760?bw*.35:gut/2+bw*.25);
+  const tt=reduce?0:time;const sw=Math.sin(tt*.0011+b.ph+P*6);const swing=vw<=760?sw*bw*.35:(sw>0?sw*gut/2:sw*Math.max(0,gut/2-bw*.3)); // out to the page edge, in only just past the copy edge
   const x=Math.max(4,Math.min(vw-bw-4,centre+swing-bw/2));
   const y=innerHeight*((innerWidth>760?.24:.16)+P*.48)+Math.sin(tt*.0016+b.ph)*10;
   const tilt=Math.cos(tt*.0011+b.ph+P*6)*-10*b.side;
