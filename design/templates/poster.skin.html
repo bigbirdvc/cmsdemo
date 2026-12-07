@@ -1,0 +1,55 @@
+<!-- poster skin for the core-frame pages (gift / upsell / thanks) of products using the storybook template. Inserted by build.py. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;800;900&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF1C8!important;--surface:#FFFFFF!important;--ink:#1A1A1A!important;--muted:#2B2B2B!important;--accent:#E8366E!important;--accent2:#E8366E!important;
+  --display:"Anton",Impact,sans-serif;--text:"Nunito",system-ui,sans-serif;--maxw:680px}
+html,body{background:#FAF1C8}
+body{background:#FAF1C8;}
+@keyframes sbBreathe{to{background-color:#2a1660}}
+body::before{display:none}
+.sb-stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9;
+  background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 28% 62%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 44% 30%,#FFF3C4 50%,transparent 51%),radial-gradient(1.4px 1.4px at 63% 12%,#fff 50%,transparent 51%),radial-gradient(1.8px 1.8px at 78% 48%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 90% 22%,#FFD6EC 50%,transparent 51%),radial-gradient(1.6px 1.6px at 8% 80%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 52% 86%,#fff 50%,transparent 51%),radial-gradient(1.8px 1.8px at 86% 78%,#FFF3C4 50%,transparent 51%);
+  background-size:520px 520px;animation:sbTw 4s ease-in-out infinite}
+@keyframes sbTw{50%{opacity:.55}}
+.sb-moon{position:fixed;left:7vw;top:9vh;z-index:0;width:clamp(56px,7vw,100px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 35% 35%,#FFFBE8,#FFE6A8 60%,#F5C77A);box-shadow:0 0 60px 20px rgba(255,230,168,.22)}
+.sb-bottle{position:fixed;right:5vw;top:30vh;z-index:1;width:clamp(70px,9vw,120px);pointer-events:none;filter:drop-shadow(0 0 18px rgba(255,214,107,.5));animation:sbFloat 6s ease-in-out infinite}
+@keyframes sbFloat{50%{transform:translateY(-16px) rotate(-6deg)}}
+@media (max-width:900px){.sb-bottle{right:2vw;width:12vw;top:auto;bottom:14vh;opacity:.8}.sb-moon{display:none}}
+.frame,.brandbar,.scroller,.motif{display:none!important}
+main{padding-top:clamp(56px,10vh,110px)}
+.eyebrow{font:800 .95rem/1.3 var(--text);color:#FF9FD0;letter-spacing:0}
+h1.headline{font:400 clamp(2.4rem,1.3rem + 4vw,4rem)/1.08 var(--display);text-shadow:0 3px 24px rgba(0,0,0,.3)}
+.subhead{color:var(--muted)}
+section.block{background:rgba(25,14,72,.45);backdrop-filter:blur(8px);border:1px solid rgba(255,214,107,.25);border-radius:26px}
+section.block h2{font:400 1.8rem/1.15 var(--display);color:var(--accent)}
+ul.ticks li{padding-left:32px}
+ul.ticks li::before{content:"✦";background:none;box-shadow:none;width:auto;height:auto;top:6px;color:var(--accent);font-size:1.1em}
+.btn{font:800 1.05rem/1 var(--text);color:#3A1C6B;background:linear-gradient(135deg,#FFF3B8,#FFD66B 45%,#FF9FD0);box-shadow:0 0 30px rgba(255,214,107,.45),0 8px 0 #B9773F}
+.btn:active{box-shadow:0 0 30px rgba(255,214,107,.45),0 3px 0 #B9773F}
+.btn.ghost{background:none;color:var(--muted);box-shadow:none}
+.btn .tag{background:#3A1C6B;color:#FFD66B}
+#optin input,.card input{border-radius:999px!important;border:1.5px solid rgba(255,214,107,.5)!important;background:rgba(19,11,58,.6)!important;color:var(--ink)!important;font:600 1.05rem var(--text)!important}
+.card{background:#1E1250;border:1.5px solid var(--accent);border-radius:24px;box-shadow:0 0 40px rgba(255,214,107,.3)}
+.card h3{font:400 1.6rem/1.2 var(--display);color:var(--accent)}
+.dl{border:1px solid rgba(255,214,107,.45);border-radius:18px;background:rgba(25,14,72,.45)}
+.dl b{color:var(--accent)}
+.disclaimer,.demo-note{color:rgba(237,227,255,.7)}
+main{z-index:2}
+h1.headline{text-transform:uppercase;color:#E8366E!important;-webkit-text-stroke:1.5px #1A1A1A;text-shadow:5px 5px 0 #1A1A1A!important;line-height:.95!important}
+section.block{background:#fff!important;border:3px solid #1A1A1A!important;border-radius:6px!important;box-shadow:8px 8px 0 #1A1A1A;backdrop-filter:none!important}
+section.block h2{font-family:"Anton",Impact,sans-serif!important;text-transform:uppercase;color:#1A1A1A!important}
+.btn{background:#FFE14A!important;color:#1A1A1A!important;border:3px solid #1A1A1A!important;box-shadow:6px 6px 0 #1A1A1A!important;font-family:"Anton",Impact,sans-serif!important;text-transform:uppercase;letter-spacing:.04em}
+.btn.ghost{background:none!important;border:0!important;box-shadow:none!important;font-family:var(--text)!important;text-transform:none}
+.sb-stars,.sb-moon{display:none}.eyebrow{color:#1A1A1A!important;font:700 1.2rem "Kalam",cursive!important}
+#optin input,.card input{background:#fff!important;color:#1A1A1A!important;border:2px solid #1A1A1A!important}
+.card{background:#FAF1C8!important;border:3px solid #1A1A1A!important;color:#1A1A1A}.card h3{color:#E8366E!important;font-family:"Anton",Impact,sans-serif!important;text-transform:uppercase}
+ul.ticks li::before{content:"✔"!important;color:#E8366E!important}.disclaimer,.demo-note,.subhead{color:#2B2B2B!important}
+.dl{background:#fff!important;border:2px solid #1A1A1A!important}.dl b{color:#E8366E!important}
+@media (prefers-reduced-motion:reduce){body,.sb-stars,.sb-bottle{animation:none}}
+</style>
+<div class="sb-stars" aria-hidden="true"></div><div class="sb-moon" aria-hidden="true"></div>
+<svg class="sb-bottle" viewBox="0 0 120 170" aria-hidden="true" style="filter:drop-shadow(5px 5px 0 #1A1A1A)"><defs><radialGradient id="sbc" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFF08A"/><stop offset="1" stop-color="#F2B800"/></radialGradient>
+ <pattern id="sbt" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#FFE14A"/><path d="M0 0 h7 M0 3 h4" stroke="#1A1A1A" stroke-width=".9"/></pattern></defs>
+ <rect x="51" y="88" width="18" height="70" fill="url(#sbt)" stroke="#1A1A1A" stroke-width="1.5"/><circle cx="60" cy="58" r="40" fill="url(#sbc)" stroke="#1A1A1A" stroke-width="3"/><circle cx="60" cy="58" r="14" fill="#1A1A1A"/></svg>

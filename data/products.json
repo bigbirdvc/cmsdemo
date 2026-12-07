@@ -760,9 +760,10 @@
    ],
    "bridge": "Your Setback Script is on its way. Before you go…"
   },
-  "template": "garden",
+  "template": "poster",
   "templatePreviews": [
-   "balloon"
+   "fresh",
+   "classic"
   ]
  },
  {

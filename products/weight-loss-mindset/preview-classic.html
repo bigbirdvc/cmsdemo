@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight Loss Mindset</title>
+<meta name="x-template" content="classic"><meta name="claude:search-src" content="A gentle classic long-copy sales letter for a weight loss mindset ebook in the style of a timeless bestseller: warm cream paper, a terracotta ornamental frame and vines, elegant serif type, a painted sunrise path, and a vintage bathroom scale in the right margin whose dial shows a word instead of a number, ending in a burst of gold flecks over the buy button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, wise, reassuring — the trusted bestseller on the bedside table
+   IDEA: the classic shelf: cream paper, an ornate terracotta border, vines, serif capitals, a painted morning walk
+   PICTURE: a painted sunrise path through soft hills in an ornamental frame; a vintage scale in the right fifth whose dial reads a word, never a number
+   COLOUR+TYPE: cream, terracotta red, sage, warm gold; Playfair Display heads, Nunito body, Kalam handwriting (same hand as the family)
+   LAYOUT: family 1/5 · 3/5 · 1/5 letter, framed like a hardback cover */
+:root{color-scheme:light;--ink:#3A2418;--ink2:#5A4234;--acc:#B5442E;--pink:#6F8F5E;--deep:#F6EEDF;--violet:#B5442E;
+  --sky-top:#F8F1E4;--sky-mid:#F6EEDF;--sky-low:#F1E2CB;--p:0;
+  --fh:"Playfair Display",Georgia,serif;--fb:"Nunito",system-ui,sans-serif;--fw:"Kalam",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 1.125rem/1.75 var(--fb);background:var(--deep);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--deep);padding:12px 16px;z-index:100}.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>/* core frame modals (exit popup + checkout) in classic colours */
+.modal{position:fixed;inset:0;background:rgba(58,36,24,.7);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}.modal.open{display:flex}
+.modal .card{background:#FFFBF3;border:1.5px solid var(--acc);border-radius:24px;max-width:440px;width:100%;padding:30px;text-align:center;color:var(--ink);box-shadow:0 0 40px rgba(181,68,46,.3)}
+.modal h3{font:400 1.6rem/1.2 var(--fh);margin:0 0 10px;color:var(--acc)}.modal p{color:var(--ink2)}
+.modal input{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(181,68,46,.45);background:#F6EEDF;color:var(--ink);font-size:1rem;margin:14px 0}
+.modal .btn{border:0;cursor:pointer;min-height:48px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,#F6D9A8,#B5442E 45%,#D9A55A);color:#3A2418;font:800 1rem var(--fb)}
+.modal .btn.ghost{background:none;color:var(--ink2);text-decoration:underline;font-weight:600}
+.modal .x{float:right;background:none;border:0;color:var(--ink2);font-size:1.4rem;cursor:pointer;margin:-14px -10px 0 0}
+.modal .demo-note{font-size:.75rem;opacity:.7}.modal .dl{display:block;padding:14px;border:1px solid var(--acc);border-radius:12px;margin:12px 0;color:var(--ink);text-decoration:none}.modal .dl b{color:var(--acc)}
+</style>
+</head>
+<body data-page="sales" data-template="classic">
+<a class="skip" href="#buy">Skip to buy</a>
+
+<!-- ===== fixed sky + stardust canvas ===== -->
+<style>
+.sky{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 50%,var(--sky-low) 100%)}
+.stars{position:absolute;inset:0;opacity:calc(1 - var(--p)*1.5)}
+.stars i{position:absolute;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+.moon{position:absolute;left:7vw;top:9vh;width:clamp(60px,8vw,110px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFFBE8,#FFE6A8 60%,#F5C77A);box-shadow:0 0 60px 20px rgba(255,230,168,.25);opacity:calc(1 - var(--p)*2.2)}
+#fx{position:fixed;inset:0;z-index:5;pointer-events:none;width:100%;height:100%}
+@media (max-width:760px){.moon{display:none}}
+</style>
+<div class="sky" aria-hidden="true"><div class="stars" id="stars"></div><div class="moon"></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- ===== the right-gutter object ===== -->
+<style>
+.bottle{position:fixed;top:0;left:0;z-index:4;width:clamp(84px,12vw,160px);will-change:transform;transition:opacity .4s}
+.bottle.gone{opacity:0;pointer-events:none}
+.bottle svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 0 18px rgba(181,68,46,.45))}
+.wishform{display:flex;gap:6px;transition:opacity .4s,transform .4s}
+.deskform{position:fixed;z-index:6;right:1.5vw;top:5vh;width:17vw;min-width:200px;flex-wrap:wrap;justify-content:center}
+.deskform .wishin{flex-basis:100%}
+.wishform.done{opacity:0;transform:translateY(-8px);pointer-events:none}
+.wishbtn{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--acc);color:#3A2418;font:800 .95rem var(--fb);cursor:pointer;box-shadow:0 0 18px rgba(181,68,46,.5)}
+.wishbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.wishin{display:block;flex:1;min-height:44px;padding:4px 6px;border:0;border-bottom:1.5px dashed rgba(181,68,46,.45);background:transparent;
+  color:var(--ink);font:700 clamp(1.1rem,1.6vw,1.45rem)/1.2 var(--fw);text-align:center;outline:none}
+.wishin::placeholder{color:rgba(58,36,24,.42)}
+.wishin:focus{border-bottom-color:var(--acc)}
+.bottle svg{filter:drop-shadow(0 12px 18px rgba(58,36,24,.2))}
+.bottle .needle{transition:transform 1.2s cubic-bezier(.34,1.4,.64,1)}
+@media (max-width:760px){.bottle{width:17vw}
+  .deskform{display:none}}
+.heroform{display:none}
+@media (max-width:760px){.heroform{display:flex;width:100%;margin:22px 0 0;padding:6px;border-radius:999px;background:rgba(255,251,243,.6);border:1px solid rgba(181,68,46,.4)}
+  .heroform .wishin{border-bottom:0;font-size:1.25rem}.hint.desk{display:none}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="enamel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF3"/><stop offset="1" stop-color="#E9D8BC"/></linearGradient></defs></svg>
+
+<form class="wishform deskform" id="wF"><input class="wishin" id="wR" maxlength="16" placeholder="steady" aria-label="How do you want to feel?"><button class="wishbtn" type="submit">Set</button></form>
+<div class="bottle" id="bR">
+  <svg viewBox="0 0 120 170" aria-hidden="true">
+    <path d="M14 70 q0 -12 12 -12 h68 q12 0 12 12 v72 q0 12 -12 12 h-68 q-12 0 -12 -12z" fill="url(#enamel)" stroke="#7A2A1A" stroke-width="2.5"/>
+    <path d="M22 140 h76" stroke="#7A2A1A" stroke-width="1" opacity=".4"/><path d="M26 146 h68" stroke="#7A2A1A" stroke-width="1" opacity=".3"/>
+    <circle cx="60" cy="96" r="30" fill="#FFFBF3" stroke="#B5442E" stroke-width="3"/>
+    <g stroke="#7A2A1A" stroke-width="1.2" opacity=".7"><path d="M60 70 v8" transform="rotate(-80 60 96)"/><path d="M60 70 v5" transform="rotate(-64 60 96)"/><path d="M60 70 v8" transform="rotate(-48 60 96)"/><path d="M60 70 v5" transform="rotate(-32 60 96)"/><path d="M60 70 v8" transform="rotate(-16 60 96)"/><path d="M60 70 v5" transform="rotate(0 60 96)"/><path d="M60 70 v8" transform="rotate(16 60 96)"/><path d="M60 70 v5" transform="rotate(32 60 96)"/><path d="M60 70 v8" transform="rotate(48 60 96)"/><path d="M60 70 v5" transform="rotate(64 60 96)"/><path d="M60 70 v8" transform="rotate(80 60 96)"/></g>
+    <g class="needle" style="transform-origin:60px 96px"><path d="M60 96 L60 72" stroke="#B5442E" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="96" r="4" fill="#B5442E"/></g>
+    <text class="bw" x="60" y="116" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="13" fill="#B5442E">steady</text>
+    <path d="M22 58 q-4 -18 8 -24 q-2 12 6 16 M98 58 q4 -18 -8 -24 q2 12 -6 16" fill="#6F8F5E" stroke="#4E6A40"/>
+    <path d="M100 60 q10 -6 10 -24" stroke="#7A2A1A" stroke-width="1.2" fill="none"/>
+    <g transform="translate(104 18) rotate(10)"><rect x="-22" y="0" width="44" height="18" rx="3" fill="#FFFBF3" stroke="#B5442E"/><text x="0" y="13" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="11" fill="#6F8F5E">Steady?</text></g>
+  </svg>
+</div>
+
+<!-- ===== layout: 1/5 · 3/5 · 1/5 ===== -->
+<style>
+.letter{width:60vw;margin:0 auto;position:relative;z-index:3}
+@media (max-width:760px){.letter{width:auto;margin:0 20vw 0 5vw}}
+.page{padding:clamp(56px,9vh,110px) 0;border-bottom:1px dashed rgba(181,68,46,.18)}
+.page:last-child{border:0}
+.kicker{font:800 .9375rem/1.3 var(--fb);color:var(--acc);margin:0 0 12px}
+.page h2{font-size:clamp(1.9rem,1.2rem + 2.6vw,3rem);margin:0 0 22px;text-shadow:0 2px 16px rgba(0,0,0,.25)}
+.page h3{font-size:clamp(1.35rem,1.1rem + 1vw,1.7rem);color:var(--acc);margin:28px 0 8px}
+.page p{margin:0 0 18px;color:var(--ink2);text-wrap:pretty}
+.page p strong{color:var(--ink)}
+.drop::first-letter{float:left;font:400 4.2em/.8 var(--fh);color:var(--acc);margin:6px 10px 0 0}
+.glass{background:rgba(255,251,243,.42);backdrop-filter:blur(8px);border:1px solid rgba(181,68,46,.22);border-radius:26px;padding:clamp(20px,3vw,32px)}
+.sparkle-list{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
+.sparkle-list li{position:relative;padding-left:32px;color:var(--ink2)}
+.sparkle-list li::before{content:"✦";position:absolute;left:4px;top:0;color:var(--acc);font-size:1.1em}
+.chapters{counter-reset:c;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.chapters li{counter-increment:c;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline}
+.chapters li::before{content:counter(c);grid-row:span 2;font:400 2.2rem/1 var(--fh);color:var(--acc);width:1.4em;text-align:center}
+.chapters b{font-family:var(--fh);font-weight:400;font-size:1.3rem;color:var(--ink)}
+.chapters span{color:var(--ink2);font-size:1rem}
+.two{display:grid;gap:18px}@media (min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.two h3{margin-top:0}
+.slot{border:1.5px dashed rgba(181,68,46,.45);border-radius:20px;padding:20px;color:rgba(58,36,24,.6);font-style:italic;text-align:center}
+.slots{display:grid;gap:14px}@media (min-width:900px){.slots{grid-template-columns:repeat(3,1fr)}}
+details{border-bottom:1px solid rgba(181,68,46,.22);padding:4px 0}
+summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:400 1.25rem/1.3 var(--fh);color:var(--ink)}
+summary::after{content:"✦";color:var(--acc);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 14px}
+.note{font-size:.875rem;color:rgba(58,36,24,.65)}
+.inline-cta{display:inline-flex;margin-top:6px;color:var(--acc);font-weight:800;text-decoration:none;min-height:44px;align-items:center}
+.inline-cta:hover{text-decoration:underline}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.mbar{display:none}
+@media (max-width:760px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 8px 8px 16px;border-radius:999px;background:rgba(255,251,243,.88);backdrop-filter:blur(10px);border:1px solid rgba(181,68,46,.4);
+  transform:translateY(140%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+  .mbar.show{transform:none}
+  .mbar span{font:700 1rem var(--fw);color:var(--ink2)}
+  .mbar a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:linear-gradient(135deg,#F6D9A8,#B5442E 45%,#D9A55A);color:#3A2418;font:800 .95rem var(--fb);text-decoration:none}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+
+<!-- ===== Page 1 · hero ===== -->
+<style>
+.hero{min-height:100svh;display:grid;align-content:center;text-align:center;padding-top:40px}
+.brand{font:800 .875rem/1 var(--fb);color:var(--acc);letter-spacing:.04em;margin:0 0 26px}
+.hero h1{font-size:clamp(2.4rem,1.2rem + 4.6vw,4.6rem);text-shadow:0 3px 24px rgba(0,0,0,.3)}
+.hero h1 span{color:var(--acc)}
+.hero .kicker{color:var(--pink)}
+#p2 p:first-child::first-letter{float:left;font:400 4.2em/.8 var(--fh);color:var(--acc);margin:6px 10px 0 0}
+.hero .lead{font-size:clamp(1.125rem,1rem + .5vw,1.375rem);max-width:34ch;margin:20px auto 0;color:var(--ink2)}
+.hero .hint{margin-top:30px;font:700 1.15rem/1.3 var(--fw);color:var(--pink)}
+.valley{margin-top:34px;height:clamp(160px,26vh,240px);position:relative}
+.valley svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<!-- ===== Page 10 · CTA (bottles burst here) ===== -->
+<style>
+.final{text-align:center;min-height:100svh;display:grid;align-content:center;justify-items:center}
+.final h2{font-size:clamp(2.2rem,1.3rem + 3.6vw,3.8rem)}
+.final .lead{max-width:34ch;margin:0 auto 30px;color:var(--ink2);font-size:1.25rem}
+.buywrap{position:relative;display:inline-grid;place-items:center;padding:30px}
+.buy{position:relative;min-height:72px;padding:0 clamp(26px,4vw,46px);border:0;border-radius:999px;cursor:pointer;
+  font:800 clamp(1.05rem,.9rem + .7vw,1.4rem)/1 var(--fb);color:#3A2418;
+  background:linear-gradient(135deg,#F6D9A8,#B5442E 45%,#D9A55A);box-shadow:0 0 30px rgba(181,68,46,.45),0 10px 0 #7A2A1A;
+  transition:transform .25s,box-shadow .4s}
+.buy:hover{transform:translateY(-3px)}
+.buy:active{transform:translateY(4px);box-shadow:0 0 30px rgba(181,68,46,.45),0 4px 0 #7A2A1A}
+.buy:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.buy.charged{box-shadow:0 0 70px 18px rgba(181,68,46,.75),0 0 120px 40px rgba(217,165,90,.35),0 10px 0 #7A2A1A;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.04)}}
+.buy .wishes{display:block;font:700 .95rem/1 var(--fw);color:#B5442E;margin-top:8px;opacity:0;transition:opacity .6s}
+.buy.charged .wishes{opacity:1}
+.buy .label{display:block;padding-top:6px}
+.secure{margin-top:18px;font-size:.875rem;color:rgba(58,36,24,.7)}
+.thanks{display:none;margin-top:18px;font:700 1.2rem var(--fw);color:var(--acc)}
+.foot{font-size:.8125rem;color:rgba(58,36,24,.6);max-width:46ch;margin:60px auto 0}
+.ground{position:fixed;left:0;right:0;bottom:0;height:16vh;z-index:-1;opacity:calc((var(--end,0) - .8)*5);pointer-events:none;
+  background:radial-gradient(ellipse 70% 100% at 50% 100%,rgba(181,68,46,.35),transparent 70%)}
+</style>
+<style>/* ===== gentle classic overrides ===== */
+.stars,.moon{display:none}
+body::before{content:"";position:fixed;inset:12px;border:2px solid #B5442E;outline:1px solid rgba(181,68,46,.45);outline-offset:6px;pointer-events:none;z-index:7;border-radius:4px}
+.page{border-bottom:0;background-image:radial-gradient(circle,#B5442E 1.6px,transparent 2px);background-size:22px 6px;background-repeat:repeat-x;background-position:center bottom}
+.page:last-child{background:none}
+h1,h2{font-weight:700}
+.hero h1{font-size:clamp(2.4rem,1.3rem + 3.8vw,4.2rem);color:#3A2418;letter-spacing:.01em;text-shadow:none}
+.hero h1::first-line{color:#B5442E}
+.hero .kicker{color:#6F8F5E;font:italic 500 1.2rem/1.3 var(--fh);letter-spacing:.12em;text-transform:uppercase}
+.brand{font:500 .85rem/1 var(--fh);letter-spacing:.3em;text-transform:uppercase;color:#B5442E}
+.page h2{color:#3A2418;text-shadow:none}
+.page h3{color:#B5442E;font-style:italic;font-weight:500}
+.kicker{font:italic 500 1.05rem/1.3 var(--fh);color:#6F8F5E;letter-spacing:.04em}
+.glass{background:#FFFBF3;border:1px solid rgba(181,68,46,.35);border-radius:4px;box-shadow:0 0 0 6px #FFFBF3,0 0 0 7px rgba(181,68,46,.35),0 18px 40px rgba(58,36,24,.08);backdrop-filter:none}
+.sparkle-list li::before{content:"❧";color:#6F8F5E}
+.chapters li::before{color:#B5442E;font-style:italic}
+.drop::first-letter,#p2 p:first-child::first-letter{color:#B5442E;font-weight:700}
+.slot{border:1px solid rgba(181,68,46,.45);background:#FFFBF3;color:#5A4234}
+summary::after{content:"❧";color:#6F8F5E}
+.buy{border-radius:6px;color:#FFFBF3;background:linear-gradient(180deg,#C2523A,#9A3622);font-family:var(--fh);font-weight:700;letter-spacing:.02em;box-shadow:0 0 0 4px #F6EEDF,0 0 0 5px #B5442E,0 14px 30px rgba(122,42,26,.3)}
+.buy:active{transform:translateY(2px)}
+.buy.charged{box-shadow:0 0 0 4px #F6EEDF,0 0 0 5px #B5442E,0 0 50px 14px rgba(217,165,90,.55)}
+.buy .wishes{color:#F6D9A8}
+.wishbtn{background:#B5442E;color:#FFFBF3;box-shadow:none}
+.valley{height:clamp(220px,34vh,320px)}
+.mbar{background:rgba(255,251,243,.96)!important;border-color:#B5442E!important}
+.mbar span{color:#3A2418!important}.mbar a{background:#B5442E!important;color:#FFFBF3!important}
+.foot,.secure,.note{color:#5A4234}
+</style>
+<main class="letter" id="main">
+<section class="page hero" id="p1">
+  <p class="brand" data-f="name"></p>
+  <p class="kicker" data-f="eyebrow"></p>
+  <h1 data-f="headline"></h1>
+  <p class="lead" data-f="subhead"></p>
+  <p class="hint desk">Set your word on the scale, then press Set →</p>
+  <form class="wishform heroform" id="wF2"><input class="wishin" id="wR2" maxlength="16" placeholder="steady" aria-label="How do you want to feel?"><button class="wishbtn" type="submit">Set</button></form>
+  <div class="valley" aria-hidden="true">
+    <svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMax meet">
+      <defs><filter id="paint"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+      <radialGradient id="sunr" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#F6C48A"/><stop offset=".6" stop-color="#F4D9B4" stop-opacity=".6"/><stop offset="1" stop-color="#F6EEDF" stop-opacity="0"/></radialGradient>
+      <clipPath id="arch"><path d="M140 250 V110 C140 20 660 20 660 110 V250Z"/></clipPath></defs>
+      <g clip-path="url(#arch)"><rect x="140" y="0" width="520" height="260" fill="#F9E7CF"/><circle cx="400" cy="200" r="190" fill="url(#sunr)"/><circle cx="400" cy="168" r="40" fill="#F4B26A" opacity=".85"/>
+        <g filter="url(#paint)"><path d="M120 190 Q260 120 400 170 T700 150 V260 H120Z" fill="#B9C99A"/><path d="M120 214 Q300 176 460 206 T700 196 V260 H120Z" fill="#8FAE78"/><path d="M370 260 Q392 222 400 206 Q412 222 450 260Z" fill="#F1DDBF"/></g>
+        <g fill="#7A5A3A" opacity=".7"><ellipse cx="412" cy="246" rx="4" ry="7"/><ellipse cx="398" cy="232" rx="3.4" ry="6"/><ellipse cx="408" cy="219" rx="3" ry="5"/><ellipse cx="400" cy="210" rx="2.6" ry="4.4"/></g></g>
+      <path d="M140 250 V110 C140 20 660 20 660 110 V250" fill="none" stroke="#B5442E" stroke-width="4"/><path d="M128 250 V108 C128 6 672 6 672 108 V250" fill="none" stroke="#B5442E" stroke-width="1.5"/>
+      <g fill="#6F8F5E" stroke="#4E6A40" stroke-width="1"><path d="M136 200 q-12 -8 -16 4 q10 6 16 -4z" transform="rotate(10 136 200)"/><path d="M134 160 q-12 -8 -16 4 q10 6 16 -4z" transform="rotate(-20 134 160)"/><path d="M140 120 q-12 -8 -16 4 q10 6 16 -4z" transform="rotate(15 140 120)"/><path d="M160 74 q-12 -8 -16 4 q10 6 16 -4z" transform="rotate(-30 160 74)"/><path d="M200 44 q-12 -8 -16 4 q10 6 16 -4z" transform="rotate(-10 200 44)"/><path d="M640 74 q-12 -8 -16 4 q10 6 16 -4z" transform="rotate(30 640 74)"/><path d="M600 44 q-12 -8 -16 4 q10 6 16 -4z" transform="rotate(10 600 44)"/><path d="M664 120 q-12 -8 -16 4 q10 6 16 -4z" transform="rotate(-15 664 120)"/><path d="M666 160 q-12 -8 -16 4 q10 6 16 -4z" transform="rotate(20 666 160)"/><path d="M664 200 q-12 -8 -16 4 q10 6 16 -4z" transform="rotate(-10 664 200)"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="page" id="p2">
+  <div id="body"></div>
+</section>
+
+<section class="page" id="p3">
+  <p class="kicker">What you get</p>
+  <h2 data-f="mainTitle"></h2>
+  <div class="glass"><ul class="sparkle-list" id="bullets"></ul></div>
+  <a class="inline-cta" href="#buy" data-f="inlineCta"></a>
+</section>
+
+<section class="page final" id="buy">
+  <p class="kicker">Ready when you are</p>
+  <h2 data-f="close"></h2>
+  <p class="lead">Instant PDF download. Delivered to your inbox too.</p>
+  <div class="buywrap" id="buywrap">
+    <button class="buy" id="buyBtn" type="button"><span class="label" data-f="buyLabel"></span><span class="wishes" id="buyWishes">✦ steady ✦</span></button>
+  </div>
+  <p class="secure">Instant download · Secure checkout</p>
+  <p class="foot">For personal development and entertainment. Not medical, financial or psychological advice. Results vary and depend on your own actions.<br><span data-f="demo"></span></p>
+</section>
+</main>
+<div class="ground" aria-hidden="true"></div>
+<div class="mbar" id="mbar"><span data-f="name"></span><a href="#buy" data-f="buyLabel"></a></div>
+<script>window.PRODUCT={"slug": "weight-loss-mindset", "name": "Weight Loss Mindset", "status": "live (demo)", "theme": {"palette": {"bg": "#0f1a2e", "surface": "#16264a", "ink": "#eef3ff", "muted": "#a9bde6", "accent": "#ff6fae", "accent2": "#5aa9ff"}, "motifs": ["tape", "apple", "water"], "scroller": "tape-measure"}, "pdfs": {"free": {"file": "free-setback-script.pdf", "title": "The Setback Script", "pages": 1}, "main": {"file": "weight-loss-mindset.pdf", "title": "Weight Loss Mindset: The One-Page Reset", "pages": 1}, "upsell": {"file": "weight-loss-mindset-habit-planner.pdf", "title": "The 2-Page Habit Planner", "pages": 2}}, "popup": {"headline": "Before you go \u2014 grab The Setback Script", "body": "One page on what to say to yourself after an off day, so one slip doesn't turn into a lost week. Free."}, "upsell": {"headline": "Want a plan to go with the mindset?", "body": "Add The 2-Page Habit Planner: turn the reset into small weekly habits you track yourself.", "bullets": ["If-then planning for your hardest moments", "A weekly habit tracker you print and pin up", "A Sunday check-in that keeps you kind and honest"]}, "variants": {"halbert": {"eyebrow": "For anyone who has 'started again on Monday' more times than they can count", "headline": "It Was Never About Willpower. Here's the One-Page Mindset Reset.", "subhead": "Why one bad day derails most people \u2014 and the simple way to stop the spiral.", "body": ["Here's a secret the diet industry doesn't put on the box: most plans don't fail on day one. They fail on the day after a slip-up, when the voice in your head says 'well, I've blown it now'.", "Researchers have found that people who treat setbacks with self-compassion are quicker to get back to their goals. Not softer on themselves. Faster back on track.", "This one-page reset gives you the words, the plan and the tiny daily habit to make that your default."], "bullets": ["The 'not yet' reframe that replaces 'I always fail'", "A 3-sentence script for the morning after an off day", "If-then plans for the moments that usually trip you up", "One daily check-in that takes under two minutes"], "close": "It's $2.97. No meal plan to buy, no app to subscribe to.", "sections": [{"type": "prose", "kicker": "Dear friend,", "heading": "You know how to eat better. That was never the problem.", "dropcap": true, "paras": ["You've read the plans. You know vegetables are good and a packet of biscuits at midnight isn't. If knowing were enough, you'd be done already.", "Here's what actually happens. Tuesday goes well. Wednesday, a long day, a birthday cake in the office, and a small voice says: well, I've blown it now.", "That voice is the whole story. Not the cake. The voice."]}, {"type": "panel", "kicker": "Why plans fall apart", "heading": "It's the day after that counts.", "items": [{"title": "1. 'I always fail at this'", "text": "A fixed story about yourself turns one slip into proof. It isn't proof. It's a Wednesday."}, {"title": "2. 'I'll start again on Monday'", "text": "Waiting for a fresh start turns one meal into a lost week. The next choice is the fresh start."}, {"title": "3. 'I'll just be stronger'", "text": "Willpower runs out at 4pm when you're tired and hungry. A plan made in advance doesn't."}]}, {"type": "list", "kicker": "The reset", "heading": "Three small shifts. One page.", "intro": "The Weight Loss Mindset page turns those three traps into three small habits:", "items": ["Swap 'never' for 'not yet', so a slip stops being a verdict.", "Use a three-line kind script after an off day, then make the very next choice a good one.", "Write if-then plans for your hardest moments, so a tired brain doesn't have to decide."], "outro": "No meal plan. No app. Nothing to weigh."}, {"type": "chapters", "kicker": "What's on the page", "heading": "Five ideas on one page.", "items": [{"title": "Swap 'never' for 'not yet'", "text": "Catch the 'I always fail' voice and finish its sentence with 'yet'."}, {"title": "Be kind after a slip", "text": "A three-line script that gets you back on track sooner, not softer."}, {"title": "Plan your hardest moments", "text": "Two or three if-then plans, decided in advance, for the times that trip you up."}, {"title": "The two-minute check-in", "text": "Three evening questions: what went well, what was hard, one focus for tomorrow."}, {"title": "Change the room, not just your willpower", "text": "Small changes at home that make the easier choice the obvious one."}]}, {"type": "twoCol", "kicker": "Is this for you?", "heading": "Honest answers, before you buy.", "left": {"title": "It's for you if\u2026", "items": ["you've 'started again on Monday' more times than you can count", "one off day tends to turn into a lost week", "you want a kinder way to think about food and habits"]}, "right": {"title": "It's not for you if\u2026", "items": ["you want a meal plan, calorie targets or a number on the scale", "you're looking for medical advice (please talk to your doctor)", "you want a promise of results; everyone's body is different"]}}, {"type": "reviews", "kicker": "From readers", "heading": "What readers are noticing.", "items": []}, {"type": "price", "kicker": "The price", "heading": "Less than a coffee. Kept on your fridge.", "paras": ["It's $2.97, on purpose. Trying a kinder way to think about yourself shouldn't be a big decision."], "items": ["Weight Loss Mindset: The One-Page Reset (PDF)", "Print it and pin it where the hard moments happen", "Read on any phone, tablet or computer"]}, {"type": "faq", "kicker": "Questions", "heading": "A few things people ask.", "items": [{"q": "Is this a diet?", "a": "No. It's a one-page mindset and habits guide. There's no meal plan, no calorie counting and nothing to buy."}, {"q": "Will I lose weight with this?", "a": "We can't promise that, and nobody honestly can. Weight is affected by things like genetics and metabolism too. This page helps with the thinking that makes habits easier to keep. Results vary."}, {"q": "How do I get it?", "a": "Right after checkout you'll get the PDF on screen and by email."}, {"q": "Should I talk to a doctor?", "a": "Yes, before you change how you eat or exercise. This guide is not medical advice."}, {"q": "What if I slip again?", "a": "You will, because everyone does. That's exactly what the page is for. Use the script, then make the next choice. Never miss twice."}]}]}, "ogilvy": {"eyebrow": "A one-page guide", "headline": "Weight Loss Mindset: Kinder Thinking, Steadier Habits", "subhead": "A practical page on handling setbacks, planning ahead and building habits that last.", "body": ["Healthy habits are hard to keep, and many people blame a lack of willpower when things slip. Research on self-compassion and growth mindset points to a more useful approach.", "Weight Loss Mindset summarises that approach in four parts: a growth-mindset reframe, a self-compassion script for setbacks, if-then planning, and a short daily check-in.", "It is a mindset guide, not a diet or medical program, and it works alongside whatever eating and activity plan suits you."], "bullets": ["Reframe setbacks with 'not yet'", "Respond to slips with a short self-compassion script", "Plan for hard moments with if-then statements", "Check in with yourself daily"], "close": "One page. Use it every day. $2.97.", "sections": [{"type": "prose", "kicker": "An introduction", "heading": "Most plans fail on the day after a slip.", "dropcap": true, "paras": ["Diets rarely fail on day one. They tend to fail the day after an off day, when one meal becomes 'I've blown it' and a week goes with it.", "Research on self-compassion suggests that people who treat a lapse kindly get back on track faster. Not softer on themselves: quicker to return.", "Weight Loss Mindset is a single page built around that idea."]}, {"type": "panel", "kicker": "The three traps", "heading": "Where good intentions usually leak.", "items": [{"title": "1. A fixed story", "text": "'I always fail at this' treats a setback as permanent. A growth mindset treats it as part of learning."}, {"title": "2. The fresh-start delay", "text": "Waiting for Monday wastes the days in between. The next choice is always available."}, {"title": "3. Relying on willpower", "text": "Decisions made while tired and hungry are hard. Decisions made in advance are easier."}]}, {"type": "list", "kicker": "The method", "heading": "Mindset and habits, not a diet.", "intro": "The page sets out five practical ideas, each in a few lines:", "items": ["Reframe 'never' as 'not yet'.", "A three-line self-compassion script for the morning after.", "If-then plans for your two or three hardest moments.", "A two-minute evening check-in.", "Small changes to your home environment."], "outro": "It is designed to sit alongside whatever approach your doctor recommends."}, {"type": "chapters", "kicker": "What's on the page", "heading": "Five ideas on one page.", "items": [{"title": "Swap 'never' for 'not yet'", "text": "Catch the 'I always fail' voice and finish its sentence with 'yet'."}, {"title": "Be kind after a slip", "text": "A three-line script that gets you back on track sooner, not softer."}, {"title": "Plan your hardest moments", "text": "Two or three if-then plans, decided in advance, for the times that trip you up."}, {"title": "The two-minute check-in", "text": "Three evening questions: what went well, what was hard, one focus for tomorrow."}, {"title": "Change the room, not just your willpower", "text": "Small changes at home that make the easier choice the obvious one."}]}, {"type": "twoCol", "kicker": "Is this for you?", "heading": "Honest answers, before you buy.", "left": {"title": "It's for you if\u2026", "items": ["you've 'started again on Monday' more times than you can count", "one off day tends to turn into a lost week", "you want a kinder way to think about food and habits"]}, "right": {"title": "It's not for you if\u2026", "items": ["you want a meal plan, calorie targets or a number on the scale", "you're looking for medical advice (please talk to your doctor)", "you want a promise of results; everyone's body is different"]}}, {"type": "reviews", "kicker": "From readers", "heading": "What readers are noticing.", "items": []}, {"type": "price", "kicker": "The price", "heading": "$2.97 for one useful page.", "paras": ["A low price for a short, practical guide you can print and keep."], "items": ["Weight Loss Mindset: The One-Page Reset (PDF)", "Printable, one page", "Instant download"]}, {"type": "faq", "kicker": "Questions", "heading": "A few things people ask.", "items": [{"q": "Is this a diet?", "a": "No. It's a one-page mindset and habits guide. There's no meal plan, no calorie counting and nothing to buy."}, {"q": "Will I lose weight with this?", "a": "We can't promise that, and nobody honestly can. Weight is affected by things like genetics and metabolism too. This page helps with the thinking that makes habits easier to keep. Results vary."}, {"q": "How do I get it?", "a": "Right after checkout you'll get the PDF on screen and by email."}, {"q": "Should I talk to a doctor?", "a": "Yes, before you change how you eat or exercise. This guide is not medical advice."}, {"q": "Why only one page?", "a": "Because a page you actually read and keep on the fridge is more useful than a book you don't finish."}]}]}}, "gift": {"eyebrow": "Free \u00b7 one page", "headline": "The Setback Script: What to Say to Yourself After an Off Day", "subhead": "A free one-page script that stops one slip from turning into a lost week.", "bullets": ["Why the day after a slip matters most", "A three-line self-compassion script", "The 'next choice' rule \u2014 not Monday, the next one"], "bridge": "Your Setback Script is on its way. Before you go\u2026"}, "template": "poster", "templatePreviews": ["fresh", "classic"]};window.CONFIG={"flow": {"frontPrice": 2.97, "upsellPrice": 9.97, "buyLabel": "Limited: ${price}", "steps": ["salespage", "exit-popup (free 1-page)", "checkout", "upsell", "thank-you + downloads + email"], "type": "split", "types": {"sales-first": "Sales page first (popup gift as fallback) \u2014 best for affiliate / email / warm traffic", "gift-first": "Free gift first, then the $ offer on the thank-you step \u2014 best for cold paid traffic", "split": "Split test 50/50 \u2014 the Stats tab shows which earns more per visitor"}}, "copywriters": [{"id": "halbert", "name": "Gary Halbert", "note": "Conversational, story-led, direct"}, {"id": "ogilvy", "name": "David Ogilvy", "note": "Factual, calm, research-first"}, {"id": "schwartz", "name": "Eugene Schwartz", "note": "Awareness-level, mass desire"}, {"id": "sugarman", "name": "Joe Sugarman", "note": "Slippery slide, curiosity"}, {"id": "kennedy", "name": "Dan Kennedy", "note": "No-BS, urgency, offers"}, {"id": "hopkins", "name": "Claude Hopkins", "note": "Scientific advertising, specifics"}], "abTest": {"activeVariants": ["halbert", "ogilvy"], "split": "even"}, "integrations": {"payments": {"provider": "ClickBank", "status": "demo", "note": "Fake checkout. Swap in ClickBank order-form links + IPN webhook later."}, "email": {"provider": "Kit (ConvertKit)", "status": "demo", "note": "Placeholder. Connect with an API key later; MailerLite also fits."}, "hosting": {"provider": "Netlify", "status": "demo", "note": "Tracking calls go to a stub; pages work on GitHub Pages or any static host for now."}, "statsPull": {"schedule": "every 24h", "status": "demo (fake data)", "script": "scripts/pull_stats.py"}}};</script>
+<script src="../../design/frame.js"></script>
+<script>
+{const S=window.FRAME_SALES; if(S){const c=S.copy,P=S.product,h=s=>String(s);
+ const f={name:P.name,eyebrow:c.eyebrow,headline:c.headline,subhead:c.subhead,mainTitle:P.pdfs.main.title,close:c.close,buyLabel:S.buyLabel,inlineCta:S.buyLabel+' ✦',demo:'Demo build · copy variant: '+S.variant};
+ document.querySelectorAll('[data-f]').forEach(e=>e.textContent=f[e.dataset.f]);
+ document.getElementById('body').innerHTML=c.body.map(p=>`<p>${h(p)}</p>`).join('');
+ document.getElementById('bullets').innerHTML=c.bullets.map(b=>`<li>${h(b)}</li>`).join('');
+
+ const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+ const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+ const R={
+  prose:s=>(s.paras||[]).map((p,i)=>`<p${i===0&&s.dropcap?' class="drop"':''}>${esc(p)}</p>`).join(''),
+  panel:s=>`<div class="glass">${(s.items||[]).map(i=>`<h3>${esc(i.title)}</h3><p>${esc(i.text)}</p>`).join('')}</div>`,
+  list:s=>(s.intro?`<p>${esc(s.intro)}</p>`:'')+`<ul class="sparkle-list">${li(s.items)}</ul>`+(s.outro?`<p>${esc(s.outro)}</p>`:''),
+  chapters:s=>`<ol class="chapters">${(s.items||[]).map(i=>`<li><b>${esc(i.title)}</b><span>${esc(i.text)}</span></li>`).join('')}</ol>`,
+  twoCol:s=>`<div class="two">${[s.left,s.right].map(c=>`<div class="glass"><h3>${esc(c?.title)}</h3><ul class="sparkle-list">${li(c?.items)}</ul></div>`).join('')}</div>`,
+  reviews:s=>`<div class="slots">${(s.items&&s.items.length?s.items.map(r=>`<div class="slot" style="font-style:normal;color:var(--ink2)">${esc(r)}</div>`):[1,2,3].map(()=>`<div class="slot">A real reader review goes here.</div>`)).join('')}</div>`,
+  price:s=>(s.paras||[]).map(p=>`<p>${esc(p)}</p>`).join('')+`<ul class="sparkle-list">${li(s.items)}</ul><a class="inline-cta" href="#buy">${esc(S.buyLabel)} ✦</a>`,
+  faq:s=>(s.items||[]).map(i=>`<details><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join('')};
+ if(Array.isArray(c.sections)&&c.sections.length){
+  ['p2','p3'].forEach(id=>document.getElementById(id).remove());
+  document.getElementById('buy').insertAdjacentHTML('beforebegin',c.sections.filter(s=>R[s.type]).map((s,i)=>
+   `<section class="page" id="s${i+1}">${s.kicker?`<p class="kicker">${esc(s.kicker)}</p>`:''}${s.heading?`<h2>${esc(s.heading)}</h2>`:''}${R[s.type](s)}</section>`).join(''));
+ }
+ document.getElementById('buyBtn').addEventListener('click',()=>S.buy());
+ if(S.banner)document.getElementById('p1').insertAdjacentHTML('afterbegin',S.banner);}}
+</script>
+<p class="sr" id="wishStatus" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+<script>
+{
+const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// stars
+document.getElementById('stars').innerHTML=Array.from({length:150},()=>{const s=Math.random()<.15?3:2;
+ return `<i style="left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*100).toFixed(2)}%;width:${s}px;height:${s}px;animation-delay:${(Math.random()*3).toFixed(2)}s;opacity:${(.4+Math.random()*.6).toFixed(2)}"></i>`}).join('');
+
+// sky: night → pink dawn → morning
+const K=[[[248,241,228],[246,238,223],[241,226,203]],[[250,238,222],[248,228,206],[244,212,186]]];
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgb=c=>`rgb(${c.join(',')})`;
+
+// bottles + wishes
+const B=[{el:document.getElementById('bR'),inp:document.getElementById('wR'),side:1,ph:1.7,def:'steady'}];
+const buyWishes=document.getElementById('buyWishes');
+B.forEach(b=>{b.txt=b.el.querySelector('.bw');b.inp.addEventListener('input',()=>{b.txt.textContent=b.inp.value.trim()||b.def;
+  b.txt.setAttribute('font-size',b.txt.textContent.length>9?12:16);buyWishes.textContent='✦ '+b.txt.textContent+' ✦'})});
+const inp2=document.getElementById('wR2');
+inp2.addEventListener('input',()=>{B[0].inp.value=inp2.value;B[0].inp.dispatchEvent(new Event('input'))});
+B[0].inp.addEventListener('input',()=>{if(inp2.value!==B[0].inp.value)inp2.value=B[0].inp.value});
+['wF','wF2'].forEach(id=>document.getElementById(id).addEventListener('submit',e=>{e.preventDefault();document.querySelectorAll('.wishform').forEach(f=>f.classList.add('done'));e.target.querySelector('input').blur();document.getElementById('wishStatus').textContent='Your word: '+B[0].txt.textContent+'. Not a number.';
+  const r=B[0].el.querySelector('svg').getBoundingClientRect();if(!reduce)dust(r.left+r.width/2,r.top+r.height*.6,70,4)}));
+
+// stardust canvas
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let parts=[];
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+size();addEventListener('resize',size);
+const dust=(x,y,n,spd,hue)=>{for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=Math.random()*spd;
+  parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.008+Math.random()*.012,s:1+Math.random()*2.8,h:hue??[38,14,95][Math.random()*3|0]})}};
+
+let P=0,state='float',t0=0,landT=0;
+const buy=document.getElementById('buyBtn'),buyBox=document.getElementById('buywrap');
+
+function pos(b,time){
+  // gutter centre = 10vw from the edge; swing reaches the page edge and just inside the copy
+  const vw=innerWidth,bw=b.el.offsetWidth,gut=vw<=760?vw*.2:vw*.2;
+  const centre=b.side<0?gut/2:vw-gut/2;
+  const tt=reduce?0:time;const sw=Math.sin(tt*.0011+b.ph+P*6);const swing=vw<=760?sw*bw*.35:(sw>0?sw*gut/2:sw*Math.max(0,gut/2-bw*.3)); // out to the page edge, in only just past the copy edge
+  const x=Math.max(4,Math.min(vw-bw-4,centre+swing-bw/2));
+  const y=innerHeight*((innerWidth>760?.24:.16)+P*.48)+Math.sin(tt*.0016+b.ph)*10;
+  const tilt=Math.cos(tt*.0011+b.ph+P*6)*-10*b.side;
+  return {x,y,tilt};
+}
+
+function frame(time){
+  const max=root.scrollHeight-innerHeight;P=max>0?Math.min(1,scrollY/max):0;
+  // breathe: night → a third of the way to dawn → night, over and over (scroll + slow drift)
+  const wave=(1-Math.cos((P*4+(reduce?0:time*.00004))*Math.PI*2))/2, L=wave*.95;
+  ['--sky-top','--sky-mid','--sky-low'].forEach((v,i)=>root.style.setProperty(v,rgb(mix(K[0][i],K[1][i],L))));
+  root.style.setProperty('--p',(L/3).toFixed(3));root.style.setProperty('--end',P.toFixed(3));if(window.onP)onP(P);
+
+  const br=buy.getBoundingClientRect(),inView=br.top<innerHeight*.72&&br.bottom>0;
+  if(state==='float'&&inView){state='fly';t0=time;B.forEach(b=>b.from=pos(b,time))}
+  if(state!=='float'&&!inView&&br.top>innerHeight*.85){state='float';buy.classList.remove('charged');B.forEach(b=>b.el.classList.remove('gone'))}
+
+  B.forEach(b=>{
+    let x,y,tilt,sc=1;
+    if(state==='float'||reduce&&state!=='float'&&false){({x,y,tilt}=pos(b,time))}
+    else{
+      const tx=br.left+br.width/2-b.el.offsetWidth/2+0,ty=br.top+br.height/2-b.el.offsetHeight*.7;
+      const k=reduce?1:Math.min(1,(time-t0)/1100),e=1-Math.pow(1-k,3);
+      // arc in from the side
+      x=b.from.x+(tx-b.from.x)*e;y=b.from.y+(ty-b.from.y)*e-Math.sin(e*Math.PI)*innerHeight*.12;
+      tilt=b.side*-25*e;sc=1-e*.55;
+      if(k>=1&&state==='fly'){state='landed';landT=time;
+        B.forEach(bb=>bb.el.classList.add('gone'));
+        if(!reduce){dust(br.left+br.width/2,br.top+br.height/2,220,8);dust(br.left+br.width/2,br.top+br.height/2,60,3,38)}
+        buy.classList.add('charged');}
+      if(!reduce&&state==='fly'&&Math.random()<.9)dust(x+b.el.offsetWidth/2,y+b.el.offsetHeight*.7,2,1.2);
+    }
+    b.el.style.transform=`translate(${x}px,${y}px) rotate(${tilt}deg) scale(${sc})`;
+    // gentle trail while floating
+    if(!reduce&&state==='float'&&Math.random()<.35){const r=b.el.getBoundingClientRect();parts.push({x:r.left+r.width/2+(Math.random()-.5)*r.width*.4,y:r.bottom-r.height*.12,vx:(Math.random()-.5)*.4,vy:.5+Math.random(),l:1,d:.014,s:1+Math.random()*1.8,h:[38,14,95][Math.random()*3|0]})}
+  });
+  // after landing, the button keeps shedding a little stardust
+  if(!reduce&&state==='landed'&&Math.random()<.5)dust(br.left+Math.random()*br.width,br.top+Math.random()*br.height,1,1.2);
+
+  cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>(p.l-=p.d)>0);
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.02;cx.globalAlpha=p.l;cx.fillStyle=`hsl(${p.h} 90% 55%)`;
+    cx.beginPath();cx.moveTo(p.x,p.y-p.s*2);cx.lineTo(p.x+p.s*.6,p.y);cx.lineTo(p.x,p.y+p.s*2);cx.lineTo(p.x-p.s*.6,p.y);cx.fill();cx.fillRect(p.x-p.s*1.8,p.y-.4,p.s*3.6,.8)}
+  cx.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// the needle sways while you read and settles to centre — a word, never a number
+const ndl=document.querySelector('#bR .needle');
+window.onP=p=>{const a=reduce?0:Math.sin(p*14)*28*(1-p);ndl.style.transform=`rotate(${a.toFixed(1)}deg)`};
+
+// reveals
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.page:not(.hero)').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+// sticky mobile bar: after the hero, hidden on the final screen
+const mbar=document.getElementById('mbar'),hero=document.getElementById('p1'),fin=document.getElementById('buy');
+let heroGone=false,finIn=false;const upd=()=>mbar.classList.toggle('show',heroGone&&!finIn);
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.target===hero)heroGone=!e.isIntersecting;else finIn=e.isIntersecting;upd()}),{threshold:.15});
+io2.observe(hero);io2.observe(fin);
+
+buy.addEventListener('click',()=>{const r=buy.getBoundingClientRect();if(!reduce)dust(r.left+r.width/2,r.top+r.height/2,140,8)});
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false})}));
+}
+</script>
+</body>
+</html>
