@@ -5,6 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 products = json.loads((ROOT/"data/products.json").read_text())
 config = json.loads((ROOT/"data/config.json").read_text())
 stats = json.loads((ROOT/"data/stats.json").read_text())
+emails = json.loads((ROOT/"data/emails.json").read_text())
 
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -26,5 +27,5 @@ for p in products:
     (out/"copy.md").write_text("\n".join(md))
     print("built", p["slug"])
 
-cms = (ROOT/"cms/cms.html").read_text().replace("/*__DATA__*/null", json.dumps({"products": products, "config": config, "stats": stats}))
+cms = (ROOT/"cms/cms.html").read_text().replace("/*__DATA__*/null", json.dumps({"products": products, "config": config, "stats": stats, "emails": emails}))
 (ROOT/"index.html").write_text(cms); print("built CMS -> index.html")

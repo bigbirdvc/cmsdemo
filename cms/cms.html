@@ -48,6 +48,16 @@ iframe{width:100%;height:620px;border:1px solid var(--line);border-radius:12px;b
 .modalbg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;padding:20px}
 .modalbg.on{display:flex}.modalbg .card{max-width:520px}
 code{background:#f0eee8;padding:2px 6px;border-radius:5px}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff;margin-bottom:14px}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit}.seg button.on{background:var(--ink);color:#fff}
+.em{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
+.day{font-weight:700;font-size:12px;text-align:center;background:#f0eee8;border-radius:8px;padding:8px 4px}.day b{display:block;font-size:20px}
+.em .meta{font-size:12px;color:var(--muted)}.em .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.btn.sm{padding:6px 12px;font-size:13px}
+.ed{grid-column:1/-1;display:grid;gap:8px}.ed textarea{font:14px/1.5 system-ui;padding:10px;border:1px solid var(--line);border-radius:8px;min-height:220px;width:100%}
+.ed input[type=text]{width:100%}.sent{color:var(--good);font-size:12px}
+.gap{font-size:12px;color:var(--muted);padding:2px 0 8px 84px}
 </style></head><body>
 <div class="app">
 <aside>
@@ -70,10 +80,10 @@ code{background:#f0eee8;padding:2px 6px;border-radius:5px}
 <div class="toast" id="toast"></div>
 <script>
 const DATA = /*__DATA__*/null;
-const {products, config, stats} = DATA;
+const {products, config, stats, emails} = DATA;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let ov = store.get('cms_overrides',{}); ov.products=ov.products||{};
-let state = {view:'overview', product:null, tab:'stats', range:30};
+let state = {view:'overview', product:null, tab:'stats', range:30, seg:'free', edit:null, draft:null};
 const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString(), money=n=>'$'+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), pct=n=>(n*100).toFixed(1)+'%';
 const flow=()=>({...config.flow,...(ov.flow||{})});
 const P=s=>products.find(p=>p.slug===s);
@@ -138,8 +148,8 @@ function overview(){
 }
 function productView(){
   const p=P(state.product), t=theme(p);
-  const tabs=['stats','sales copy','design','flow','files'];
-  const body={stats:pStats,'sales copy':pCopy,design:pDesign,flow:pFlow,files:pFiles}[state.tab](p,t);
+  const tabs=['stats','sales copy','emails','design','flow','files'];
+  const body={stats:pStats,'sales copy':pCopy,emails:pEmails,design:pDesign,flow:pFlow,files:pFiles}[state.tab](p,t);
   return `<header><span class="dot" style="background:${t.palette.accent};width:14px;height:14px"></span><h2>${p.name}</h2><span class="pill">${p.status}</span><span class="sp"></span>
    <a class="lnk" href="products/${p.slug}/index.html" target="_blank">Open live page ↗</a></header>
    <div class="tabs">${tabs.map(x=>`<button class="tab ${state.tab===x?'on':''}" data-tab="${x}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div>${body}`;
@@ -160,6 +170,59 @@ function pCopy(p){
    <span class="st">${written?(on?'<span class="pill">In A/B test</span>':'<span class="muted">Written · paused</span>'):(on?'<span class="pill demo">Queued for pipeline</span>':'<span class="muted">Not written</span>')}</span></label>`}).join('')}
   </div>${Object.entries(p.variants).map(([v,c])=>`<div class="variant"><span class="muted">${config.copywriters.find(x=>x.id===v)?.name}</span><h4>${c.headline}</h4><p class="muted" style="margin:0 0 8px">${c.subhead}</p>
    <a class="lnk" target="_blank" href="products/${p.slug}/index.html?v=${v}">Preview this version ↗</a> · <a class="lnk" target="_blank" href="https://github.com/bigbirdvc/cmsdemo/blob/main/products/${p.slug}/copy.md">copy.md</a></div>`).join('')}`}
+/* ---------- emails ---------- */
+const eStore=()=>store.get('cms_emails',{});
+function seq(slug,seg){const o=eStore()[slug]?.[seg]; return (o||emails[slug][seg]).slice().sort((a,b)=>a.day-b.day)}
+function setSeq(slug,seg,list){const all=eStore(); all[slug]=all[slug]||{}; all[slug][seg]=list; store.set('cms_emails',all)}
+const sentLog=()=>store.get('cms_sent',[]);
+function emailStats(id){let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return {open:.32+(h%140)/1000,click:.03+(h%50)/1000}}
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function pEmails(p){
+  const segName={free:'Free signups',buyer:'Buyers'}, list=seq(p.slug,state.seg), es=stats.products[p.slug].email;
+  const audience=state.seg==='free'?Math.round(es.list_size*.7):Math.round(es.list_size*.3);
+  let prev=null;
+  return `<div class="seg">${['free','buyer'].map(s=>`<button class="${state.seg===s?'on':''}" onclick="state.seg='${s}';state.edit=null;render()">${segName[s]}</button>`).join('')}</div>
+  <p class="muted" style="margin-top:0">${state.seg==='free'?'Starts when someone joins through the exit popup. Goal: deliver the free page, build trust, then offer the '+money(flow().frontPrice)+' guide. Leaves this sequence when they buy.':'Starts at purchase. Goal: deliver the PDF, get them using it, offer the '+money(flow().upsellPrice)+' add-on once, ask for feedback.'} · ${fmt(audience)} subscribers in this segment (demo).</p>
+  ${list.map((e,i)=>{const st=emailStats(e.id), sent=sentLog().filter(x=>x.id===e.id).at(-1);
+    const gap=prev===null?'':`<div class="gap">↓ ${e.day-prev} day${e.day-prev===1?'':'s'} later</div>`; prev=e.day;
+    return gap+`<div class="em"><div class="day">DAY<b>${e.day}</b></div><div><b>${esc(e.subject)}</b><div class="meta">Email ${i+1} · open ${pct(st.open)} · click ${pct(st.click)}${e.custom?' · added by you':''}</div>${sent?`<div class="sent">✓ Sent now to ${fmt(sent.n)} at ${new Date(sent.t).toLocaleString()}${sent.demo?' (demo)':''}</div>`:''}</div>
+    <div class="acts"><button class="btn sec sm" onclick="state.edit=state.edit==='${e.id}'?null:'${e.id}';render()">${state.edit===e.id?'Close':'Edit'}</button><button class="btn sm" onclick="askSend('${p.slug}','${e.id}')">Send</button></div>
+    ${state.edit===e.id?`<div class="ed"><label>Send on day <input type="number" min="0" id="ed-day" value="${e.day}" style="width:80px"></label><input type="text" id="ed-sub" value="${esc(e.subject)}"><textarea id="ed-body">${esc(e.body)}</textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="saveEmail('${p.slug}','${e.id}')">Save</button><button class="btn sec sm" onclick="delEmail('${p.slug}','${e.id}')">Delete</button><span class="muted" style="align-self:center;font-size:12px">Merge tags: {{first_name}} {{sales_link}} {{download_link}} {{upsell_link}} {{front_price}} {{upsell_price}}</span></div></div>`:''}</div>`}).join('')}
+  <div class="card" style="margin-top:18px"><h3>+ New email for ${segName[state.seg].toLowerCase()}</h3>
+   ${state.draft?`<p class="muted">Claude's draft. Edit anything, then add it to the sequence or send it now.</p>
+     <div class="ed"><label>Send on day <input type="number" min="0" id="nd-day" value="${state.draft.day}" style="width:80px"></label><input type="text" id="nd-sub" value="${esc(state.draft.subject)}"><textarea id="nd-body">${esc(state.draft.body)}</textarea>
+     <div style="display:flex;gap:8px"><button class="btn sm" onclick="addDraft('${p.slug}',false)">Add to sequence</button><button class="btn sm" onclick="addDraft('${p.slug}',true)">Add + Send now</button><button class="btn sec sm" onclick="state.draft=null;render()">Discard</button></div></div>`
+   :`<p class="muted" style="margin-top:0">Describe the email you want and Claude writes it in the product's voice. You confirm or edit before it goes anywhere.</p>
+     <p><input type="text" id="nd-title" placeholder="Working title (optional) — e.g. Weekend reset" style="width:100%"></p>
+     <p><textarea id="nd-desc" placeholder="What should it do? e.g. A Friday email reminding people the weekend is when habits slip, with one if-then plan for Saturday night. Soft link to the guide." style="width:100%;min-height:90px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px"></textarea></p>
+     <button class="btn" id="draftbtn" onclick="draftEmail('${p.slug}')">Write it for me</button> <span id="draftmsg" class="muted"></span>`}
+  </div>
+  <div class="card"><h3>Your edits</h3><p class="muted" style="margin:0 0 10px">Edits save in this browser. To make them permanent, copy them and paste them into a Claude chat ("update emails in cmsdemo"). Once Netlify is connected, edits save to the repo on their own.</p>
+   <button class="btn sec sm" onclick="copyText(JSON.stringify(eStore(),null,1),'Email edits copied')">Copy edits</button> <button class="btn sec sm" onclick="if(confirmReset())render()">Reset this sequence</button></div>`}
+function askSend(slug,id,list){const e=(list||seq(slug,state.seg)).find(x=>x.id===id), es=stats.products[slug].email, n=state.seg==='free'?Math.round(es.list_size*.7):Math.round(es.list_size*.3);
+  const m=document.createElement('div'); m.className='modalbg on'; m.innerHTML=`<div class="card"><h3>Send this email now?</h3><p><b>${esc(e.subject)}</b></p><p class="muted">Goes to ${fmt(n)} ${state.seg==='free'?'free signups':'buyers'} of ${P(slug).name} immediately. This can't be undone.</p><button class="btn" id="go">Send now</button> <button class="btn sec" id="no">Cancel</button></div>`;
+  document.body.append(m); m.querySelector('#no').onclick=()=>m.remove(); m.querySelector('#go').onclick=()=>{m.remove();sendNow(slug,id,list)}}
+function confirmReset(){const all=eStore(); if(all[state.product]) delete all[state.product][state.seg]; store.set('cms_emails',all); toast('Sequence reset to the written version'); return true}
+function copyText(t,msg){try{navigator.clipboard.writeText(t).then(()=>toast(msg),()=>toast('Copy blocked by the browser'))}catch(e){toast('Copy blocked by the browser')}}
+function saveEmail(slug,id){const l=seq(slug,state.seg), e=l.find(x=>x.id===id); e.day=+$('#ed-day').value; e.subject=$('#ed-sub').value; e.body=$('#ed-body').value; setSeq(slug,state.seg,l); state.edit=null; toast('Email saved'); render()}
+function delEmail(slug,id){setSeq(slug,state.seg,seq(slug,state.seg).filter(x=>x.id!==id)); state.edit=null; toast('Email removed'); render()}
+async function sendNow(slug,id,list){
+  const e=(list||seq(slug,state.seg)).find(x=>x.id===id), es=stats.products[slug].email, n=state.seg==='free'?Math.round(es.list_size*.7):Math.round(es.list_size*.3);
+  let demo=true; try{const r=await fetch('/.netlify/functions/send-email',{method:'POST',body:JSON.stringify({product:slug,segment:state.seg,subject:e.subject,body:e.body})}); demo=!r.ok}catch(_){}
+  const log=sentLog(); log.push({id,t:Date.now(),n,demo}); store.set('cms_sent',log);
+  toast(demo?`Sent to ${fmt(n)} subscribers (demo — ${config.integrations.email.provider} not connected)`:`Sent to ${fmt(n)} subscribers`); render()}
+async function draftEmail(slug){
+  const p=P(slug), title=$('#nd-title').value.trim(), desc=$('#nd-desc').value.trim(); if(!desc){toast('Describe the email first');return}
+  const v=Object.values(p.variants)[0], body={product:{name:p.name,slug},segment:state.seg,title,description:desc,context:{subjects:seq(slug,state.seg).map(e=>e.subject),summary:v.headline+' — '+v.bullets.join('; ')}};
+  $('#draftbtn').disabled=true; $('#draftmsg').textContent='Claude is writing…';
+  try{const r=await fetch('/.netlify/functions/draft-email',{method:'POST',body:JSON.stringify(body)}); if(!r.ok) throw 0; const d=await r.json();
+    state.draft={subject:d.subject,body:d.body,day:(seq(slug,state.seg).at(-1)?.day||0)+3}; render(); return}catch(_){}
+  $('#draftbtn').disabled=false;
+  $('#draftmsg').innerHTML=`Live drafting needs the Netlify + Claude API connection, which isn't set up yet. For now: <a class="lnk" href="#" onclick="event.preventDefault();copyText(document.getElementById('reqtxt').value,'Request copied — paste it in a Claude chat')">copy this request</a> and paste it in a Claude chat. I'll write the email and add it here.<textarea id="reqtxt" hidden>New email for ${p.name} (${state.seg==='free'?'free signup':'buyer'} sequence) in bigbirdvc/cmsdemo.\nTitle: ${title||'(none)'}\nWhat it should do: ${desc}</textarea>`}
+function addDraft(slug,send){const l=seq(slug,state.seg), id=slug.slice(0,2)+'-'+state.seg[0]+'x'+Date.now().toString(36);
+  l.push({id,day:+$('#nd-day').value,subject:$('#nd-sub').value,body:$('#nd-body').value,custom:true}); setSeq(slug,state.seg,l); state.draft=null;
+  if(send){render();askSend(slug,id,l)} else {toast('Added to the sequence'); render()}}
 function pDesign(p,t){
   const names={bg:'Background',surface:'Panels',ink:'Text',muted:'Soft text',accent:'Accent / button',accent2:'Highlight'};
   return `<div class="grid2"><div>
