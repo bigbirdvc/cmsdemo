@@ -1,0 +1,163 @@
+/* CORE FRAME runtime — renders every product page from window.PRODUCT + window.CONFIG.
+   Demo integrations: ClickBank checkout, Kit email and Netlify tracking are faked here. */
+(function(){
+const P = window.PRODUCT, C = JSON.parse(JSON.stringify(window.CONFIG));
+const page = document.body.dataset.page;
+const store = { get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
+                set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}} };
+
+/* CMS overrides (saved from the CMS Design / Flow / Copy tabs) */
+const ov = store.get('cms_overrides',{});
+if (ov.flow) Object.assign(C.flow, ov.flow);
+const pov = (ov.products||{})[P.slug]||{};
+const theme = {palette:{...P.theme.palette,...(pov.palette||{})}, scroller:pov.scroller||P.theme.scroller, motifs:pov.motifs||P.theme.motifs};
+for (const [k,v] of Object.entries(theme.palette)) document.documentElement.style.setProperty('--'+k, v);
+const active = (pov.activeVariants||C.abTest.activeVariants).filter(v=>P.variants[v]);
+const money = n => '$'+Number(n).toFixed(2);
+const buyLabel = price => C.flow.buyLabel.replace('${price}', money(price));
+
+/* Tracking (Netlify function stub) */
+const qs = new URLSearchParams(location.search);
+if (qs.get('utm_source')) sessionStorage.setItem('src', qs.get('utm_source'));
+const source = sessionStorage.getItem('src') || (document.referrer ? 'referral' : 'direct');
+function track(event, data={}){
+  const e = {t:Date.now(), product:P.slug, page, event, source, variant:store.get('variant_'+P.slug,null), ...data};
+  const log = store.get('cms_events',[]); log.push(e); store.set('cms_events', log.slice(-500));
+  if (location.hostname.endsWith('netlify.app')) { try{navigator.sendBeacon('/.netlify/functions/track', JSON.stringify(e))}catch(_){} }
+  console.log('[track]', e);
+}
+
+/* Shared chrome */
+const el = (h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+document.body.prepend(el('<div class="frame" aria-hidden="true"></div>'));
+document.body.prepend(el(`<div class="brandbar">${P.name}</div>`));
+document.body.append(scroller(theme.scroller));
+const main = document.querySelector('main');
+
+/* ---------------- SALES PAGE ---------------- */
+if (page==='sales'){
+  let v = qs.get('v'); if(!P.variants[v]){ v = store.get('variant_'+P.slug,null); if(!active.includes(v)){ v = active[Math.floor(Math.random()*active.length)]||Object.keys(P.variants)[0]; } }
+  store.set('variant_'+P.slug, v);
+  const c = P.variants[v];
+  main.innerHTML = `
+    <p class="eyebrow">${c.eyebrow}</p>
+    <h1 class="headline">${c.headline}</h1>
+    <p class="subhead">${c.subhead}</p>
+    <div class="motif">${theme.motifs.map(motif).join('')}</div>
+    <section class="block">${c.body.map(p=>`<p>${p}</p>`).join('')}</section>
+    <section class="block"><h2>Inside the one-page guide</h2><ul class="ticks">${c.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></section>
+    <div class="motif">${theme.motifs.slice().reverse().map(motif).join('')}</div>
+    <section class="block"><p class="close">${c.close}</p><p style="text-align:center;color:var(--muted);margin:0">Instant PDF download. Delivered to your inbox too.</p></section>
+    <p class="disclaimer">${P.slug.includes('weight')?'This guide is about mindset and habits. It is not medical advice or a diet plan; talk to a doctor before changing how you eat or exercise. Results vary.':'For personal development and entertainment. Results vary and depend on your own actions.'}<br>Demo build · copy variant: ${v}</p>`;
+  buyBar(buyLabel(C.flow.frontPrice), ()=>checkout('front', C.flow.frontPrice, ()=>location.href='upsell.html'));
+  track('view');
+  exitPopup();
+}
+
+/* ---------------- UPSELL ---------------- */
+if (page==='upsell'){
+  const u = P.upsell;
+  main.innerHTML = `
+    <p class="eyebrow">Your order is confirmed — one optional add-on</p>
+    <h1 class="headline">${u.headline}</h1>
+    <p class="subhead">${u.body}</p>
+    <div class="motif">${theme.motifs.map(motif).join('')}</div>
+    <section class="block"><h2>${P.pdfs.upsell.title}</h2><ul class="ticks">${u.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></section>
+    <p style="text-align:center"><button class="btn ghost" id="no">No thanks, take me to my download</button></p>`;
+  buyBar('Yes, add it — '+buyLabel(C.flow.upsellPrice), ()=>checkout('upsell', C.flow.upsellPrice, ()=>location.href='thanks.html?u=1'));
+  main.querySelector('#no').onclick = ()=>{track('upsell_decline'); location.href='thanks.html?u=0'};
+  track('view');
+}
+
+/* ---------------- THANK YOU / DOWNLOADS ---------------- */
+if (page==='thanks'){
+  const up = qs.get('u')==='1';
+  const files = [P.pdfs.main].concat(up?[P.pdfs.upsell]:[]);
+  main.innerHTML = `
+    <p class="eyebrow">Thank you</p>
+    <h1 class="headline">Your downloads are ready</h1>
+    <p class="subhead">We've also emailed them to you, so you'll always have a copy.</p>
+    ${files.map(f=>`<a class="dl" href="${f.file}" download><span><b>${f.title}</b><br><small>${f.pages} page PDF</small></span><span class="btn" style="padding:12px 20px">Download</span></a>`).join('')}
+    <p class="demo-note">Demo: email sending is simulated (${C.integrations.email.provider} not connected yet).</p>`;
+  track('downloads_view',{upsell:up});
+  track('email_sent',{files:files.map(f=>f.file)});
+}
+
+/* ---------------- pieces ---------------- */
+function buyBar(label, onClick){
+  const b = el(`<div class="buybar"><button class="btn">${label}</button></div>`);
+  b.querySelector('.btn').onclick = onClick; document.body.append(b);
+}
+function checkout(kind, price, done){
+  track('checkout_open',{kind,price});
+  const m = el(`<div class="modal open"><div class="card">
+    <button class="x" aria-label="Close">×</button>
+    <h3>Secure checkout</h3><p style="color:var(--muted);margin:0">${kind==='front'?P.pdfs.main.title:P.pdfs.upsell.title}</p>
+    <p style="font:700 2rem/1 var(--display);margin:18px 0">${money(price)}</p>
+    <button class="btn" id="pay">Complete demo purchase</button>
+    <p class="demo-note">${C.integrations.payments.provider} demo — no card needed, nothing is charged.</p></div></div>`);
+  document.body.append(m);
+  m.querySelector('.x').onclick=()=>{m.remove();track('checkout_abandon',{kind})};
+  m.querySelector('#pay').onclick=()=>{track('purchase',{kind,price}); m.remove(); done()};
+}
+function exitPopup(){
+  if (sessionStorage.getItem('popup_'+P.slug)) return;
+  const show = ()=>{
+    if (sessionStorage.getItem('popup_'+P.slug) || document.querySelector('.modal.open')) return;
+    sessionStorage.setItem('popup_'+P.slug,'1'); track('popup_view');
+    const m = el(`<div class="modal open"><div class="card">
+      <button class="x" aria-label="Close">×</button>
+      <h3>${P.popup.headline}</h3><p style="color:var(--muted)">${P.popup.body}</p>
+      <form><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn">Send it to me</button></form>
+      <p class="demo-note">Demo: ${C.integrations.email.provider} not connected — the PDF downloads right here.</p></div></div>`);
+    document.body.append(m);
+    m.querySelector('.x').onclick=()=>m.remove();
+    m.querySelector('form').onsubmit=(ev)=>{ev.preventDefault(); track('email_signup');
+      m.querySelector('.card').innerHTML=`<h3>Sent!</h3><p style="color:var(--muted)">It's on its way to your inbox. Grab it now too:</p>
+      <a class="dl" href="${P.pdfs.free.file}" download><span><b>${P.pdfs.free.title}</b><br><small>Free · 1 page PDF</small></span></a>
+      <button class="btn ghost" onclick="this.closest('.modal').remove()">Back to the page</button>`};
+  };
+  document.addEventListener('mouseout', e=>{ if(!e.relatedTarget && e.clientY<=0) show(); });
+  setTimeout(show, qs.get('popup')==='1'?400:25000);           // mobile / no-mouse fallback; ?popup=1 forces it for demos
+}
+
+/* Motifs: tiny SVG icons in the product's palette */
+function motif(name){
+  const a='var(--accent)', b='var(--accent2)', m='var(--muted)';
+  const s = {
+    candle:`<rect x="20" y="24" width="14" height="26" rx="3" fill="${m}"/><path d="M27 8c5 7 4 12 0 14-4-2-5-7 0-14z" fill="${b}"/><path d="M27 13c2 4 2 6 0 8-2-2-2-4 0-8z" fill="${a}"/>`,
+    seal:`<circle cx="27" cy="27" r="19" fill="${a}"/><circle cx="27" cy="27" r="13" fill="none" stroke="${b}" stroke-width="2"/><path d="M27 18l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="${b}"/>`,
+    scroll:`<rect x="12" y="14" width="30" height="28" rx="3" fill="${m}"/><circle cx="12" cy="14" r="5" fill="${b}"/><circle cx="42" cy="42" r="5" fill="${b}"/><path d="M18 22h18M18 28h18M18 34h12" stroke="${a}" stroke-width="2"/>`,
+    tape:`<circle cx="24" cy="27" r="16" fill="${a}"/><circle cx="24" cy="27" r="6" fill="var(--bg)"/><rect x="24" y="36" width="26" height="8" fill="${b}"/><path d="M30 36v4M36 36v4M42 36v4M48 36v4" stroke="var(--bg)" stroke-width="1.5"/>`,
+    apple:`<path d="M27 18c-8-5-17 0-15 12 2 10 8 15 15 12 7 3 13-2 15-12 2-12-7-17-15-12z" fill="${a}"/><path d="M27 18c0-5 2-8 6-10" stroke="${b}" stroke-width="3" fill="none"/>`,
+    water:`<path d="M27 8c9 12 14 20 14 27a14 14 0 0 1-28 0c0-7 5-15 14-27z" fill="${b}"/><path d="M20 34a7 7 0 0 0 7 7" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>`
+  }[name]||'';
+  return `<svg viewBox="0 0 54 54" aria-hidden="true">${s}</svg>`;
+}
+
+/* Scroller: the element that travels down the page with the reader */
+function scroller(kind){
+  const wrap = el('<div class="scroller" aria-hidden="true"></div>');
+  if (kind==='sun-system'){
+    wrap.innerHTML = `<svg id="sc" viewBox="0 0 120 120" style="position:absolute;left:0;width:120px;height:120px">
+      <circle cx="60" cy="60" r="16" fill="var(--accent2)"/><circle cx="60" cy="60" r="22" fill="var(--accent)" opacity=".25"/>
+      <g id="o1"><circle cx="60" cy="60" r="34" fill="none" stroke="var(--muted)" stroke-opacity=".35"/><circle cx="94" cy="60" r="5" fill="var(--accent)"/></g>
+      <g id="o2"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--muted)" stroke-opacity=".25"/><circle cx="60" cy="8" r="4" fill="var(--ink)"/></g></svg>`;
+  } else if (kind==='tape-measure'){
+    let ticks=''; for(let i=0;i<=40;i++){const y=i*25; ticks+=`<line x1="${i%4?44:36}" y1="${y}" x2="56" y2="${y}" stroke="var(--bg)" stroke-width="2"/>`+(i%4?'':`<text x="30" y="${y+4}" font-size="11" text-anchor="end" fill="var(--muted)">${i*5}</text>`)}
+    wrap.innerHTML = `<div id="tapeclip" style="position:absolute;top:0;left:40px;width:80px;height:0;overflow:hidden">
+      <svg viewBox="0 0 80 1000" width="80" height="1000" style="position:absolute;left:-40px"><rect x="34" y="0" width="22" height="1000" fill="var(--accent2)"/>${ticks}</svg></div>
+      <svg id="sc" viewBox="0 0 60 60" style="position:absolute;left:44px;width:60px;height:60px"><rect x="2" y="2" width="56" height="56" rx="14" fill="var(--accent)"/><circle cx="30" cy="30" r="10" fill="var(--bg)"/></svg>`;
+  }
+  const update = ()=>{
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const p = Math.min(1, scrollY/max), y = 40 + p*(innerHeight-200);
+    const sc = wrap.querySelector('#sc'); if(!sc) return;
+    sc.style.top = y+'px';
+    if (kind==='sun-system'){ wrap.querySelector('#o1').setAttribute('transform',`rotate(${p*720} 60 60)`); wrap.querySelector('#o2').setAttribute('transform',`rotate(${-p*360} 60 60)`); }
+    if (kind==='tape-measure'){ wrap.querySelector('#tapeclip').style.height = (y+10)+'px'; }
+  };
+  addEventListener('scroll', update, {passive:true}); addEventListener('resize', update); requestAnimationFrame(update);
+  return wrap;
+}
+})();

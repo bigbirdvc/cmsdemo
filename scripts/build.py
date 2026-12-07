@@ -1,0 +1,30 @@
+"""Build everything: product pages (sales / upsell / thanks), copy.md per product, and the CMS (index.html).
+Run: python3 scripts/build.py   (after make_pdfs.py and pull_stats.py)"""
+import json, pathlib
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+products = json.loads((ROOT/"data/products.json").read_text())
+config = json.loads((ROOT/"data/config.json").read_text())
+stats = json.loads((ROOT/"data/stats.json").read_text())
+
+PAGE = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><link rel="stylesheet" href="../../design/frame.css"></head>
+<body data-page="{page}"><main></main>
+<script>window.PRODUCT={product};window.CONFIG={config};</script>
+<script src="../../design/frame.js"></script></body></html>
+"""
+for p in products:
+    out = ROOT/"products"/p["slug"]; out.mkdir(parents=True, exist_ok=True)
+    for page, file in [("sales", "index.html"), ("upsell", "upsell.html"), ("thanks", "thanks.html")]:
+        (out/file).write_text(PAGE.format(title=p["name"], page=page, product=json.dumps(p), config=json.dumps(config)))
+    md = [f"# {p['name']} — sales copy\n"]
+    for v, c in p["variants"].items():
+        name = next(x["name"] for x in config["copywriters"] if x["id"] == v)
+        md += [f"\n## Variant: {v} (style of {name})\n", f"**Eyebrow:** {c['eyebrow']}\n", f"# {c['headline']}\n", f"*{c['subhead']}*\n",
+               *[para + "\n" for para in c["body"]], *[f"- {b}" for b in c["bullets"]], f"\n**Close:** {c['close']}\n"]
+    md += ["\n## Exit popup\n", f"**{p['popup']['headline']}** — {p['popup']['body']}\n", "\n## Upsell\n", f"**{p['upsell']['headline']}** — {p['upsell']['body']}\n", *[f"- {b}" for b in p["upsell"]["bullets"]]]
+    (out/"copy.md").write_text("\n".join(md))
+    print("built", p["slug"])
+
+cms = (ROOT/"cms/cms.html").read_text().replace("/*__DATA__*/null", json.dumps({"products": products, "config": config, "stats": stats}))
+(ROOT/"index.html").write_text(cms); print("built CMS -> index.html")

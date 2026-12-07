@@ -1,0 +1,23 @@
+{
+  "flow": {
+    "frontPrice": 2.97,
+    "upsellPrice": 9.97,
+    "buyLabel": "Limited: ${price}",
+    "steps": ["salespage", "exit-popup (free 1-page)", "checkout", "upsell", "thank-you + downloads + email"]
+  },
+  "copywriters": [
+    {"id": "halbert", "name": "Gary Halbert", "note": "Conversational, story-led, direct"},
+    {"id": "ogilvy", "name": "David Ogilvy", "note": "Factual, calm, research-first"},
+    {"id": "schwartz", "name": "Eugene Schwartz", "note": "Awareness-level, mass desire"},
+    {"id": "sugarman", "name": "Joe Sugarman", "note": "Slippery slide, curiosity"},
+    {"id": "kennedy", "name": "Dan Kennedy", "note": "No-BS, urgency, offers"},
+    {"id": "hopkins", "name": "Claude Hopkins", "note": "Scientific advertising, specifics"}
+  ],
+  "abTest": {"activeVariants": ["halbert", "ogilvy"], "split": "even"},
+  "integrations": {
+    "payments": {"provider": "ClickBank", "status": "demo", "note": "Fake checkout. Swap in ClickBank order-form links + IPN webhook later."},
+    "email": {"provider": "Kit (ConvertKit)", "status": "demo", "note": "Placeholder. Connect with an API key later; MailerLite also fits."},
+    "hosting": {"provider": "Netlify", "status": "demo", "note": "Tracking calls go to a stub; pages work on GitHub Pages or any static host for now."},
+    "statsPull": {"schedule": "every 24h", "status": "demo (fake data)", "script": "scripts/pull_stats.py"}
+  }
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salespage CMS</title>
+<style>
+:root{--bg:#f5f4f0;--panel:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e6e4de;--accent:#3b5bdb;--good:#2b8a3e;--warn:#b7791f}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:#1d1d1f;color:#ddd;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+aside h1{font-size:15px;margin:0 6px 20px;color:#fff;letter-spacing:.02em}
+aside .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#888;margin:18px 8px 6px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:#ddd;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit}
+.nav:hover{background:#2c2c2e}.nav.on{background:#3a3a3c;color:#fff}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.newbtn{margin:14px 4px 0;width:calc(100% - 8px);padding:10px;border-radius:8px;border:1px dashed #666;background:none;color:#ccc;cursor:pointer;font:inherit}
+main{padding:26px 34px 60px;max-width:1240px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+header h2{margin:0;font-size:24px}.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:#e7f5ec;color:var(--good)}
+.pill.demo{background:#fff4e0;color:var(--warn)}
+header .sp{flex:1}a.lnk{color:var(--accent);text-decoration:none;font-weight:600}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:16px 0 22px}
+.tab{background:none;border:0;padding:10px 14px;cursor:pointer;font:inherit;color:var(--muted);border-bottom:2px solid transparent}
+.tab.on{color:var(--ink);border-color:var(--ink);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi small{color:var(--muted);display:block}.kpi b{font-size:22px;font-variant-numeric:tabular-nums}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.card h3{margin:0 0 12px;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:1000px){.grid2{grid-template-columns:1fr}.app{grid-template-columns:1fr}aside{position:static;height:auto}}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:500}tr.click{cursor:pointer}tr.click:hover{background:#faf9f6}
+select,input[type=number],input[type=text]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.btn{font:inherit;font-weight:600;padding:9px 16px;border-radius:8px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.cw{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.cw input{margin-top:4px;width:18px;height:18px}.cw .st{margin-left:auto;font-size:12px;white-space:nowrap}
+.variant{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+.variant h4{margin:0 0 4px;font-size:16px}
+.rules li{margin:4px 0}.muted{color:var(--muted)}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.sw label{display:flex;align-items:center;gap:8px;font-size:13px}
+.sw input{width:38px;height:30px;border:1px solid var(--line);border-radius:6px;padding:0;background:none}
+iframe{width:100%;height:620px;border:1px solid var(--line);border-radius:12px;background:#000}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.step{flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfaf7}
+.step b{display:block}.arrow{align-self:center;color:var(--muted)}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+.modalbg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;padding:20px}
+.modalbg.on{display:flex}.modalbg .card{max-width:520px}
+code{background:#f0eee8;padding:2px 6px;border-radius:5px}
+</style></head><body>
+<div class="app">
+<aside>
+  <h1>◐ Salespage CMS</h1>
+  <button class="nav" data-go="overview">▦ Overview</button>
+  <div class="lbl">Products</div><div id="plist"></div>
+  <button class="newbtn" id="newp">+ New product</button>
+  <div class="lbl">System</div>
+  <button class="nav" data-go="design-core">◎ Core design frame</button>
+  <button class="nav" data-go="integrations">⚙ Integrations</button>
+</aside>
+<main id="main"></main>
+</div>
+<div class="modalbg" id="newmodal"><div class="card">
+  <h3>New product</h3>
+  <p>Start a new chat and say:</p>
+  <p><code>New product: "Weight Loss Mindset" — use bigbirdvc/cmsdemo</code></p>
+  <p class="muted">The pipeline researches the topic, writes the PDFs (free 1-page, $front 1-page, $upsell 2-page) and copy for each ticked copywriter, builds the pages on the core frame, registers the product here and pushes. It appears in this list after the next build.</p>
+  <button class="btn" onclick="this.closest('.modalbg').classList.remove('on')">Got it</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DATA = /*__DATA__*/null;
+const {products, config, stats} = DATA;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let ov = store.get('cms_overrides',{}); ov.products=ov.products||{};
+let state = {view:'overview', product:null, tab:'stats', range:30};
+const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString(), money=n=>'$'+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), pct=n=>(n*100).toFixed(1)+'%';
+const flow=()=>({...config.flow,...(ov.flow||{})});
+const P=s=>products.find(p=>p.slug===s);
+const theme=p=>({palette:{...p.theme.palette,...(ov.products[p.slug]?.palette||{})},scroller:ov.products[p.slug]?.scroller||p.theme.scroller,motifs:ov.products[p.slug]?.motifs||p.theme.motifs});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+function save(){store.set('cms_overrides',ov);toast('Saved — product pages pick this up immediately')}
+
+/* ---------- stats maths ---------- */
+function agg(slug, range, variant){
+  const days=stats.products[slug].days.slice(-range), fp=stats.prices.front, up=stats.prices.upsell;
+  const tot={visits:0,sales:0,upsells:0,popup_views:0,email_signups:0}, src={}, vars={}, series=[];
+  for(const d of days){let dv=0,dr=0;
+    for(const [v,rows] of Object.entries(d.variants)){ if(variant&&v!==variant) continue;
+      vars[v]=vars[v]||{visits:0,sales:0,upsells:0};
+      for(const [s,r] of Object.entries(rows)){ src[s]=src[s]||{visits:0,sales:0,upsells:0};
+        for(const k in tot) tot[k]+=r[k]; for(const o of [src[s],vars[v]]){o.visits+=r.visits;o.sales+=r.sales;o.upsells+=r.upsells}
+        dv+=r.visits; dr+=r.sales*fp+r.upsells*up; }}
+    series.push({date:d.date,visits:dv,revenue:dr});}
+  const rev=o=>o.sales*fp+o.upsells*up;
+  tot.revenue=rev(tot); tot.cr=tot.sales/tot.visits||0; tot.epc=tot.revenue/tot.visits||0; tot.take=tot.upsells/tot.sales||0;
+  for(const o of [...Object.values(src),...Object.values(vars)]){o.revenue=rev(o);o.cr=o.sales/o.visits||0;o.epc=o.revenue/o.visits||0}
+  return {tot,src,vars,series};
+}
+function kpis(t,email){return `<div class="kpis">
+  ${[['Visitors',fmt(t.visits)],['Sales',fmt(t.sales)],['Conversion',pct(t.cr)],['Upsell take',pct(t.take)],['Revenue',money(t.revenue)],['EPC',money(t.epc)],['Email signups',fmt(t.email_signups)],...(email?[['Open rate',pct(email.open_rate)]]:[])]
+   .map(([a,b])=>`<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('')}</div>`}
+function chart(series,color='#3b5bdb'){
+  const w=900,h=200,pad=30,mx=Math.max(...series.map(s=>s.revenue))||1, mv=Math.max(...series.map(s=>s.visits))||1;
+  const x=i=>pad+i*(w-2*pad)/(series.length-1||1), y=(v,m)=>h-pad-(v/m)*(h-2*pad);
+  const line=(k,m)=>series.map((s,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(s[k],m).toFixed(1)}`).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto">
+   <path d="${line('visits',mv)}" fill="none" stroke="#c9c6bd" stroke-width="2"/>
+   <path d="${line('revenue',mx)}" fill="none" stroke="${color}" stroke-width="2.5"/>
+   <text x="${pad}" y="16" font-size="12" fill="${color}">Revenue/day (peak ${money(mx)})</text>
+   <text x="${w-pad}" y="16" font-size="12" fill="#999" text-anchor="end">Visitors/day (peak ${fmt(mv)})</text>
+   <text x="${pad}" y="${h-8}" font-size="11" fill="#999">${series[0].date}</text><text x="${w-pad}" y="${h-8}" font-size="11" fill="#999" text-anchor="end">${series.at(-1).date}</text></svg>`}
+const rangeSel=()=>`<select id="range"><option value="7" ${state.range==7?'selected':''}>Last 7 days</option><option value="30" ${state.range==30?'selected':''}>Last 30 days</option></select>`;
+function table(rows,first){return `<table><tr><th>${first}</th><th>Visitors</th><th>Sales</th><th>Conv.</th><th>Revenue</th><th>EPC</th></tr>${rows.map(([n,o])=>`<tr><td>${n}</td><td>${fmt(o.visits)}</td><td>${fmt(o.sales)}</td><td>${pct(o.cr)}</td><td>${money(o.revenue)}</td><td>${money(o.epc)}</td></tr>`).join('')}</table>`}
+
+/* ---------- views ---------- */
+function render(){
+  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.go===state.view||n.dataset.p===state.product&&state.view==='product'));
+  const m=$('#main');
+  if(state.view==='overview') m.innerHTML=overview();
+  if(state.view==='product') m.innerHTML=productView();
+  if(state.view==='design-core') m.innerHTML=coreDesign();
+  if(state.view==='integrations') m.innerHTML=integrations();
+  bind();
+}
+function overview(){
+  let all={visits:0,sales:0,upsells:0,email_signups:0,revenue:0}, series=null, rows=[];
+  for(const p of products){const a=agg(p.slug,state.range); for(const k in all) all[k]+=a.tot[k]; rows.push([p,a.tot]);
+    series=series?series.map((s,i)=>({date:s.date,visits:s.visits+a.series[i].visits,revenue:s.revenue+a.series[i].revenue})):a.series;}
+  all.cr=all.sales/all.visits; all.epc=all.revenue/all.visits; all.take=all.upsells/all.sales;
+  const ev=store.get('cms_events',[]).slice(-8).reverse();
+  return `<header><h2>All products</h2><span class="pill demo">Demo data · pulled ${stats.pulled_at.replace('T',' ').replace('Z',' UTC')}</span><span class="sp"></span>${rangeSel()}</header>
+  <p class="muted">Stats refresh every 24 hours. ClickBank, Kit and Netlify are in demo mode until connected.</p>
+  ${kpis(all)}<div class="card">${chart(series)}</div>
+  <div class="card"><h3>Products</h3><table><tr><th>Product</th><th>Visitors</th><th>Sales</th><th>Conv.</th><th>Upsell take</th><th>Revenue</th><th>EPC</th></tr>
+  ${rows.map(([p,t])=>`<tr class="click" data-open="${p.slug}"><td><span class="dot" style="display:inline-block;background:${theme(p).palette.accent};margin-right:8px"></span>${p.name}</td><td>${fmt(t.visits)}</td><td>${fmt(t.sales)}</td><td>${pct(t.cr)}</td><td>${pct(t.take)}</td><td>${money(t.revenue)}</td><td>${money(t.epc)}</td></tr>`).join('')}</table></div>
+  <div class="card"><h3>Live demo events (this browser)</h3>${ev.length?`<table><tr><th>Time</th><th>Product</th><th>Event</th><th>Variant</th><th>Source</th></tr>${ev.map(e=>`<tr><td>${new Date(e.t).toLocaleTimeString()}</td><td>${e.product}</td><td>${e.event}${e.kind?' ('+e.kind+')':''}</td><td>${e.variant||'—'}</td><td>${e.source}</td></tr>`).join('')}</table>`:'<p class="muted">Click through a sales page and your test events show up here.</p>'}</div>`;
+}
+function productView(){
+  const p=P(state.product), t=theme(p);
+  const tabs=['stats','sales copy','design','flow','files'];
+  const body={stats:pStats,'sales copy':pCopy,design:pDesign,flow:pFlow,files:pFiles}[state.tab](p,t);
+  return `<header><span class="dot" style="background:${t.palette.accent};width:14px;height:14px"></span><h2>${p.name}</h2><span class="pill">${p.status}</span><span class="sp"></span>
+   <a class="lnk" href="products/${p.slug}/index.html" target="_blank">Open live page ↗</a></header>
+   <div class="tabs">${tabs.map(x=>`<button class="tab ${state.tab===x?'on':''}" data-tab="${x}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div>${body}`;
+}
+function pStats(p,t){const a=agg(p.slug,state.range), e=stats.products[p.slug].email;
+  return `<div style="display:flex;justify-content:flex-end;margin-bottom:10px">${rangeSel()}</div>${kpis(a.tot,e)}
+  <div class="card">${chart(a.series,t.palette.accent)}</div>
+  <div class="grid2"><div class="card"><h3>Traffic sources</h3>${table(Object.entries(a.src).sort((x,y)=>y[1].revenue-x[1].revenue),'Source')}</div>
+  <div class="card"><h3>A/B test — copy variants</h3>${table(Object.entries(a.vars).map(([v,o])=>[config.copywriters.find(c=>c.id===v)?.name||v,o]),'Copywriter')}
+   <p class="muted" style="margin-bottom:0">Leader: <b>${(()=>{const b=Object.entries(a.vars).sort((x,y)=>y[1].epc-x[1].epc)[0];return (config.copywriters.find(c=>c.id===b[0])?.name||b[0])+' at '+money(b[1].epc)+' EPC'})()}</b></p></div></div>
+  <div class="card"><h3>Email (${config.integrations.email.provider} · demo)</h3><div class="kpis" style="margin:0">
+   ${[['List size',fmt(e.list_size)],['Open rate',pct(e.open_rate)],['Click rate',pct(e.click_rate)],['Unsubscribe',pct(e.unsub_rate)],['Popup → signup',pct(a.tot.email_signups/a.tot.popup_views)]].map(([x,y])=>`<div class="kpi"><small>${x}</small><b>${y}</b></div>`).join('')}</div></div>`}
+function pCopy(p){
+  const act=ov.products[p.slug]?.activeVariants||config.abTest.activeVariants, queued=ov.products[p.slug]?.queued||[];
+  return `<div class="card"><h3>Pick copywriters</h3><p class="muted">Each ticked copywriter gets their own version of the sales page. Visitors are split evenly between them and the results show on the Stats tab.</p>
+  ${config.copywriters.map(c=>{const written=!!p.variants[c.id], on=act.includes(c.id)||queued.includes(c.id);
+   return `<label class="cw"><input type="checkbox" data-cw="${c.id}" ${on?'checked':''}><span><b>${c.name}</b><br><span class="muted">${c.note}</span></span>
+   <span class="st">${written?(on?'<span class="pill">In A/B test</span>':'<span class="muted">Written · paused</span>'):(on?'<span class="pill demo">Queued for pipeline</span>':'<span class="muted">Not written</span>')}</span></label>`}).join('')}
+  </div>${Object.entries(p.variants).map(([v,c])=>`<div class="variant"><span class="muted">${config.copywriters.find(x=>x.id===v)?.name}</span><h4>${c.headline}</h4><p class="muted" style="margin:0 0 8px">${c.subhead}</p>
+   <a class="lnk" target="_blank" href="products/${p.slug}/index.html?v=${v}">Preview this version ↗</a> · <a class="lnk" target="_blank" href="https://github.com/bigbirdvc/cmsdemo/blob/main/products/${p.slug}/copy.md">copy.md</a></div>`).join('')}`}
+function pDesign(p,t){
+  const names={bg:'Background',surface:'Panels',ink:'Text',muted:'Soft text',accent:'Accent / button',accent2:'Highlight'};
+  return `<div class="grid2"><div>
+  <div class="card"><h3>Uses the core frame</h3><p class="muted" style="margin:0">Frame, headline, Buy button and scroller positions are shared by every product. <a class="lnk" href="#" data-go2="design-core">See the core rules →</a></p></div>
+  <div class="card"><h3>Colours</h3><div class="sw">${Object.entries(t.palette).map(([k,v])=>`<label><input type="color" data-col="${k}" value="${v}">${names[k]}</label>`).join('')}</div></div>
+  <div class="card"><h3>Scroller (follows the reader down the page)</h3><select id="scroller">${[['sun-system','Sun & star system'],['tape-measure','Tape measure']].map(([v,n])=>`<option value="${v}" ${t.scroller===v?'selected':''}>${n}</option>`).join('')}</select>
+   <p class="muted" style="margin-bottom:0">Add more scrollers in <code>design/frame.js → scroller()</code>.</p></div>
+  <div class="card"><h3>Motifs</h3><div class="sw">${['candle','seal','scroll','tape','apple','water'].map(m=>`<label><input type="checkbox" style="width:18px;height:18px" data-motif="${m}" ${t.motifs.includes(m)?'checked':''}>${m}</label>`).join('')}</div></div>
+  <button class="btn" id="savedesign">Save design</button> <button class="btn sec" id="resetdesign">Reset to default</button>
+  </div><div><iframe id="prev" src="products/${p.slug}/index.html"></iframe></div></div>`}
+function pFlow(){const f=flow();
+  return `<div class="card"><h3>Sales flow (shared by all products)</h3><div class="flow">
+   <div class="step"><b>1 · Sales page</b><span class="muted">Buy bar, bottom centre</span></div><span class="arrow">→</span>
+   <div class="step"><b>Exit popup</b><span class="muted">Free 1-page PDF for an email</span></div><span class="arrow">→</span>
+   <div class="step"><b>2 · Checkout</b><span class="muted">${config.integrations.payments.provider} (demo)</span></div><span class="arrow">→</span>
+   <div class="step"><b>3 · Upsell</b><span class="muted">${money(f.upsellPrice)} 2-page add-on</span></div><span class="arrow">→</span>
+   <div class="step"><b>4 · Downloads</b><span class="muted">PDFs + delivery email</span></div></div></div>
+  <div class="card"><h3>Prices & button</h3><p><label>Front-end price $ <input type="number" step="0.01" id="fp" value="${f.frontPrice}"></label></p>
+   <p><label>Upsell price $ <input type="number" step="0.01" id="upp" value="${f.upsellPrice}"></label></p>
+   <p><label>Buy button text <input type="text" id="bl" value="${f.buyLabel}" size="26"></label> <span class="muted">— <code>\${price}</code> is replaced with the price</span></p>
+   <button class="btn" id="saveflow">Save flow</button></div>
+  <div class="card"><h3>Test each step</h3>${products.map(p=>`<p><b>${p.name}:</b> <a class="lnk" target="_blank" href="products/${p.slug}/index.html">Sales page</a> · <a class="lnk" target="_blank" href="products/${p.slug}/index.html?popup=1">Sales page + popup</a> · <a class="lnk" target="_blank" href="products/${p.slug}/upsell.html">Upsell</a> · <a class="lnk" target="_blank" href="products/${p.slug}/thanks.html?u=1">Downloads</a></p>`).join('')}</div>`}
+function pFiles(p){const gh=`https://github.com/bigbirdvc/cmsdemo/blob/main/products/${p.slug}/`;
+  return `<div class="card"><h3>Product PDFs</h3><table><tr><th>File</th><th>Role</th><th>Pages</th><th></th></tr>
+  ${Object.entries(p.pdfs).map(([k,f])=>`<tr><td>${f.title}</td><td>${{free:'Free lead magnet',main:'Front-end '+money(flow().frontPrice),upsell:'Upsell '+money(flow().upsellPrice)}[k]}</td><td>${f.pages}</td><td><a class="lnk" href="products/${p.slug}/${f.file}" download>Download</a></td></tr>`).join('')}</table></div>
+  <div class="card"><h3>Source files (GitHub)</h3><p><a class="lnk" target="_blank" href="${gh}research.md">research.md</a> · <a class="lnk" target="_blank" href="${gh}copy.md">copy.md</a> · <a class="lnk" target="_blank" href="https://github.com/bigbirdvc/cmsdemo/blob/main/data/products.json">products.json</a></p>
+  <p class="muted" style="margin:0">Videos: host on YouTube, Vimeo or Bunny and add the link to products.json. Don't commit video files to the repo.</p></div>`}
+function coreDesign(){return `<header><h2>Core design frame</h2></header><p class="muted">Every product page is built on these rules (<code>design/frame.css</code> + <code>design/frame.js</code>). Products only change colours, motifs and scroller.</p>
+  <div class="card"><ol class="rules"><li><b>Frame</b> — double border around the whole viewport, 14px inset, with medallions top and bottom centre.</li>
+  <li><b>Headline</b> — centred at the top, serif, <code>clamp(2.2rem, 5.5vw, 3.8rem)</code>, with an eyebrow line above and a subhead below.</li>
+  <li><b>Buy button</b> — fixed bottom centre, same place on every page, label <code>${flow().buyLabel}</code>.</li>
+  <li><b>Scroller</b> — lives in the right gutter and travels down as the reader scrolls (sun & star system, tape measure…).</li>
+  <li><b>Content blocks</b> — 720px column, rounded panels, accent tick bullets, motif rows between sections.</li>
+  <li><b>Exit popup</b> — shows when the cursor leaves the top of the window (or after 25s on mobile), offering the free 1-page PDF.</li></ol></div>
+  <div class="grid2">${products.map(p=>`<div><p><b>${p.name}</b></p><iframe src="products/${p.slug}/index.html" style="height:460px"></iframe></div>`).join('')}</div>`}
+function integrations(){return `<header><h2>Integrations</h2></header>${Object.entries(config.integrations).map(([k,i])=>`<div class="card"><h3>${i.provider} <span class="pill demo">${i.status}</span></h3><p class="muted" style="margin:0">${i.note||''} ${i.schedule?'Schedule: '+i.schedule+' · <code>'+i.script+'</code>':''}</p></div>`).join('')}`}
+
+/* ---------- events ---------- */
+function bind(){
+  const r=$('#range'); if(r) r.onchange=()=>{state.range=+r.value;render()};
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;render()});
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b.dataset.open));
+  document.querySelectorAll('[data-go2]').forEach(b=>b.onclick=e=>{e.preventDefault();state.view=b.dataset.go2;render()});
+  document.querySelectorAll('[data-cw]').forEach(c=>c.onchange=()=>{const p=P(state.product), o=ov.products[p.slug]=ov.products[p.slug]||{};
+    const ticked=[...document.querySelectorAll('[data-cw]:checked')].map(x=>x.dataset.cw);
+    if(!ticked.some(id=>p.variants[id])){c.checked=true;toast('Keep at least one written version live');return}
+    o.activeVariants=ticked.filter(id=>p.variants[id]); o.queued=ticked.filter(id=>!p.variants[id]); save(); render()});
+  const sd=$('#savedesign'); if(sd){
+    const collect=()=>{const p=P(state.product), o=ov.products[p.slug]=ov.products[p.slug]||{}; o.palette={};
+      document.querySelectorAll('[data-col]').forEach(i=>o.palette[i.dataset.col]=i.value); o.scroller=$('#scroller').value;
+      o.motifs=[...document.querySelectorAll('[data-motif]:checked')].map(i=>i.dataset.motif);};
+    sd.onclick=()=>{collect();save();$('#prev').contentWindow.location.reload()};
+    $('#resetdesign').onclick=()=>{const o=ov.products[state.product]||{};delete o.palette;delete o.scroller;delete o.motifs;save();render()};
+  }
+  const sf=$('#saveflow'); if(sf) sf.onclick=()=>{ov.flow={frontPrice:+$('#fp').value,upsellPrice:+$('#upp').value,buyLabel:$('#bl').value};save()};
+}
+function open(slug){state.view='product';state.product=slug;state.tab='stats';render()}
+$('#plist').innerHTML=products.map(p=>`<button class="nav" data-p="${p.slug}"><span class="dot" style="background:${theme(p).palette.accent}"></span>${p.name}</button>`).join('');
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>open(b.dataset.p));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{state.view=b.dataset.go;render()});
+$('#newp').onclick=()=>$('#newmodal').classList.add('on');
+render();
+</script></body></html>
