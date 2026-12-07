@@ -23,6 +23,8 @@ for p in products:
         elif p.get("template") and (ROOT/"design/templates"/(p["template"]+".skin.html")).exists():  # gift/upsell/thanks: core frame + the template's skin
             html = html.replace(f'<body data-page="{page}">', f'<body data-page="{page}">' + (ROOT/"design/templates"/(p["template"]+".skin.html")).read_text(), 1)
         (out/file).write_text(html)
+    for t in p.get("templatePreviews", []):  # extra sales-page designs to compare: products/<slug>/preview-<template>.html
+        (out/f"preview-{t}.html").write_text((ROOT/"design/templates"/(t+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", json.dumps(p)).replace("{{CONFIG}}", json.dumps(config)))
     md = [f"# {p['name']} — sales copy\n"]
     for v, c in p["variants"].items():
         name = next(x["name"] for x in config["copywriters"] if x["id"] == v)

@@ -9,7 +9,7 @@ Repo: `bigbirdvc/cmsdemo`. This repo is the single source of truth. Chats don't 
 - `data/config.json` — shared flow (prices, Buy label), copywriter list, A/B settings, integrations
 - `data/emails.json` — email sequences per product (`free`, `buyer`). New-email requests pasted from the CMS: write the email, add it here, rebuild, push.
 - `data/stats.json` — written by `scripts/pull_stats.py` every 24h (demo data for now)
-- `design/templates/<name>.html` — optional custom sales-page design. Set `"template": "<name>"` on a product; the template fills copy from `window.FRAME_SALES` (set by frame.js) and keeps the shared checkout, exit popup, A/B variants and tracking. Upsell/gift/thanks pages still use the core frame. Manifestation Mindset uses `storybook`.
+- `design/templates/<name>.html` — optional custom sales-page design. Set `"template": "<name>"` on a product; the template fills copy from `window.FRAME_SALES` (set by frame.js) and keeps the shared checkout, exit popup, A/B variants and tracking. Upsell/gift/thanks pages use the core frame plus the template's `<name>.skin.html` if it exists (inserted by build.py). Optional `"templatePreviews": ["<name>"]` on a product builds extra designs to compare at `products/<slug>/preview-<name>.html`. Templates of one family (storybook, garden, balloon) share fonts, layout and engine: same hand, different palette, scene and right-gutter object. Manifestation Mindset uses `storybook`; Weight Loss Mindset uses `garden` (preview: `balloon`).
 - `products/<slug>/` — generated pages (`index.html` sales, `upsell.html`, `thanks.html`), `copy.md`, `research.md`, PDFs
 
 ## Core design rules (never break per product)
