@@ -3,6 +3,7 @@
 (function(){
 const P = window.PRODUCT, C = JSON.parse(JSON.stringify(window.CONFIG));
 const page = document.body.dataset.page;
+const tpl = document.body.dataset.template; // custom page template (design/templates/<name>.html): no frame chrome, the template renders the copy
 const store = { get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
                 set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}} };
 
@@ -11,7 +12,7 @@ const ov = store.get('cms_overrides',{});
 if (ov.flow) Object.assign(C.flow, ov.flow);
 const pov = (ov.products||{})[P.slug]||{};
 const theme = {palette:{...P.theme.palette,...(pov.palette||{})}, scroller:pov.scroller||P.theme.scroller, motifs:pov.motifs||P.theme.motifs};
-for (const [k,v] of Object.entries(theme.palette)) document.documentElement.style.setProperty('--'+k, v);
+if (!tpl) for (const [k,v] of Object.entries(theme.palette)) document.documentElement.style.setProperty('--'+k, v);
 const active = (pov.activeVariants||C.abTest.activeVariants).filter(v=>P.variants[v]);
 const money = n => '$'+Number(n).toFixed(2);
 const buyLabel = price => C.flow.buyLabel.replace('${price}', money(price));
@@ -35,9 +36,11 @@ function track(event, data={}){
 
 /* Shared chrome */
 const el = (h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+if (!tpl){
 document.body.prepend(el('<div class="frame" aria-hidden="true"></div>'));
 document.body.prepend(el(`<div class="brandbar">${P.name}</div>`));
 document.body.append(scroller(theme.scroller));
+}
 const main = document.querySelector('main');
 
 /* ---------------- SALES PAGE ---------------- */
@@ -46,6 +49,12 @@ if (page==='sales'){
   store.set('variant_'+P.slug, v);
   const c = P.variants[v];
   const fromGift = qs.get('from')==='gift';
+  if (tpl){
+    window.FRAME_SALES = {product:P, variant:v, copy:c, buyLabel:buyLabel(C.flow.frontPrice),
+      buy:()=>checkout('front', C.flow.frontPrice, ()=>location.href='upsell.html'),
+      banner: fromGift?`<a class="dl" href="${P.pdfs.free.file}" download style="display:block;margin:0 auto 30px;max-width:520px;padding:14px;border:1px solid var(--acc);border-radius:14px;color:var(--ink);text-decoration:none"><b>✓ ${P.gift.bridge}</b><br><small>Download ${P.pdfs.free.title}</small></a>`:''};
+    track('view'); if (!fromGift) exitPopup();
+  } else {
   main.innerHTML = (fromGift?`<a class="dl" href="${P.pdfs.free.file}" download style="margin:0 0 40px"><span><b>✓ ${P.gift.bridge}</b><br><small>Grab ${P.pdfs.free.title} now — it's in your inbox too</small></span><span class="btn" style="padding:12px 20px">Download</span></a>`:'') + `
     <p class="eyebrow">${c.eyebrow}</p>
     <h1 class="headline">${c.headline}</h1>
@@ -59,6 +68,7 @@ if (page==='sales'){
   buyBar(buyLabel(C.flow.frontPrice), ()=>checkout('front', C.flow.frontPrice, ()=>location.href='upsell.html'));
   track('view');
   if (!fromGift) exitPopup();
+  }
 }
 
 /* ---------------- GIFT OPT-IN (gift-first flow) ---------------- */

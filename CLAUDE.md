@@ -9,6 +9,7 @@ Repo: `bigbirdvc/cmsdemo`. This repo is the single source of truth. Chats don't 
 - `data/config.json` — shared flow (prices, Buy label), copywriter list, A/B settings, integrations
 - `data/emails.json` — email sequences per product (`free`, `buyer`). New-email requests pasted from the CMS: write the email, add it here, rebuild, push.
 - `data/stats.json` — written by `scripts/pull_stats.py` every 24h (demo data for now)
+- `design/templates/<name>.html` — optional custom sales-page design. Set `"template": "<name>"` on a product; the template fills copy from `window.FRAME_SALES` (set by frame.js) and keeps the shared checkout, exit popup, A/B variants and tracking. Upsell/gift/thanks pages still use the core frame. Manifestation Mindset uses `storybook`.
 - `products/<slug>/` — generated pages (`index.html` sales, `upsell.html`, `thanks.html`), `copy.md`, `research.md`, PDFs
 
 ## Core design rules (never break per product)

@@ -17,7 +17,10 @@ PAGE = """<!DOCTYPE html>
 for p in products:
     out = ROOT/"products"/p["slug"]; out.mkdir(parents=True, exist_ok=True)
     for page, file in [("sales", "index.html"), ("gift", "gift.html"), ("upsell", "upsell.html"), ("thanks", "thanks.html")]:
-        (out/file).write_text(PAGE.format(title=p["name"], page=page, product=json.dumps(p), config=json.dumps(config)))
+        html = PAGE.format(title=p["name"], page=page, product=json.dumps(p), config=json.dumps(config))
+        if page == "sales" and p.get("template"):  # custom sales-page design: design/templates/<template>.html
+            html = (ROOT/"design/templates"/(p["template"]+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", json.dumps(p)).replace("{{CONFIG}}", json.dumps(config))
+        (out/file).write_text(html)
     md = [f"# {p['name']} — sales copy\n"]
     for v, c in p["variants"].items():
         name = next(x["name"] for x in config["copywriters"] if x["id"] == v)
