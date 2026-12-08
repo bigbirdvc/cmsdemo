@@ -302,7 +302,8 @@ const robj=$('robj'); let word=OBJ.label||''; robj.innerHTML=OBJ.svg(word);
 $('ptitle').textContent=P.name; $('mName').textContent=P.name;
 /* VIDEO (optional, per product, set in the CMS): sits right under the hero headline (default position) */
 const V=S.video||P.video;
-if(V&&V.enabled){const show=src=>{if(!src)return;$('vidEl').src=src;$('vid').hidden=false;S.track&&$('vidEl').addEventListener('play',()=>S.track('video_play'),{once:true})};
+if(V&&V.enabled){const show=src=>{if(!src)return;const ve=$('vidEl');ve.addEventListener('loadedmetadata',()=>{if(ve.videoWidth)$('vid').hidden=false},{once:true});ve.addEventListener('error',()=>{$('vid').hidden=true;ve.removeAttribute('src')},{once:true});ve.src=src; // only shown once a real, playable video has loaded
+  S.track&&$('vidEl').addEventListener('play',()=>S.track('video_play'),{once:true})};
   if(V.local){try{const rq=indexedDB.open('cms_media',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('files');
     rq.onsuccess=()=>{const g=rq.result.transaction('files').objectStore('files').get(P.slug+':video');g.onsuccess=()=>show(g.result?URL.createObjectURL(g.result):(V.file?(window.VIDEO_BASE||'')+'video/'+V.file:''))}}catch(e){}}
   else if(V.file) show((window.VIDEO_BASE||'')+'video/'+V.file);}
