@@ -561,9 +561,7 @@ const BURSTS={
     land:(x,y,bw)=>{for(let i=0;i<3;i++)setTimeout(()=>addFx(1000,(g,k)=>{g.strokeStyle=`rgba(242,169,59,${.85*(1-k)})`;g.lineWidth=4*(1-k)+1;g.shadowColor='#F2A93B';g.shadowBlur=12;g.beginPath();g.arc(x,y,30+k*(170+i*50),0,6.283);g.stroke()}),i*160);
       addFx(1300,(g,k)=>{g.strokeStyle=`rgba(255,240,214,${.9*(1-k)})`;g.lineWidth=3;g.lineCap='round';g.shadowColor='#F2A93B';g.shadowBlur=10;for(const side of[-1,1])for(let j=0;j<3;j++){const r=bw*.55+j*16+k*40;g.beginPath();g.arc(x,y,r,side<0?Math.PI*.8:-Math.PI*.2,side<0?Math.PI*1.2:Math.PI*.2);g.stroke()}});
       buy.classList.add('gongshake');setTimeout(()=>buy.classList.remove('gongshake'),600);
-      setTimeout(()=>addFx(2600,(g,k)=>{const p=Math.min(1,k*6),sc=1.8-.8*(1-Math.pow(1-p,3)),a=k<.8?1:(1-k)/.2,sx=x+bw*.5,sy2=y-40;g.globalAlpha=a;g.translate(sx,sy2);g.rotate(-.18);g.scale(sc,sc);
-        g.fillStyle='#C2301E';g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=6;g.fillRect(-40,-22,80,44);g.shadowBlur=0;g.strokeStyle='#FFE9D0';g.lineWidth=2;g.strokeRect(-35,-17,70,34);
-        g.fillStyle='#FFE9D0';g.font='700 22px Kalam,cursive';g.textAlign='center';g.textBaseline='middle';g.fillText('Begin!',0,1)}),380)},
+    },
     idle:br=>{if(Math.random()<.02)addFx(1200,(g,k)=>{g.strokeStyle=`rgba(242,169,59,${.4*(1-k)})`;g.lineWidth=2;g.beginPath();g.arc((br.left+br.right)/2,(br.top+br.bottom)/2,br.height*.6+k*80,0,6.283);g.stroke()})}},
   splash:{ // water: drops fall; on landing a crown splash
     trail:r=>parts.push({x:r.left+r.width*.5,y:r.bottom-6,vx:0,vy:rnd(.5,1),l:1,d:.014,s:rnd(1.5,2.5),h:195,g:.06,shape:'drop'}),
