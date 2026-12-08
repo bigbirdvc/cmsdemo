@@ -48,6 +48,7 @@ h1,h2,h3{font-family:var(--fh);font-weight:400;line-height:1.1;text-wrap:balance
 .p-stars i{background:#fff;animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
 .p-bubbles i{border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);animation:rise linear infinite}
 @keyframes rise{from{transform:translateY(0)}to{transform:translateY(-110vh)}}
+.p-mist i{animation:mist ease-in-out infinite alternate}@keyframes mist{to{transform:translateX(30vw) scaleY(1.3);opacity:.5}}
 .p-embers i{animation:rise linear infinite}
 .p-ticks i{animation:rise linear infinite}
 .p-sparks i{background:var(--acc);box-shadow:0 0 8px var(--acc);animation:drift ease-in-out infinite alternate}
@@ -437,6 +438,7 @@ const PARTICLES={
   bubbles:()=>Array.from({length:40},()=>{const s=6+Math.random()*22;return `<i style="left:${Math.random()*100}%;top:${100+Math.random()*20}%;width:${s}px;height:${s}px;animation-duration:${(14+Math.random()*18).toFixed(1)}s;animation-delay:-${(Math.random()*30).toFixed(1)}s"></i>`}).join(''),
   sparks:()=>Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:3px;height:3px;animation-duration:${(3+Math.random()*4).toFixed(1)}s"></i>`).join(''),
   ticks:()=>Array.from({length:70},()=>{const up=Math.random()<.55;return `<i style="left:${Math.random()*100}%;top:${100+Math.random()*20}%;width:2px;height:${6+Math.random()*14}px;border-radius:1px;background:${up?'#4FE3A5':'#FF7A8A'};opacity:.35;animation-duration:${(16+Math.random()*20).toFixed(1)}s;animation-delay:-${(Math.random()*36).toFixed(1)}s"></i>`}).join(''),
+  mist:()=>Array.from({length:7},(_,i)=>`<i style="left:${-20+Math.random()*80}%;top:${10+i*13}%;width:${50+Math.random()*40}vw;height:${10+Math.random()*10}vh;border-radius:50%;background:radial-gradient(ellipse,rgba(255,236,210,.10),transparent 70%);animation-duration:${(40+Math.random()*30).toFixed(0)}s;animation-delay:-${(Math.random()*60).toFixed(0)}s"></i>`).join(''),
   embers:()=>Array.from({length:45},()=>{const s=2+Math.random()*3;return `<i style="left:${Math.random()*100}%;top:${100+Math.random()*20}%;width:${s}px;height:${s}px;background:${Math.random()<.5?'#FFB347':'#FF6A3D'};box-shadow:0 0 8px #FF9A3D;opacity:.7;animation-duration:${(12+Math.random()*16).toFixed(1)}s;animation-delay:-${(Math.random()*28).toFixed(1)}s"></i>`}).join(''),
   none:()=>''};
 $('parts').className='parts p-'+T.particles; $('parts').innerHTML=(PARTICLES[T.particles]||PARTICLES.none)();
@@ -500,32 +502,43 @@ let parts=[];
    idle(br)        what keeps happening on the button afterwards
    Particle fields: x y vx vy l(ife) d(ecay) s(ize) h(ue) g(ravity) shape [r spin, sway, orbit, text, ring] */
 const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
+let fxs=[]; // one-off drawn effects (rings, beams, lines, strokes): {t0, dur, draw(g,k,x,y)}
+const addFx=(dur,draw)=>fxs.push({t0:performance.now(),dur,draw});
 const BURSTS={
-  stardust:{ // manifestation: glitter pours from the bottle; on landing a VORTEX of stars spirals into the button, then one bright pop
+  stardust:{ // MANIFESTATION: glitter pours from the bottle. Landing: stars spiral IN (vortex), then a column of light rises from the button and one soft halo ring opens. No spray.
     trail:r=>parts.push({x:r.left+r.width*.5+rnd(-6,6),y:r.top+r.height*.2,vx:rnd(-.2,.2),vy:rnd(.3,1),l:1,d:.012,s:rnd(.8,2),h:pick([48,320]),g:.03,shape:'star'}),
-    land:(x,y)=>{for(let i=0;i<180;i++){const a=rnd(0,6.283),R=rnd(90,200);parts.push({orbit:{cx:x,cy:y,a,R,w:rnd(.05,.09)},x,y,vx:0,vy:0,l:1,d:.009,s:rnd(1,2.6),h:pick([48,48,320]),g:0,shape:'star'})}
-      setTimeout(()=>{for(let i=0;i<90;i++){const a=rnd(0,6.283),v=rnd(1,7);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.014,s:rnd(1,2.5),h:48,g:.02,shape:'star'})}},700)},
-    idle:br=>parts.push({x:rnd(br.left,br.right),y:br.top,vx:rnd(-.2,.2),vy:rnd(-1.2,-.4),l:1,d:.012,s:rnd(.8,1.8),h:48,g:-.005,shape:'star'})},
-  confetti:{ // weight loss: paper bits flutter off the tape; on landing two CONFETTI CANNONS fire up from the button's ends and flutter down
-    trail:r=>parts.push({x:r.left+r.width*.5,y:r.bottom-8,vx:rnd(-.6,.6),vy:rnd(.2,.8),l:1,d:.01,s:rnd(1.5,2.5),h:pick([340,200,140]),g:.02,sway:rnd(.5,1.5),r:rnd(0,6),shape:'rect'}),
-    land:(x,y,bw)=>{[-1,1].forEach(side=>{for(let i=0;i<110;i++){const a=-Math.PI/2+side*rnd(.15,.75),v=rnd(7,15);parts.push({x:x+side*bw*.45,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:rnd(.005,.009),s:rnd(2,4),h:pick([340,200,140,40]),g:.22,drag:.94,sway:rnd(.6,1.8),r:rnd(0,6),shape:'rect'})}})},
-    idle:br=>{if(Math.random()<.3)parts.push({x:rnd(br.left-60,br.right+60),y:-10,vx:0,vy:rnd(.6,1.4),l:1,d:.004,s:rnd(2,3.5),h:pick([340,200,140]),g:.01,sway:1.2,r:rnd(0,6),shape:'rect'})}},
-  coins:{ // forex: tiny up/down ticks drop off the monitor; on landing COINS RAIN from the top of the screen and bounce on the button, with a rising candle row
+    land:(x,y)=>{for(let i=0;i<150;i++){const a=rnd(0,6.283),R=rnd(90,200);parts.push({orbit:{cx:x,cy:y,a,R,w:rnd(.05,.09)},x,y,vx:0,vy:0,l:1,d:.009,s:rnd(1,2.6),h:pick([48,48,320]),g:0,shape:'star'})}
+      setTimeout(()=>{addFx(1600,(g,k)=>{const h=innerHeight*.7*Math.min(1,k*2.2),w=60*(1-k*.6),gr=g.createLinearGradient(0,y-h,0,y);gr.addColorStop(0,'rgba(255,240,190,0)');gr.addColorStop(1,`rgba(255,226,140,${.55*(1-k)})`);g.fillStyle=gr;g.fillRect(x-w/2,y-h,w,h)});
+        addFx(1400,(g,k)=>{g.strokeStyle=`rgba(255,214,107,${.7*(1-k)})`;g.lineWidth=2.5;g.beginPath();g.ellipse(x,y,40+k*220,(40+k*220)*.35,0,0,6.283);g.stroke()})},650)},
+    idle:br=>{if(Math.random()<.5)parts.push({x:rnd(br.left,br.right),y:br.top,vx:rnd(-.2,.2),vy:rnd(-1.2,-.4),l:1,d:.012,s:rnd(.8,1.8),h:48,g:-.005,shape:'star'})}},
+  confetti:{ // WEIGHT LOSS: soft pink ticks peel off the tape. Landing: a measuring tape WRAPS round the button in a loop and cinches tight, then a soft checkmark draws itself above.
+    trail:r=>{if(Math.random()<.5)parts.push({x:r.left+r.width*.5,y:r.bottom-6,vx:rnd(-.3,.3),vy:rnd(.4,.9),l:1,d:.012,s:rnd(4,7),h:340,g:.01,shape:'tick'})},
+    land:(x,y,bw)=>{const rx=bw*.62,ry=46;
+      addFx(1500,(g,k)=>{const sweep=Math.min(1,k*1.6)*6.283*1.25,cinch=k>.6?1-(k-.6)*.25:1;g.lineCap='round';
+        for(let s=0;s<sweep;s+=.05){const a=-Math.PI/2+s,px=x+Math.cos(a)*rx*cinch,py=y+Math.sin(a)*ry*cinch+(s/6.283)*6;g.strokeStyle=`rgba(255,255,255,${.95*(1-Math.max(0,k-.75)*4)})`;g.lineWidth=9;g.beginPath();g.moveTo(px,py);g.lineTo(x+Math.cos(a+.05)*rx*cinch,y+Math.sin(a+.05)*ry*cinch+((s+.05)/6.283)*6);g.stroke();
+          if(Math.round(s*40)%8===0){g.strokeStyle=`rgba(217,112,140,${1-Math.max(0,k-.75)*4})`;g.lineWidth=1.5;g.beginPath();g.moveTo(px,py-3);g.lineTo(px,py+3);g.stroke()}}});
+      setTimeout(()=>addFx(1400,(g,k)=>{const p=Math.min(1,k*2),cx0=x,cy0=y-90;g.strokeStyle=`rgba(217,112,140,${1-Math.max(0,k-.6)*2.5})`;g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(cx0-22,cy0);
+        if(p<.4)g.lineTo(cx0-22+p/.4*16,cy0+p/.4*16);else{g.lineTo(cx0-6,cy0+16);g.lineTo(cx0-6+(p-.4)/.6*38,cy0+16-(p-.4)/.6*38)}g.stroke()}),900)},
+    idle:br=>{}},
+  coins:{ // FOREX: tiny up/down ticks drop off the monitor. Landing: a green price line DRAWS itself up and to the right out of the button, candles rise beneath it, coins clink onto the button.
     trail:r=>parts.push({x:r.left+rnd(.2,.8)*r.width,y:r.bottom-10,vx:0,vy:rnd(.4,1),l:1,d:.012,s:rnd(3,6),h:pick([150,350]),g:.01,shape:'tick'}),
-    land:(x,y,bw)=>{for(let i=0;i<70;i++)parts.push({x:x+rnd(-bw,bw),y:rnd(-300,-10),vx:rnd(-.4,.4),vy:rnd(2,5),l:1,d:.004,s:rnd(4,7),h:pick([48,48,150]),g:.25,floor:y-14,bounce:.45,r:rnd(0,6),shape:'coin'});
-      for(let i=0;i<12;i++){const up=Math.random()<.65;parts.push({x:x-bw*.6+i*bw*.11,y:y+30,vx:0,vy:-rnd(1.5,3)*(1+i*.08),l:1,d:.012,s:rnd(5,10),h:up?150:350,g:.03,shape:'tick'})}},
-    idle:br=>{if(Math.random()<.4)parts.push({x:rnd(br.left,br.right),y:br.bottom,vx:0,vy:-rnd(.5,1.2),l:1,d:.012,s:rnd(3,6),h:pick([150,150,350]),g:0,shape:'tick'})}},
-  petals:{ // kung fu: petals blow sideways off the gong; on landing the GONG STRIKES: shockwave rings, then petals whirl out in a circle
-    trail:r=>parts.push({x:r.left+r.width*.5,y:r.top+r.height*.5,vx:rnd(-2,-.8),vy:rnd(-.2,.4),l:1,d:.008,s:rnd(2,3.5),h:pick([8,18,38]),g:.01,sway:.8,r:rnd(0,6),shape:'petal'}),
-    land:(x,y)=>{for(let i=0;i<3;i++)setTimeout(()=>parts.push({x,y,vx:0,vy:0,l:1,d:.018,s:10,grow:6+i*1.5,h:38,g:0,shape:'ring'}),i*140);
-      for(let i=0;i<140;i++){const a=rnd(0,6.283),v=rnd(3,9);parts.push({x,y,vx:Math.cos(a)*v-Math.sin(a)*3,vy:Math.sin(a)*v+Math.cos(a)*3,l:1,d:rnd(.006,.01),s:rnd(2.5,5),h:pick([8,18,38,350]),g:.04,drag:.95,sway:.6,r:rnd(0,6),shape:'petal'})}},
-    idle:br=>{if(Math.random()<.35)parts.push({x:br.right,y:rnd(br.top,br.bottom),vx:rnd(.8,2),vy:rnd(-.5,.2),l:1,d:.008,s:rnd(2,3.5),h:pick([8,18,38]),g:.01,sway:.8,r:rnd(0,6),shape:'petal'})}},
+    land:(x,y,bw)=>{const pts=[];let px=x-bw*.8,py=y+10;for(let i=0;i<22;i++){px+=bw*1.6/21;py+=rnd(-26,12)-4;pts.push([px,py])}
+      addFx(2200,(g,k)=>{const n=Math.max(2,Math.floor(pts.length*Math.min(1,k*1.8)));g.globalAlpha=1-Math.max(0,k-.7)/.3;g.strokeStyle='#4FE3A5';g.lineWidth=3;g.lineJoin='round';g.beginPath();pts.slice(0,n).forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.stroke();
+        pts.slice(0,n).forEach(([a,b],i)=>{if(i%2)return;const up=i%4===0;g.fillStyle=up?'#4FE3A5':'#FF7A8A';g.fillRect(a-3,b+8,6,14+(i%3)*6)});const [ea,eb]=pts[n-1];g.fillStyle='#FFD66B';g.beginPath();g.arc(ea,eb,5,0,6.283);g.fill();g.globalAlpha=1});
+      for(let i=0;i<14;i++)setTimeout(()=>parts.push({x:x+rnd(-bw*.4,bw*.4),y:y-rnd(120,220),vx:0,vy:rnd(1,2),l:1,d:.008,s:rnd(5,7),h:48,g:.3,floor:y-14,bounce:.35,r:rnd(0,6),shape:'coin'}),i*90)},
+    idle:br=>{if(Math.random()<.3)parts.push({x:rnd(br.left,br.right),y:br.bottom,vx:0,vy:-rnd(.5,1.2),l:1,d:.012,s:rnd(3,6),h:pick([150,150,350]),g:0,shape:'tick'})}},
+  petals:{ // KUNG FU: the gong hums (faint rings while it floats). Landing: the GONG STRIKES: three shockwave rings, then one bold ink-brush SLASH across the button, like a single strike.
+    trail:r=>{if(Math.random()<.12)addFx(900,(g,k)=>{g.strokeStyle=`rgba(242,169,59,${.35*(1-k)})`;g.lineWidth=1.5;g.beginPath();g.arc(r.left+r.width/2,r.top+r.height*.5,20+k*50,0,6.283);g.stroke()})},
+    land:(x,y,bw)=>{for(let i=0;i<3;i++)setTimeout(()=>addFx(900,(g,k)=>{g.strokeStyle=`rgba(242,169,59,${.8*(1-k)})`;g.lineWidth=4*(1-k)+1;g.beginPath();g.arc(x,y,20+k*(160+i*40),0,6.283);g.stroke()}),i*150);
+      setTimeout(()=>addFx(1300,(g,k)=>{const p=Math.min(1,k*4),x0=x-bw*.75,y0=y+30,x1=x+bw*.75,y1=y-36;g.globalAlpha=1-Math.max(0,k-.55)/.45;g.lineCap='round';
+        for(let s=0;s<3;s++){g.strokeStyle=s?'rgba(42,15,12,.55)':'#2A0F0C';g.lineWidth=[16,10,5][s];g.beginPath();g.moveTo(x0,y0+s*3);g.quadraticCurveTo(x,y-10+s*4,x0+(x1-x0)*p,y0+(y1-y0)*p+s*2);g.stroke()}
+        g.fillStyle='#E0442B';g.globalAlpha*=.9;g.beginPath();g.arc(x1+8,y1-6,p>.95?6:0,0,6.283);g.fill();g.globalAlpha=1}),420)},
+    idle:br=>{if(Math.random()<.02)addFx(1200,(g,k)=>{g.strokeStyle=`rgba(242,169,59,${.4*(1-k)})`;g.lineWidth=2;g.beginPath();g.arc((br.left+br.right)/2,(br.top+br.bottom)/2,br.height*.6+k*80,0,6.283);g.stroke()})}},
   splash:{ // water: drops fall; on landing a crown splash
     trail:r=>parts.push({x:r.left+r.width*.5,y:r.bottom-6,vx:0,vy:rnd(.5,1),l:1,d:.014,s:rnd(1.5,2.5),h:195,g:.06,shape:'drop'}),
     land:(x,y)=>{for(let i=0;i<120;i++){const a=-Math.PI*rnd(.1,.9),v=rnd(4,10);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.012,s:rnd(1.5,4),h:rnd(185,210),g:.25,shape:'drop'})}},
     idle:br=>{}}
 };
-/* Each OBJECT also ARRIVES differently (e = eased 0→1 over `ms`): returns x, y, tilt, sx, sy relative to the generic path */
 const ARRIVALS={
   arc:{ms:1100,f:(e,f,t)=>({x:f.x+(t.x-f.x)*e,y:f.y+(t.y-f.y)*e-Math.sin(e*Math.PI)*innerHeight*.12,tilt:-25*e,sx:1-e*.55,sy:1-e*.55})},
   pour:{ms:1500,f:(e,f,t)=>{const m=Math.min(1,e/.6),q=Math.max(0,(e-.6)/.4);return {x:f.x+(t.x-f.x)*m,y:f.y+(t.y-f.y-60)*m-Math.sin(m*Math.PI)*innerHeight*.1,tilt:-170*Math.min(1,q*1.5),sx:.8,sy:.8}}},
@@ -659,9 +672,10 @@ function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devic
 const A=T.sky.a.map(hex),B=T.sky.b.map(hex),mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 const buy=$('buyBtn');let Pc=0,state='float',t0=0,from=null;
 function pos(time){const vw=innerWidth,bw=robj.offsetWidth,gut=vw*.2,tt=reduce?0:time;
-  const swing=Math.sin(tt*.0011+1.7+Pc*6)*(vw<=760?bw*.35:gut/2+bw*.25);
-  const lr=document.getElementById('main').getBoundingClientRect().right+12; // never over the copy column
-  return {x:Math.max(lr,Math.min(vw-bw-4,vw-gut/2+swing-bw/2)),y:innerHeight*((vw>760?.24:.16)+Pc*.48)+Math.sin(tt*.0016)*10,tilt:Math.cos(tt*.0011+1.7+Pc*6)*-10}}
+  const swing=Math.sin(tt*.0011+1.7+Pc*6)*(vw<=760?bw*.35:gut*.42);
+  const lr=document.getElementById('main').getBoundingClientRect().right-bw*.45; // may drift slightly into the copy, never far
+  const loop=Math.sin(tt*.0008+Pc*9)*innerHeight*.06+Math.sin(tt*.0021+.5)*14; // figure-of-eight style curve, not a flat line
+  return {x:Math.max(lr,Math.min(vw-bw-4,vw-gut/2+swing-bw/2)),y:innerHeight*((vw>760?.24:.16)+Pc*.48)+loop,tilt:Math.cos(tt*.0011+1.7+Pc*6)*-12}}
 function frame(time){
   const max=root.scrollHeight-innerHeight;Pc=max>0?Math.min(1,scrollY/max):0;
   const w=(1-Math.cos((Pc*3+(reduce?0:time*.00004))*Math.PI*2))/2; // softly to colour b and back again
@@ -682,7 +696,9 @@ function frame(time){
   if(OBJ.update)OBJ.update(robj,reduce?1:Pc,reduce?0:time,state);
   if(!reduce&&state==='float'&&Math.random()<.35)BUR.trail(robj.getBoundingClientRect());
   if(!reduce&&state==='landed')BUR.idle(br);
-  cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>(p.l-=p.d)>0);
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  {const now=performance.now();fxs=fxs.filter(f=>now-f.t0<f.dur);for(const f of fxs){cx.save();f.draw(cx,(now-f.t0)/f.dur);cx.restore()}}
+  parts=parts.filter(p=>(p.l-=p.d)>0);
   for(const p of parts){
     if(p.orbit){const o=p.orbit;o.a+=o.w;o.R*=.965;p.x=o.cx+Math.cos(o.a)*o.R;p.y=o.cy+Math.sin(o.a)*o.R*.6;if(o.R<4)p.l=0}
     else{p.x+=p.vx+(p.sway?Math.sin(p.l*20+p.s)*p.sway:0);p.y+=p.vy;const dr=p.drag||.97;p.vx*=dr;p.vy=p.vy*dr+p.g;
