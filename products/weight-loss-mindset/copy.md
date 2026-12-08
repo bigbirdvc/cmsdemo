@@ -148,7 +148,7 @@ This one-page reset gives you the words, the plan and the tiny daily habit to ma
 
 ## Variant: ogilvy (style of David Ogilvy)
 
-**Eyebrow:** A one-page guide
+**Eyebrow:** For anyone who wants steadier habits without another diet
 
 # Weight Loss Mindset: Kinder Thinking, Steadier Habits
 

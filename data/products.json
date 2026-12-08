@@ -210,10 +210,11 @@
        "Print it or read it on any phone, tablet or computer"
       ]
      }
-    ]
+    ],
+    "ps": "Five minutes tomorrow morning, before your coffee cools. If the ritual isn't for you, the 30-day money-back guarantee means you've lost nothing."
    },
    "ogilvy": {
-    "eyebrow": "A one-page guide",
+    "eyebrow": "For anyone who sets goals and wants a simple daily routine to keep them",
     "headline": "Manifestation Mindset: Clear Goals, Daily Focus, Steady Action",
     "subhead": "A short morning ritual that combines goal-setting, visualization and gratitude into one practical page.",
     "body": [
@@ -343,7 +344,8 @@
        "Printable"
       ]
      }
-    ]
+    ],
+    "ps": "The ritual takes about five minutes a day and comes with a 30-day money-back guarantee. Results vary and depend on the actions you take."
    }
   },
   "gift": {
@@ -389,7 +391,8 @@
      "a": "No. Curiosity is enough. Try it for a week and notice what you notice."
     }
    ]
-  }
+  },
+  "reviews": []
  },
  {
   "slug": "weight-loss-mindset",
@@ -595,10 +598,11 @@
        "Read on any phone, tablet or computer"
       ]
      }
-    ]
+    ],
+    "ps": "The next off day is coming. It always does. This time, have the page that tells you exactly what to say and do the morning after. $2.97, with a 30-day money-back guarantee."
    },
    "ogilvy": {
-    "eyebrow": "A one-page guide",
+    "eyebrow": "For anyone who wants steadier habits without another diet",
     "headline": "Weight Loss Mindset: Kinder Thinking, Steadier Habits",
     "subhead": "A practical page on handling setbacks, planning ahead and building habits that last.",
     "body": [
@@ -725,7 +729,8 @@
        "Instant download"
       ]
      }
-    ]
+    ],
+    "ps": "A one-page mindset guide, not a diet. 30-day money-back guarantee. Results vary."
    }
   },
   "gift": {
@@ -771,7 +776,8 @@
      "a": "You will, because everyone does. That's exactly what the page is for. Use the script, then make the next choice. Never miss twice."
     }
    ]
-  }
+  },
+  "reviews": []
  },
  {
   "slug": "shaolin-kung-fu-30-days",
@@ -988,7 +994,7 @@
   },
   "variants": {
    "halbert": {
-    "eyebrow": "",
+    "eyebrow": "For anyone who's watched a trading video and thought 'I could do that'",
     "headline": "Before You Risk a Single Dollar on Forex, Read This One Page",
     "subhead": "The words, the numbers and the risk rules most beginners learn the expensive way.",
     "body": [],
@@ -1109,10 +1115,11 @@
        "Print it and keep it next to your screen"
       ]
      }
-    ]
+    ],
+    "ps": "The cheapest lesson in trading is the one you learn before your first trade. $2.97, with a 30-day money-back guarantee."
    },
    "ogilvy": {
-    "eyebrow": "",
+    "eyebrow": "A plain-English beginner's guide",
     "headline": "Forex Trading Basics: The Language and the Risks, on One Page",
     "subhead": "A plain-English introduction to how currency trading works, and how to manage risk before you start.",
     "body": [],
@@ -1233,8 +1240,10 @@
        "Print it and keep it next to your screen"
       ]
      }
-    ]
+    ],
+    "ps": "Education only, not financial advice. Trading carries a high risk of loss. 30-day money-back guarantee."
    }
-  }
+  },
+  "reviews": []
  }
 ]

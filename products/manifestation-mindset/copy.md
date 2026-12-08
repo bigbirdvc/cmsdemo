@@ -154,7 +154,7 @@ That's what this is. A single page you keep by the kettle. Clarify what you want
 
 ## Variant: ogilvy (style of David Ogilvy)
 
-**Eyebrow:** A one-page guide
+**Eyebrow:** For anyone who sets goals and wants a simple daily routine to keep them
 
 # Manifestation Mindset: Clear Goals, Daily Focus, Steady Action
 

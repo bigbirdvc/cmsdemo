@@ -3,7 +3,7 @@
 
 ## Variant: halbert (style of Gary Halbert)
 
-**Eyebrow:** 
+**Eyebrow:** For anyone who's watched a trading video and thought 'I could do that'
 
 # Before You Risk a Single Dollar on Forex, Read This One Page
 
@@ -143,7 +143,7 @@
 
 ## Variant: ogilvy (style of David Ogilvy)
 
-**Eyebrow:** 
+**Eyebrow:** A plain-English beginner's guide
 
 # Forex Trading Basics: The Language and the Risks, on One Page
 

@@ -109,6 +109,15 @@ summary::after{content:"✦";color:var(--acc);transition:transform .3s}details[o
 .buy:hover{transform:translateY(-3px)}.buy:active{transform:translateY(4px)}
 .buy:focus-visible{outline:3px solid #fff;outline-offset:5px}
 .buy.charged{box-shadow:0 0 70px 18px rgba(var(--glow),.75),0 10px 0 rgba(0,0,0,.35);animation:breathe 2.4s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.04)}}
+.pre{font:800 clamp(.95rem,.85rem + .4vw,1.15rem)/1.4 var(--fb);color:var(--acc2);max-width:46ch;margin:0 auto 18px;letter-spacing:.01em}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px auto 0;max-width:520px}
+.tb{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;border:1px solid rgba(var(--glow),.35);background:rgba(var(--card),.55);font:800 .72rem/1 var(--fb);letter-spacing:.04em;color:var(--ink2)}
+.tb svg{width:12px;height:12px;color:var(--acc)}.tb.lock{color:var(--ink)}
+.ps{max-width:42ch;margin:40px auto 0;text-align:left;font:700 1.15rem/1.5 var(--fw);color:var(--ink2)}.ps b{color:var(--acc)}
+.midcta{text-align:center;padding:6px 0 0}.midcta a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--acc);color:var(--acc);font:800 1rem var(--fb);text-decoration:none;background:rgba(var(--card),.4)}
+.midcta a:hover{background:var(--acc);color:var(--btnInk)}
+.review{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;text-align:left;font-style:normal;opacity:1}
+.review img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--acc)}.review b{display:block;color:var(--acc);font-style:normal;margin-top:6px}
 .secure{margin:14px 0 0;font-size:.8125rem;font-style:italic;color:var(--ink2);opacity:.8}
 .foot{font-size:.8125rem;color:var(--ink2);opacity:.65;max-width:46ch;margin:60px auto 0}
 .mbar{display:none}
@@ -138,6 +147,7 @@ summary::after{content:"✦";color:var(--acc);transition:transform .3s}details[o
 <h1 class="ptitle" id="ptitle"></h1>
 <main class="letter" id="main">
   <section class="page hero" id="p1">
+    <p class="pre" id="pre" hidden></p>
     <h2 class="hl" id="hl"></h2>
     <p class="lead" id="sub"></p>
     <p class="hint" id="hint" hidden></p>
@@ -153,6 +163,11 @@ summary::after{content:"✦";color:var(--acc);transition:transform .3s}details[o
     <p class="priceline" id="ctaPrice" hidden></p>
     <div class="buywrap"><button class="buy" id="buyBtn" type="button"></button></div>
     <p class="secure">Secure checkout · Instant access · 30-day money-back guarantee.</p>
+    <div class="trust" aria-label="Payment and security">
+      <span class="tb lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z" fill="currentColor"/></svg>Sold securely via ClickBank</span>
+      <span class="tb">Visa</span><span class="tb">Mastercard</span><span class="tb">Amex</span><span class="tb">Discover</span><span class="tb">PayPal</span>
+    </div>
+    <p class="ps" id="ps" hidden></p>
     <p class="foot" id="foot"></p>
   </section>
 </main>
@@ -238,12 +253,14 @@ const robj=$('robj'); let word=OBJ.label||''; robj.innerHTML=OBJ.svg(word);
 
 /* ---------- copy ---------- */
 $('ptitle').textContent=P.name; $('mName').textContent=P.name;
+if(c.eyebrow){$('pre').hidden=false;$('pre').textContent=c.eyebrow}
 $('hl').textContent=c.headline; $('sub').textContent=c.subhead;
 const cta=Object.assign({heading:'One page. Five minutes a day.',line:c.close},P.cta||{});
 $('ctaH').textContent=cta.heading; $('ctaL').textContent=cta.line;
 $('buyBtn').textContent='Download Now: '+S.price; $('mBuy').textContent=S.buyLabel;
-$('foot').innerHTML=esc(P.disclaimer||'For personal development and entertainment. Results vary and depend on your own actions.')+'<br>Demo build · copy variant: '+esc(S.variant);
+$('foot').innerHTML=esc(P.disclaimer||'For personal development and entertainment. Results vary and depend on your own actions.');
 if(T.heroScene==='valley'){$('scene').hidden=false;$('scene').innerHTML=`<svg viewBox="0 0 800 240" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C5CD6"/><stop offset="1" stop-color="#3B2A8C"/></linearGradient><linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E8F7A"/><stop offset="1" stop-color="#16503F"/></linearGradient></defs><path d="M0 120Q90 40 180 100Q260 30 360 90Q470 20 560 95Q680 40 800 100V240H0Z" fill="url(#m1)"/><path d="M0 170Q200 130 400 165T800 160V240H0Z" fill="url(#m2)"/><g transform="translate(150 140)"><rect x="0" y="16" width="46" height="32" rx="5" fill="#F4C7A1"/><path d="M-8 20Q23-16 54 20Z" fill="#B44E7A"/><rect x="18" y="30" width="10" height="18" rx="5" fill="#6B3A2A"/><rect x="5" y="24" width="9" height="9" rx="2" fill="#FFE07A"/></g><g fill="#123F33"><circle cx="640" cy="175" r="34"/><circle cx="680" cy="160" r="26"/></g><path d="M0 210Q400 190 800 205V240H0Z" fill="#0E2E25"/></svg>`}
+if(S.ps){$('ps').hidden=false;$('ps').innerHTML='<b>P.S.</b> '+esc(S.ps)}
 if(S.banner) $('p1').insertAdjacentHTML('afterbegin',S.banner);
 
 const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
@@ -253,7 +270,7 @@ const R={
   list:s=>(s.intro?`<p>${esc(s.intro)}</p>`:'')+`<ul class="sparkle-list">${li(s.items)}</ul>`+(s.outro?`<p>${esc(s.outro)}</p>`:''),
   chapters:s=>`<ol class="chapters">${(s.items||[]).map(i=>`<li><b>${esc(i.title)}</b><span>${esc(i.text)}</span></li>`).join('')}</ol>`,
   twoCol:s=>`<div class="two">${[s.left,s.right].map(x=>`<div class="glass"><h3>${esc(x?.title)}</h3><ul class="sparkle-list">${li(x?.items)}</ul></div>`).join('')}</div>`,
-  reviews:s=>`<div class="slots">${(s.items&&s.items.length?s.items.map(r=>`<div class="slot" style="font-style:normal;opacity:1">${esc(r)}</div>`):[1,2,3].map(()=>`<div class="slot">A real reader review goes here.</div>`)).join('')}</div>`,
+  reviews:s=>`<div class="slots">${(S.reviews&&S.reviews.length?S.reviews.map(r=>`<div class="slot review">${r.photo?`<img src="${esc(r.photo)}" alt="">`:'<span></span>'}<div>${esc(r.text)}<b>${esc(r.name)}</b></div></div>`):s.items&&s.items.length?s.items.map(r=>`<div class="slot" style="font-style:normal;opacity:1">${esc(r)}</div>`):[1,2,3].map(()=>`<div class="slot">A real reader review goes here.</div>`)).join('')}</div>`,
   price:s=>(s.paras||[]).map(p=>`<p>${esc(p)}</p>`).join('')+`<ul class="sparkle-list">${li(s.items)}</ul><a class="inline-cta" href="#buy">${esc(S.buyLabel)} ✦</a>`,
   faq:s=>(s.items||[]).map(i=>`<details><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join('')};
 let secs=Array.isArray(c.sections)&&c.sections.length?c.sections.filter(s=>R[s.type]&&s.type!=='faq'):
@@ -263,7 +280,14 @@ const priceSec=secs.find(s=>s.type==='price'); secs=secs.filter(s=>s.type!=='pri
 if(priceSec){$('ctaItems').innerHTML=li(priceSec.items);
   if(S.showPriceLine!==false&&priceSec.heading){$('ctaPrice').hidden=false;$('ctaPrice').textContent=priceSec.heading}}
 if(S.faq&&S.faq.enabled&&S.faq.items&&S.faq.items.length) secs=secs.concat([{type:'faq',kicker:'Questions',heading:S.faq.heading||'A few things people ask.',items:S.faq.items}]);
-$('buy').insertAdjacentHTML('beforebegin',secs.map((s,i)=>`<section class="page" id="s${i+1}">${s.kicker?`<p class="kicker">${esc(s.kicker)}</p>`:''}${s.heading?`<h2>${esc(s.heading)}</h2>`:''}${R[s.type](s)}</section>`).join(''));
+/* BUY LINKS THROUGHOUT (rule): after a section break once at least MIDCTA_WORDS words have been read since the last buy link,
+   never after the very first section, never right before the FAQ or #buy, and never two in a row. */
+const MIDCTA_WORDS=P.midCtaWords||250, wc=h=>h.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
+let since=0; const html=secs.map((s,i)=>{const body=`<section class="page" id="s${i+1}">${s.kicker?`<p class="kicker">${esc(s.kicker)}</p>`:''}${s.heading?`<h2>${esc(s.heading)}</h2>`:''}${R[s.type](s)}</section>`;
+  since+=wc(body); const next=secs[i+1];
+  if(i>0&&next&&next.type!=='faq'&&since>=MIDCTA_WORDS){since=0;return body+`<div class="midcta"><a href="#buy" data-midcta>${esc(S.midLabel||('Get '+P.name+' · '+S.price))} →</a></div>`}
+  return body}).join('');
+$('buy').insertAdjacentHTML('beforebegin',html);
 
 /* DIVIDERS between parts: "dashed" (default line) | "candles" (trading bars that move left to right as you scroll) */
 const DIV=T.divider||'dashed', dividers=[];
@@ -316,6 +340,7 @@ function frame(time){
   cx.globalAlpha=1;requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 
+document.querySelectorAll('[data-midcta]').forEach(a=>a.addEventListener('click',()=>S.track&&S.track('midcta_click')));
 buy.addEventListener('click',()=>{const r=buy.getBoundingClientRect();if(!reduce)BUR.fire(r.left+r.width/2,r.top+r.height/2,140,8);S.buy()});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('.page:not(.hero)').forEach(el=>{el.classList.add('reveal');io.observe(el)});

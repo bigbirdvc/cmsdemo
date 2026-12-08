@@ -16,6 +16,8 @@ Repo: `bigbirdvc/cmsdemo`. This repo is the single source of truth. Chats don't 
   A new niche (e.g. forex) adds ONE entry to OBJECTS / BURSTS / PARTICLES in core.html, in the same glowing style ("same hand"), and never changes the shared layout.
   Also per product: `cta` {heading (default "One page. Five minutes a day."), line (one powerful sentence)}, `disclaimer`, `faq` {enabled (false by default), heading, items:[{q,a}]} — FAQ is edited in the CMS.
   Layout: product title top-centre above everything · hero headline + subhead · copy `sections` (prose, panel, list, chapters, twoCol, reviews, price) · FAQ if enabled · #buy last ("Ready when you are!", cta, "Download Now: $X", "Secure checkout · Instant access · 30-day money-back guarantee.").
+  Per variant: `eyebrow` (pre-headline call-out above the headline) and `ps` (P.S. under the buy button, also editable in the CMS). Per product: `reviews` [{name,text,photo}] (real only; added in the CMS Testimonials card; empty = 3 placeholder slots), optional `midCtaWords` (default 250).
+  Buy links throughout: an inline buy link is added at a section break once ~250 words have been read since the last one (never after the first section, never just before the FAQ/#buy). Trust row (ClickBank + cards) sits under the button.
   Gift/upsell/thanks pages get `core.skin.html`, filled from theme.page by build.py. A lorem-ipsum sample product (`data/core_sample.json`) builds to `products/core-sample/` as the generic frame to copy from.
   Older one-off templates (storybook, poster, fresh, classic, garden, balloon) are kept for reference only.
 - `standalone/<slug>.html` — self-contained copy of each core-frame sales page (frame.js inlined), written by build.py. Opens anywhere without the repo.

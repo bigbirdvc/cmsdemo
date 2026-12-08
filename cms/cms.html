@@ -177,11 +177,25 @@ function pCopy(p){
   </div>${Object.entries(p.variants).map(([v,c])=>`<div class="variant"><span class="muted">${config.copywriters.find(x=>x.id===v)?.name}</span><h4>${c.headline}</h4><p class="muted" style="margin:0 0 8px">${c.subhead}</p>
    <a class="lnk" target="_blank" href="products/${p.slug}/index.html?v=${v}">Preview this version ↗</a> · <a class="lnk" target="_blank" href="https://github.com/bigbirdvc/cmsdemo/blob/main/products/${p.slug}/copy.md">copy.md</a>
    ${p.template?` · <a class="lnk" href="#" data-secedit="${v}">${state.secEdit===v?'Close sections':'Edit sections ('+secList(p,v).length+')'}</a>`:''}
-   ${state.secEdit===v?secEditor(p,v):''}</div>`).join('')}${p.template?buyEditor(p)+faqEditor(p):''}`}
+   ${p.template?`<label class="muted" style="display:block;margin-top:10px">P.S. (under the buy button)<textarea data-ps="${v}" rows="2" style="width:100%">${esc(ov.products[p.slug]?.ps?.[v]??c.ps??'')}</textarea></label><button class="btn sec sm" data-pssave="${v}">Save P.S.</button>`:''}
+   ${state.secEdit===v?secEditor(p,v):''}</div>`).join('')}${p.template?buyEditor(p)+reviewsEditor(p)+faqEditor(p):''}`}
 /* ---------- buy section options ---------- */
 function buyEditor(p){const on=ov.products[p.slug]?.showPriceLine??p.cta?.showPriceLine??true;
   return `<div class="card"><h3>Buy section</h3><p class="muted">The price section's items show above the button. Its heading can show as a short price line too, e.g. "Less than the coffee you'll drink while you do it."</p>
   <label class="cw" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="priceLineOn" ${on?'checked':''}> <b>Show the price line above the button</b></label></div>`}
+/* ---------- testimonials (real only): text, name, photo ---------- */
+const revOf=p=>JSON.parse(JSON.stringify(ov.products[p.slug]?.reviews||p.reviews||[]));
+function reviewsEditor(p){const L=state.revDraft&&state.revDraft.slug===p.slug?state.revDraft.l:(state.revDraft={slug:p.slug,l:revOf(p)}).l;
+  return `<div class="card"><h3>Testimonials</h3><p class="muted">Real customers only, with their permission. They replace the empty review slots on every copy version.</p>
+  ${L.map((r,n)=>`<div class="variant" style="display:grid;grid-template-columns:64px 1fr;gap:12px">
+    <div>${r.photo?`<img src="${r.photo}" style="width:64px;height:64px;border-radius:50%;object-fit:cover">`:'<div style="width:64px;height:64px;border-radius:50%;background:#ddd"></div>'}
+     <label class="lnk" style="font-size:12px;cursor:pointer">Photo<input type="file" accept="image/*" data-rph="${n}" hidden></label></div>
+    <div><input data-rn="${n}" value="${esc(r.name)}" placeholder="Name (e.g. Sarah K., Leeds)" style="width:100%"><textarea data-rt="${n}" rows="3" placeholder="What they said, word for word" style="width:100%;margin-top:6px">${esc(r.text)}</textarea>
+     <button class="btn sec sm" data-rrm="${n}">Remove</button></div></div>`).join('')||'<p class="muted">No testimonials yet. The page shows three empty slots until you add some.</p>'}
+  <button class="btn sec sm" id="revAdd">+ Add testimonial</button> <button class="btn sm" id="revSave">Save testimonials</button> <button class="btn sec sm" id="revCopy">Copy for Claude</button></div>`}
+function revCollect(){const L=state.revDraft.l;document.querySelectorAll('[data-rn]').forEach(e=>L[+e.dataset.rn].name=e.value);document.querySelectorAll('[data-rt]').forEach(e=>L[+e.dataset.rt].text=e.value)}
+function shrinkPhoto(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=160,cv=document.createElement('canvas');cv.width=cv.height=s;const k=Math.max(s/im.width,s/im.height),w=im.width*k,h=im.height*k;
+  cv.getContext('2d').drawImage(im,(s-w)/2,(s-h)/2,w,h);cb(cv.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)}
 /* ---------- FAQ editor (template pages; off by default) ---------- */
 const faqOf=p=>JSON.parse(JSON.stringify(ov.products[p.slug]?.faq||p.faq||{enabled:false,heading:'A few things people ask.',items:[]}));
 function faqEditor(p){const F=state.faqDraft&&state.faqDraft.slug===p.slug?state.faqDraft.f:(state.faqDraft={slug:p.slug,f:faqOf(p)}).f;
@@ -336,6 +350,13 @@ function bind(){
     $('#scopy').onclick=()=>{secCollect();copyText(`Update the "sections" for ${p.name}, copy variant "${v}", in bigbirdvc/cmsdemo data/products.json to:\n`+JSON.stringify(L,null,1),'Sections copied — paste them in a Claude chat')};
     $('#sreset').onclick=()=>{const o=ov.products[p.slug]||{};if(o.sections)delete o.sections[v];state.secDraft=null;save();render()};}
   if($('#priceLineOn'))$('#priceLineOn').onchange=e=>{const o=ov.products[state.product]=ov.products[state.product]||{};o.showPriceLine=e.target.checked;save()};
+  document.querySelectorAll('[data-pssave]').forEach(b=>b.onclick=()=>{const v=b.dataset.pssave,o=ov.products[state.product]=ov.products[state.product]||{};o.ps=o.ps||{};o.ps[v]=document.querySelector(`[data-ps="${v}"]`).value;save()});
+  if($('#revSave')){const p=P(state.product),L=state.revDraft.l;
+    $('#revAdd').onclick=()=>{revCollect();L.push({name:'',text:'',photo:''});render()};
+    document.querySelectorAll('[data-rrm]').forEach(b=>b.onclick=()=>{revCollect();L.splice(+b.dataset.rrm,1);render()});
+    document.querySelectorAll('[data-rph]').forEach(i=>i.onchange=()=>{if(!i.files[0])return;revCollect();shrinkPhoto(i.files[0],url=>{L[+i.dataset.rph].photo=url;render()})});
+    $('#revSave').onclick=()=>{revCollect();const o=ov.products[p.slug]=ov.products[p.slug]||{};o.reviews=L.filter(r=>r.text.trim());save();state.revDraft=null;render()};
+    $('#revCopy').onclick=()=>{revCollect();copyText(`Update the "reviews" for ${p.name} in bigbirdvc/cmsdemo data/products.json to (photos are 160px JPEG data URLs; save them as files in products/${p.slug}/reviews/ and link them):\n`+JSON.stringify(L,null,1),'Testimonials copied — paste them in a Claude chat')};}
   if($('#faqSave')){const p=P(state.product),F=state.faqDraft.f;
     $('#faqAdd').onclick=()=>{faqCollect();F.items.push({q:'',a:''});render()};
     document.querySelectorAll('[data-frm]').forEach(b=>b.onclick=()=>{faqCollect();F.items.splice(+b.dataset.frm,1);render()});
@@ -352,7 +373,7 @@ function bind(){
   }
   const sf=$('#saveflow'); if(sf) sf.onclick=()=>{ov.flow={...(ov.flow||{}),frontPrice:+$('#fp').value,upsellPrice:+$('#upp').value,buyLabel:$('#bl').value};save()};
 }
-function open(slug){state.faqDraft=null;state.secEdit=null;state.secDraft=null;state.view='product';state.product=slug;state.tab='stats';render()}
+function open(slug){state.revDraft=null;state.faqDraft=null;state.secEdit=null;state.secDraft=null;state.view='product';state.product=slug;state.tab='stats';render()}
 $('#plist').innerHTML=products.map(p=>`<button class="nav" data-p="${p.slug}"><span class="dot" style="background:${theme(p).palette.accent}"></span>${p.name}</button>`).join('');
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>open(b.dataset.p));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{state.view=b.dataset.go;render()});
