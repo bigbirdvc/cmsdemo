@@ -44,7 +44,8 @@
      "card": "#190E48",
      "glow": "#FFD66B",
      "btnInk": "#3A1C6B"
-    }
+    },
+    "divider": "constellation"
    }
   },
   "pdfs": {
@@ -438,7 +439,8 @@
      "card": "#FFFDF8",
      "glow": "#D9708C",
      "btnInk": "#3A3335"
-    }
+    },
+    "divider": "tape"
    }
   },
   "pdfs": {

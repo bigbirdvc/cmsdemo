@@ -40,7 +40,8 @@
     "card": "#18204A",
     "glow": "#FFD66B",
     "btnInk": "#1F2A44"
-   }
+   },
+   "divider": "wave"
   }
  },
  "pdfs": {

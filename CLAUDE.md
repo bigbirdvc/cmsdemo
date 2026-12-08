@@ -11,7 +11,7 @@ Repo: `bigbirdvc/cmsdemo`. This repo is the single source of truth. Chats don't 
 - `data/stats.json` — written by `scripts/pull_stats.py` every 24h (demo data for now)
 - `design/templates/core.html` — THE CORE SALES-PAGE FRAME (`"template": "core"`). Every new product uses it. Per product, set `theme.page` in products.json:
   `sky` {a:[3 colours], b:[3 colours]} the background blends softly a → b → a (keep both mid-tone so text stays readable; `"scheme":"light"` for pale skies with dark ink),
-  `particles` (soft background animation: stars | bubbles | sparks | none), `rightObject` (the RIGHT ANIMATION OBJECT floating down the right gutter: wish-bottle | tape-reel | water-glass | candle-chart | retro-monitor), `divider` (between parts: dashed | candles),
+  `particles` (soft background animation: stars | bubbles | sparks | none), `rightObject` (the RIGHT ANIMATION OBJECT floating down the right gutter: wish-bottle | tape-reel | water-glass | candle-chart | retro-monitor), `divider` (STANDARD animated strip between every part, moving left → right with scroll: candles | constellation | tape | wave; each new niche adds its own),
   `burst` (the RIGHT ANIMATION when it lands on the buy button: stardust | confetti | splash), `colors` (ink, ink2, acc, acc2, card, glow, btnInk), optional `moon`, `heroScene` ("valley").
   A new niche (e.g. forex) adds ONE entry to OBJECTS / BURSTS / PARTICLES in core.html, in the same glowing style ("same hand"), and never changes the shared layout.
   Also per product: `cta` {heading (default "One page. Five minutes a day."), line (one powerful sentence)}, `disclaimer`, `faq` {enabled (false by default), heading, items:[{q,a}]} — FAQ is edited in the CMS.
@@ -32,7 +32,7 @@ Products only change: palette, motifs, scroller, copy, PDFs.
 ## New product pipeline ("New product: <Topic>")
 1. Research the topic on the web -> `products/<slug>/research.md` (sources listed).
 2. Write 3 PDFs in `scripts/make_pdfs.py` CONTENT: free (1 page), main (1 page, front price), upsell (2 pages, upsell price). Sales copy must only promise what the PDFs contain.
-3. Use the core frame (`"template": "core"`) and give the product its OWN `theme.page` (sky, particles, rightObject, burst, colors) plus `cta`, `disclaimer` and `faq` (off), and long-copy `sections` per variant. Also keep the legacy theme below for the CMS:
+3. Use the core frame (`"template": "core"`) and give the product its OWN `theme.page` (sky, particles, rightObject, burst, divider, colors) plus `cta`, `disclaimer` and `faq` (off), and long-copy `sections` per variant. Also keep the legacy theme below for the CMS:
    - a new palette (bg, surface, ink, muted, accent, accent2) that fits the topic;
    - 2–3 new motifs added to the `motif()` map in `design/frame.js` (topic icons, palette vars only);
    - a new scroller kind added to `scroller()` in `design/frame.js` (a `kind==='<name>'` branch + its update step).
