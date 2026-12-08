@@ -182,7 +182,7 @@ function pCopy(p){
 /* ---------- video (optional, under the product title) ---------- */
 const vidOf=p=>({...(p.video||{enabled:false,file:''}),...(ov.products[p.slug]?.video||{})});
 function videoEditor(p){const V=vidOf(p);
-  return `<div class="card"><h3>Video</h3><p class="muted">Shows near the top of the sales page, right under the product title. MP4 works everywhere.</p>
+  return `<div class="card"><h3>Video</h3><p class="muted">Shows near the top of the sales page, right under the main headline. MP4 works everywhere.</p>
   <label class="cw" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vidOn" ${V.enabled?'checked':''}> <b>Include video</b></label>
   <p class="muted" style="margin:8px 0">${V.local?'Using the video uploaded in this browser.':V.file?'Using <code>products/'+p.slug+'/video/'+esc(V.file)+'</code> from the repo.':'No video yet.'}</p>
   <label class="btn sec sm" style="cursor:pointer">Upload video file<input type="file" accept="video/*" id="vidFile" hidden></label>

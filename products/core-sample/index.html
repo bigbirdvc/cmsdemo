@@ -91,7 +91,7 @@ summary::after{content:"✦";color:var(--acc);transition:transform .3s}details[o
 
 /* title + hero */
 .ptitle{position:relative;z-index:3;text-align:center;padding:clamp(28px,6vh,56px) 5vw 0;font:400 clamp(2.2rem,1.2rem + 4vw,4.2rem)/1.05 var(--fh);color:var(--acc);text-shadow:0 0 30px rgba(var(--glow),.35)}
-.vid{margin:0 auto 34px;display:flex;justify-content:center}
+.vid{margin:30px auto 6px;display:flex;justify-content:center}
 .vid video{display:block;max-width:min(100%,720px);max-height:72vh;border-radius:22px;border:1.5px solid rgba(var(--glow),.45);box-shadow:0 0 40px rgba(var(--glow),.3);background:#000}
 .hero{min-height:calc(100svh - 120px);display:grid;align-content:center;text-align:center}
 .hero .hl{font-size:clamp(2rem,1.1rem + 3.4vw,3.6rem);text-shadow:0 3px 24px rgba(0,0,0,.3)}
@@ -112,6 +112,7 @@ summary::after{content:"✦";color:var(--acc);transition:transform .3s}details[o
 .buy:hover{transform:translateY(-3px)}.buy:active{transform:translateY(4px)}
 .buy:focus-visible{outline:3px solid #fff;outline-offset:5px}
 .buy.charged{box-shadow:0 0 70px 18px rgba(var(--glow),.75),0 10px 0 rgba(0,0,0,.35);animation:breathe 2.4s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.04)}}
+.hero .pre{margin:0 auto 18px}
 .pre{font:800 clamp(.95rem,.85rem + .4vw,1.15rem)/1.4 var(--fb);color:var(--acc2);max-width:46ch;margin:0 auto 18px;letter-spacing:.01em}
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px auto 0;max-width:520px}
 .tb{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;border:1px solid rgba(var(--glow),.35);background:rgba(var(--card),.55);font:800 .72rem/1 var(--fb);letter-spacing:.04em;color:var(--ink2)}
@@ -150,9 +151,9 @@ summary::after{content:"✦";color:var(--acc);transition:transform .3s}details[o
 <h1 class="ptitle" id="ptitle"></h1>
 <main class="letter" id="main">
   <section class="page hero" id="p1">
-    <div class="vid" id="vid" hidden><video id="vidEl" controls playsinline preload="metadata"></video></div>
     <p class="pre" id="pre" hidden></p>
     <h2 class="hl" id="hl"></h2>
+    <div class="vid" id="vid" hidden><video id="vidEl" controls playsinline preload="metadata"></video></div>
     <p class="lead" id="sub"></p>
     <p class="hint" id="hint" hidden></p>
     <form class="objform heroform" id="oF2" hidden><input class="objin" id="oI2" maxlength="16"><button class="objbtn" type="submit"></button></form>
@@ -299,7 +300,7 @@ const robj=$('robj'); let word=OBJ.label||''; robj.innerHTML=OBJ.svg(word);
 
 /* ---------- copy ---------- */
 $('ptitle').textContent=P.name; $('mName').textContent=P.name;
-/* VIDEO (optional, per product, set in the CMS): sits right under the product title */
+/* VIDEO (optional, per product, set in the CMS): sits right under the hero headline (default position) */
 const V=S.video||P.video;
 if(V&&V.enabled){const show=src=>{if(!src)return;$('vidEl').src=src;$('vid').hidden=false;S.track&&$('vidEl').addEventListener('play',()=>S.track('video_play'),{once:true})};
   if(V.local){try{const rq=indexedDB.open('cms_media',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('files');
