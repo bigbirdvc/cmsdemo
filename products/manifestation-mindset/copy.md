@@ -152,35 +152,6 @@ That's what this is. A single page you keep by the kettle. Clarify what you want
 }
 ```
 
-### Section 8 · faq — Questions / A few things people ask.
-
-```json
-{
- "items": [
-  {
-   "q": "Is this just wishful thinking?",
-   "a": "It's an intention paired with habits: getting clear, visualising the steps, gratitude and one action a day. Many people find that changes how they show up. Results vary and aren't guaranteed."
-  },
-  {
-   "q": "What exactly do I get?",
-   "a": "A one-page PDF: the Manifestation Mindset daily ritual. Print it or keep it on your phone."
-  },
-  {
-   "q": "How do I get it?",
-   "a": "Right after checkout you get a download link on screen, and we email it to you as well."
-  },
-  {
-   "q": "How long does it take each day?",
-   "a": "About five minutes in the morning, plus an optional minute in the evening."
-  },
-  {
-   "q": "Do I need to believe in it first?",
-   "a": "No. Curiosity is enough. Try it for a week and notice what you notice."
-  }
- ]
-}
-```
-
 ## Variant: ogilvy (style of David Ogilvy)
 
 **Eyebrow:** A one-page guide
@@ -327,35 +298,6 @@ It is printed on a single page so that it can live where you will see it every m
   "The One-Page Daily Ritual (PDF)",
   "Instant download, also emailed",
   "Printable"
- ]
-}
-```
-
-### Section 8 · faq — Questions / Frequently asked.
-
-```json
-{
- "items": [
-  {
-   "q": "Is this just wishful thinking?",
-   "a": "It's an intention paired with habits: getting clear, visualising the steps, gratitude and one action a day. Many people find that changes how they show up. Results vary and aren't guaranteed."
-  },
-  {
-   "q": "What exactly do I get?",
-   "a": "A one-page PDF: the Manifestation Mindset daily ritual. Print it or keep it on your phone."
-  },
-  {
-   "q": "How do I get it?",
-   "a": "Right after checkout you get a download link on screen, and we email it to you as well."
-  },
-  {
-   "q": "How long does it take each day?",
-   "a": "About five minutes in the morning, plus an optional minute in the evening."
-  },
-  {
-   "q": "Do I need to believe in it first?",
-   "a": "No. Curiosity is enough. Try it for a week and notice what you notice."
-  }
  ]
 }
 ```

@@ -14,17 +14,28 @@ PAGE = """<!DOCTYPE html>
 <script>window.PRODUCT={product};window.CONFIG={config};</script>
 <script src="../../design/frame.js"></script></body></html>
 """
-for p in products:
+def core_skin(p):  # theme.page values -> the core skin for gift/upsell/thanks
+    pg = p["theme"].get("page", {}); col = pg.get("colors", {}); a, b = pg["sky"]["a"], pg["sky"]["b"]
+    rep = {"A0": a[0], "A1": a[1], "A2": a[2], "B0": b[0], "B1": b[1], "B2": b[2], "INK": col.get("ink", "#fff"), "INK2": col.get("ink2", "#eee"),
+           "ACC": col.get("acc", "#FFD66B"), "ACC2": col.get("acc2", "#FF9FD0"), "CARD": col.get("card", "#190E48"), "BTNINK": col.get("btnInk", "#3A1C6B")}
+    s = (ROOT/"design/templates/core.skin.html").read_text()
+    for k, v in rep.items(): s = s.replace("{{"+k+"}}", v)
+    return s
+SAMPLE = json.loads((ROOT/"data/core_sample.json").read_text())  # lorem-ipsum product: the generic core frame, built to products/core-sample/
+for p in products + [SAMPLE]:
     out = ROOT/"products"/p["slug"]; out.mkdir(parents=True, exist_ok=True)
     for page, file in [("sales", "index.html"), ("gift", "gift.html"), ("upsell", "upsell.html"), ("thanks", "thanks.html")]:
         html = PAGE.format(title=p["name"], page=page, product=json.dumps(p), config=json.dumps(config))
         if page == "sales" and p.get("template"):  # custom sales-page design: design/templates/<template>.html
             html = (ROOT/"design/templates"/(p["template"]+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", json.dumps(p)).replace("{{CONFIG}}", json.dumps(config))
+        elif p.get("template") == "core":
+            html = html.replace(f'<body data-page="{page}">', f'<body data-page="{page}">' + core_skin(p), 1)
         elif p.get("template") and (ROOT/"design/templates"/(p["template"]+".skin.html")).exists():  # gift/upsell/thanks: core frame + the template's skin
             html = html.replace(f'<body data-page="{page}">', f'<body data-page="{page}">' + (ROOT/"design/templates"/(p["template"]+".skin.html")).read_text(), 1)
         (out/file).write_text(html)
     for t in p.get("templatePreviews", []):  # extra sales-page designs to compare: products/<slug>/preview-<template>.html
         (out/f"preview-{t}.html").write_text((ROOT/"design/templates"/(t+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", json.dumps(p)).replace("{{CONFIG}}", json.dumps(config)))
+    if p is SAMPLE: print("built core sample -> products/core-sample/"); continue
     md = [f"# {p['name']} — sales copy\n"]
     for v, c in p["variants"].items():
         name = next(x["name"] for x in config["copywriters"] if x["id"] == v)

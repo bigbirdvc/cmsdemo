@@ -17,7 +17,35 @@
     "seal",
     "scroll"
    ],
-   "scroller": "sun-system"
+   "scroller": "sun-system",
+   "page": {
+    "sky": {
+     "a": [
+      "#26185f",
+      "#432a8c",
+      "#6d43a8"
+     ],
+     "b": [
+      "#3a2386",
+      "#7a46a8",
+      "#a8689e"
+     ]
+    },
+    "particles": "stars",
+    "moon": true,
+    "rightObject": "wish-bottle",
+    "burst": "stardust",
+    "heroScene": "valley",
+    "colors": {
+     "ink": "#FFF8EC",
+     "ink2": "#EDE3FF",
+     "acc": "#FFD66B",
+     "acc2": "#FF9FD0",
+     "card": "#190E48",
+     "glow": "#FFD66B",
+     "btnInk": "#3A1C6B"
+    }
+   }
   },
   "pdfs": {
    "free": {
@@ -181,33 +209,6 @@
        "Instant download, emailed to you too",
        "Print it or read it on any phone, tablet or computer"
       ]
-     },
-     {
-      "type": "faq",
-      "items": [
-       {
-        "q": "Is this just wishful thinking?",
-        "a": "It's an intention paired with habits: getting clear, visualising the steps, gratitude and one action a day. Many people find that changes how they show up. Results vary and aren't guaranteed."
-       },
-       {
-        "q": "What exactly do I get?",
-        "a": "A one-page PDF: the Manifestation Mindset daily ritual. Print it or keep it on your phone."
-       },
-       {
-        "q": "How do I get it?",
-        "a": "Right after checkout you get a download link on screen, and we email it to you as well."
-       },
-       {
-        "q": "How long does it take each day?",
-        "a": "About five minutes in the morning, plus an optional minute in the evening."
-       },
-       {
-        "q": "Do I need to believe in it first?",
-        "a": "No. Curiosity is enough. Try it for a week and notice what you notice."
-       }
-      ],
-      "kicker": "Questions",
-      "heading": "A few things people ask."
      }
     ]
    },
@@ -341,33 +342,6 @@
        "Instant download, also emailed",
        "Printable"
       ]
-     },
-     {
-      "type": "faq",
-      "items": [
-       {
-        "q": "Is this just wishful thinking?",
-        "a": "It's an intention paired with habits: getting clear, visualising the steps, gratitude and one action a day. Many people find that changes how they show up. Results vary and aren't guaranteed."
-       },
-       {
-        "q": "What exactly do I get?",
-        "a": "A one-page PDF: the Manifestation Mindset daily ritual. Print it or keep it on your phone."
-       },
-       {
-        "q": "How do I get it?",
-        "a": "Right after checkout you get a download link on screen, and we email it to you as well."
-       },
-       {
-        "q": "How long does it take each day?",
-        "a": "About five minutes in the morning, plus an optional minute in the evening."
-       },
-       {
-        "q": "Do I need to believe in it first?",
-        "a": "No. Curiosity is enough. Try it for a week and notice what you notice."
-       }
-      ],
-      "kicker": "Questions",
-      "heading": "Frequently asked."
      }
     ]
    }
@@ -383,7 +357,38 @@
    ],
    "bridge": "Your free page is on its way. Before you go…"
   },
-  "template": "storybook"
+  "template": "core",
+  "cta": {
+   "heading": "One page. Five minutes a day.",
+   "line": "Clarify, see it, feel it, act: a ritual small enough to keep, every single morning."
+  },
+  "disclaimer": "For personal development and entertainment. Not medical, financial or psychological advice. Results vary and depend on your own actions.",
+  "faq": {
+   "enabled": false,
+   "heading": "A few things people ask.",
+   "items": [
+    {
+     "q": "Is this just wishful thinking?",
+     "a": "It's an intention paired with habits: getting clear, visualising the steps, gratitude and one action a day. Many people find that changes how they show up. Results vary and aren't guaranteed."
+    },
+    {
+     "q": "What exactly do I get?",
+     "a": "A one-page PDF: the Manifestation Mindset daily ritual. Print it or keep it on your phone."
+    },
+    {
+     "q": "How do I get it?",
+     "a": "Right after checkout you get a download link on screen, and we email it to you as well."
+    },
+    {
+     "q": "How long does it take each day?",
+     "a": "About five minutes in the morning, plus an optional minute in the evening."
+    },
+    {
+     "q": "Do I need to believe in it first?",
+     "a": "No. Curiosity is enough. Try it for a week and notice what you notice."
+    }
+   ]
+  }
  },
  {
   "slug": "weight-loss-mindset",
@@ -403,7 +408,34 @@
     "apple",
     "water"
    ],
-   "scroller": "tape-measure"
+   "scroller": "tape-measure",
+   "page": {
+    "scheme": "light",
+    "sky": {
+     "a": [
+      "#d9e8f2",
+      "#eef1f2",
+      "#f6e6e3"
+     ],
+     "b": [
+      "#f3d9df",
+      "#f7ece6",
+      "#dfe9dc"
+     ]
+    },
+    "particles": "bubbles",
+    "rightObject": "tape-reel",
+    "burst": "confetti",
+    "colors": {
+     "ink": "#3A3335",
+     "ink2": "#4A4244",
+     "acc": "#D9708C",
+     "acc2": "#8FB8D8",
+     "card": "#FFFDF8",
+     "glow": "#D9708C",
+     "btnInk": "#3A3335"
+    }
+   }
   },
   "pdfs": {
    "free": {
@@ -561,33 +593,6 @@
        "Print it and pin it where the hard moments happen",
        "Read on any phone, tablet or computer"
       ]
-     },
-     {
-      "type": "faq",
-      "kicker": "Questions",
-      "heading": "A few things people ask.",
-      "items": [
-       {
-        "q": "Is this a diet?",
-        "a": "No. It's a one-page mindset and habits guide. There's no meal plan, no calorie counting and nothing to buy."
-       },
-       {
-        "q": "Will I lose weight with this?",
-        "a": "We can't promise that, and nobody honestly can. Weight is affected by things like genetics and metabolism too. This page helps with the thinking that makes habits easier to keep. Results vary."
-       },
-       {
-        "q": "How do I get it?",
-        "a": "Right after checkout you'll get the PDF on screen and by email."
-       },
-       {
-        "q": "Should I talk to a doctor?",
-        "a": "Yes, before you change how you eat or exercise. This guide is not medical advice."
-       },
-       {
-        "q": "What if I slip again?",
-        "a": "You will, because everyone does. That's exactly what the page is for. Use the script, then make the next choice. Never miss twice."
-       }
-      ]
      }
     ]
    },
@@ -718,33 +723,6 @@
        "Printable, one page",
        "Instant download"
       ]
-     },
-     {
-      "type": "faq",
-      "kicker": "Questions",
-      "heading": "A few things people ask.",
-      "items": [
-       {
-        "q": "Is this a diet?",
-        "a": "No. It's a one-page mindset and habits guide. There's no meal plan, no calorie counting and nothing to buy."
-       },
-       {
-        "q": "Will I lose weight with this?",
-        "a": "We can't promise that, and nobody honestly can. Weight is affected by things like genetics and metabolism too. This page helps with the thinking that makes habits easier to keep. Results vary."
-       },
-       {
-        "q": "How do I get it?",
-        "a": "Right after checkout you'll get the PDF on screen and by email."
-       },
-       {
-        "q": "Should I talk to a doctor?",
-        "a": "Yes, before you change how you eat or exercise. This guide is not medical advice."
-       },
-       {
-        "q": "Why only one page?",
-        "a": "Because a page you actually read and keep on the fridge is more useful than a book you don't finish."
-       }
-      ]
      }
     ]
    }
@@ -760,11 +738,38 @@
    ],
    "bridge": "Your Setback Script is on its way. Before you go…"
   },
-  "template": "poster",
-  "templatePreviews": [
-   "fresh",
-   "classic"
-  ]
+  "template": "core",
+  "cta": {
+   "heading": "One page. Five minutes a day.",
+   "line": "The kinder way back on track: no diet, no app, just the next good choice."
+  },
+  "disclaimer": "This guide is about mindset and habits. It is not medical advice or a diet plan; talk to a doctor before changing how you eat or exercise. Results vary.",
+  "faq": {
+   "enabled": false,
+   "heading": "A few things people ask.",
+   "items": [
+    {
+     "q": "Is this a diet?",
+     "a": "No. It's a one-page mindset and habits guide. There's no meal plan, no calorie counting and nothing to buy."
+    },
+    {
+     "q": "Will I lose weight with this?",
+     "a": "We can't promise that, and nobody honestly can. Weight is affected by things like genetics and metabolism too. This page helps with the thinking that makes habits easier to keep. Results vary."
+    },
+    {
+     "q": "How do I get it?",
+     "a": "Right after checkout you'll get the PDF on screen and by email."
+    },
+    {
+     "q": "Should I talk to a doctor?",
+     "a": "Yes, before you change how you eat or exercise. This guide is not medical advice."
+    },
+    {
+     "q": "What if I slip again?",
+     "a": "You will, because everyone does. That's exactly what the page is for. Use the script, then make the next choice. Never miss twice."
+    }
+   ]
+  }
  },
  {
   "slug": "shaolin-kung-fu-30-days",

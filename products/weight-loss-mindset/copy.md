@@ -146,35 +146,6 @@ This one-page reset gives you the words, the plan and the tiny daily habit to ma
 }
 ```
 
-### Section 8 · faq — Questions / A few things people ask.
-
-```json
-{
- "items": [
-  {
-   "q": "Is this a diet?",
-   "a": "No. It's a one-page mindset and habits guide. There's no meal plan, no calorie counting and nothing to buy."
-  },
-  {
-   "q": "Will I lose weight with this?",
-   "a": "We can't promise that, and nobody honestly can. Weight is affected by things like genetics and metabolism too. This page helps with the thinking that makes habits easier to keep. Results vary."
-  },
-  {
-   "q": "How do I get it?",
-   "a": "Right after checkout you'll get the PDF on screen and by email."
-  },
-  {
-   "q": "Should I talk to a doctor?",
-   "a": "Yes, before you change how you eat or exercise. This guide is not medical advice."
-  },
-  {
-   "q": "What if I slip again?",
-   "a": "You will, because everyone does. That's exactly what the page is for. Use the script, then make the next choice. Never miss twice."
-  }
- ]
-}
-```
-
 ## Variant: ogilvy (style of David Ogilvy)
 
 **Eyebrow:** A one-page guide
@@ -318,35 +289,6 @@ It is a mindset guide, not a diet or medical program, and it works alongside wha
   "Weight Loss Mindset: The One-Page Reset (PDF)",
   "Printable, one page",
   "Instant download"
- ]
-}
-```
-
-### Section 8 · faq — Questions / A few things people ask.
-
-```json
-{
- "items": [
-  {
-   "q": "Is this a diet?",
-   "a": "No. It's a one-page mindset and habits guide. There's no meal plan, no calorie counting and nothing to buy."
-  },
-  {
-   "q": "Will I lose weight with this?",
-   "a": "We can't promise that, and nobody honestly can. Weight is affected by things like genetics and metabolism too. This page helps with the thinking that makes habits easier to keep. Results vary."
-  },
-  {
-   "q": "How do I get it?",
-   "a": "Right after checkout you'll get the PDF on screen and by email."
-  },
-  {
-   "q": "Should I talk to a doctor?",
-   "a": "Yes, before you change how you eat or exercise. This guide is not medical advice."
-  },
-  {
-   "q": "Why only one page?",
-   "a": "Because a page you actually read and keep on the fridge is more useful than a book you don't finish."
-  }
  ]
 }
 ```

@@ -9,7 +9,15 @@ Repo: `bigbirdvc/cmsdemo`. This repo is the single source of truth. Chats don't 
 - `data/config.json` — shared flow (prices, Buy label), copywriter list, A/B settings, integrations
 - `data/emails.json` — email sequences per product (`free`, `buyer`). New-email requests pasted from the CMS: write the email, add it here, rebuild, push.
 - `data/stats.json` — written by `scripts/pull_stats.py` every 24h (demo data for now)
-- `design/templates/<name>.html` — optional custom sales-page design. Set `"template": "<name>"` on a product; the template fills copy from `window.FRAME_SALES` (set by frame.js) and keeps the shared checkout, exit popup, A/B variants and tracking. Upsell/gift/thanks pages use the core frame plus the template's `<name>.skin.html` if it exists (inserted by build.py). Optional `"templatePreviews": ["<name>"]` on a product builds extra designs to compare at `products/<slug>/preview-<name>.html`. Templates of one family (storybook, garden, balloon) share fonts, layout and engine: same hand, different palette, scene and right-gutter object. Manifestation Mindset uses `storybook`. Weight Loss Mindset uses `poster` (previews: `fresh`, `classic`), built from the three weight-loss cover groups: big-type poster, fresh planner, gentle classic. `garden` and `balloon` were rejected by Dan as too close to gardening/manifesting; kept only for reference.
+- `design/templates/core.html` — THE CORE SALES-PAGE FRAME (`"template": "core"`). Every new product uses it. Per product, set `theme.page` in products.json:
+  `sky` {a:[3 colours], b:[3 colours]} the background blends softly a → b → a (keep both mid-tone so text stays readable; `"scheme":"light"` for pale skies with dark ink),
+  `particles` (soft background animation: stars | bubbles | sparks | none), `rightObject` (the RIGHT ANIMATION OBJECT floating down the right gutter: wish-bottle | tape-reel | water-glass),
+  `burst` (the RIGHT ANIMATION when it lands on the buy button: stardust | confetti | splash), `colors` (ink, ink2, acc, acc2, card, glow, btnInk), optional `moon`, `heroScene` ("valley").
+  A new niche (e.g. forex) adds ONE entry to OBJECTS / BURSTS / PARTICLES in core.html, in the same glowing style ("same hand"), and never changes the shared layout.
+  Also per product: `cta` {heading (default "One page. Five minutes a day."), line (one powerful sentence)}, `disclaimer`, `faq` {enabled (false by default), heading, items:[{q,a}]} — FAQ is edited in the CMS.
+  Layout: product title top-centre above everything · hero headline + subhead · copy `sections` (prose, panel, list, chapters, twoCol, reviews, price) · FAQ if enabled · #buy last ("Ready when you are!", cta, "Download Now: $X", "Secure checkout · Instant access · 30-day money-back guarantee.").
+  Gift/upsell/thanks pages get `core.skin.html`, filled from theme.page by build.py. A lorem-ipsum sample product (`data/core_sample.json`) builds to `products/core-sample/` as the generic frame to copy from.
+  Older one-off templates (storybook, poster, fresh, classic, garden, balloon) are kept for reference only.
 - `products/<slug>/` — generated pages (`index.html` sales, `upsell.html`, `thanks.html`), `copy.md`, `research.md`, PDFs
 
 ## Core design rules (never break per product)
@@ -21,7 +29,7 @@ Products only change: palette, motifs, scroller, copy, PDFs.
 ## New product pipeline ("New product: <Topic>")
 1. Research the topic on the web -> `products/<slug>/research.md` (sources listed).
 2. Write 3 PDFs in `scripts/make_pdfs.py` CONTENT: free (1 page), main (1 page, front price), upsell (2 pages, upsell price). Sales copy must only promise what the PDFs contain.
-3. Give the product its OWN design (never reuse another product's look):
+3. Use the core frame (`"template": "core"`) and give the product its OWN `theme.page` (sky, particles, rightObject, burst, colors) plus `cta`, `disclaimer` and `faq` (off), and long-copy `sections` per variant. Also keep the legacy theme below for the CMS:
    - a new palette (bg, surface, ink, muted, accent, accent2) that fits the topic;
    - 2–3 new motifs added to the `motif()` map in `design/frame.js` (topic icons, palette vars only);
    - a new scroller kind added to `scroller()` in `design/frame.js` (a `kind==='<name>'` branch + its update step).

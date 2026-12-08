@@ -1,0 +1,16 @@
+<!-- core skin for gift / upsell / thanks pages: same fonts, breathing sky and colours as the core sales page. Inserted by build.py with the product's theme.page values. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fondamento&family=Nunito:wght@400;600;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:{{A1}}!important;--surface:{{CARD}}!important;--ink:{{INK}}!important;--muted:{{INK2}}!important;--accent:{{ACC}}!important;--accent2:{{ACC}}!important;
+  --display:"Fondamento",Georgia,serif;--text:"Nunito",system-ui,sans-serif;--maxw:680px}
+html,body{background:{{A1}}}
+body{background:linear-gradient(180deg,{{A0}},{{A1}} 55%,{{A2}}) fixed}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,{{B0}},{{B1}} 55%,{{B2}});opacity:0;animation:coreBreathe 18s ease-in-out infinite alternate}
+@keyframes coreBreathe{to{opacity:1}}
+body::before{display:none}
+.frame,.scroller{display:none}
+h1.headline{font-weight:400}
+.btn{background:linear-gradient(135deg,#fff,{{ACC}} 45%,{{ACC2}});color:{{BTNINK}};box-shadow:0 8px 24px rgba(0,0,0,.2)}
+section.block,.card{background:color-mix(in srgb,{{CARD}} 70%,transparent)!important;border-color:color-mix(in srgb,{{ACC}} 40%,transparent)!important;backdrop-filter:blur(8px)}
+</style>

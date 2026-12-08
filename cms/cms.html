@@ -177,9 +177,20 @@ function pCopy(p){
   </div>${Object.entries(p.variants).map(([v,c])=>`<div class="variant"><span class="muted">${config.copywriters.find(x=>x.id===v)?.name}</span><h4>${c.headline}</h4><p class="muted" style="margin:0 0 8px">${c.subhead}</p>
    <a class="lnk" target="_blank" href="products/${p.slug}/index.html?v=${v}">Preview this version ↗</a> · <a class="lnk" target="_blank" href="https://github.com/bigbirdvc/cmsdemo/blob/main/products/${p.slug}/copy.md">copy.md</a>
    ${p.template?` · <a class="lnk" href="#" data-secedit="${v}">${state.secEdit===v?'Close sections':'Edit sections ('+secList(p,v).length+')'}</a>`:''}
-   ${state.secEdit===v?secEditor(p,v):''}</div>`).join('')}`}
+   ${state.secEdit===v?secEditor(p,v):''}</div>`).join('')}${p.template?faqEditor(p):''}`}
+/* ---------- FAQ editor (template pages; off by default) ---------- */
+const faqOf=p=>JSON.parse(JSON.stringify(ov.products[p.slug]?.faq||p.faq||{enabled:false,heading:'A few things people ask.',items:[]}));
+function faqEditor(p){const F=state.faqDraft&&state.faqDraft.slug===p.slug?state.faqDraft.f:(state.faqDraft={slug:p.slug,f:faqOf(p)}).f;
+  return `<div class="card"><h3>FAQ</h3><p class="muted">Shown just above the buy section on every copy version. Off by default.</p>
+  <label class="cw" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="faqOn" ${F.enabled?'checked':''}> <b>Show the FAQ on the sales page</b></label>
+  <label class="muted" style="display:block;margin:10px 0">Heading<input id="faqH" value="${esc(F.heading)}" style="width:100%"></label>
+  ${F.items.map((i,n)=>`<div class="variant"><div style="display:flex;gap:8px;align-items:center"><b>Q${n+1}</b><input data-fq="${n}" value="${esc(i.q)}" placeholder="Question" style="flex:1"><button class="btn sec sm" data-frm="${n}">Remove</button></div>
+   <textarea data-fa="${n}" rows="2" placeholder="Answer" style="width:100%;margin-top:6px">${esc(i.a)}</textarea></div>`).join('')}
+  <button class="btn sec sm" id="faqAdd">+ Add question</button> <button class="btn sm" id="faqSave">Save FAQ</button> <button class="btn sec sm" id="faqCopy">Copy for Claude</button> <button class="btn sec sm" id="faqReset">Reset</button></div>`}
+function faqCollect(){const F=state.faqDraft.f;F.enabled=$('#faqOn').checked;F.heading=$('#faqH').value;
+  document.querySelectorAll('[data-fq]').forEach(e=>F.items[+e.dataset.fq].q=e.value);document.querySelectorAll('[data-fa]').forEach(e=>F.items[+e.dataset.fa].a=e.value)}
 /* ---------- long-copy sections editor (template pages) ---------- */
-const SEC_TYPES={prose:'Prose (paragraphs)',panel:'Panel (titled points)',list:'Sparkle list',chapters:'Numbered chapters',twoCol:'Two columns (for / not for)',reviews:'Reviews (real only)',price:'Price + inline buy link',faq:'FAQ'};
+const SEC_TYPES={prose:'Prose (paragraphs)',panel:'Panel (titled points)',list:'Sparkle list',chapters:'Numbered chapters',twoCol:'Two columns (for / not for)',reviews:'Reviews (real only)',price:'Price + inline buy link'};
 const secList=(p,v)=>JSON.parse(JSON.stringify(ov.products[p.slug]?.sections?.[v]||p.variants[v].sections||[]));
 const lines=a=>(a||[]).join('\n'), pairs=(a,k1,k2)=>(a||[]).map(i=>i[k1]+' | '+i[k2]).join('\n');
 const unlines=t=>t.split('\n').map(s=>s.trim()).filter(Boolean), unpairs=(t,k1,k2)=>unlines(t).map(l=>{const i=l.indexOf('|');return i<0?{[k1]:l,[k2]:''}:{[k1]:l.slice(0,i).trim(),[k2]:l.slice(i+1).trim()}});
@@ -320,6 +331,13 @@ function bind(){
     $('#ssave').onclick=()=>{secCollect();const o=ov.products[p.slug]=ov.products[p.slug]||{};o.sections=o.sections||{};o.sections[v]=JSON.parse(JSON.stringify(L));save()};
     $('#scopy').onclick=()=>{secCollect();copyText(`Update the "sections" for ${p.name}, copy variant "${v}", in bigbirdvc/cmsdemo data/products.json to:\n`+JSON.stringify(L,null,1),'Sections copied — paste them in a Claude chat')};
     $('#sreset').onclick=()=>{const o=ov.products[p.slug]||{};if(o.sections)delete o.sections[v];state.secDraft=null;save();render()};}
+  if($('#faqSave')){const p=P(state.product),F=state.faqDraft.f;
+    $('#faqAdd').onclick=()=>{faqCollect();F.items.push({q:'',a:''});render()};
+    document.querySelectorAll('[data-frm]').forEach(b=>b.onclick=()=>{faqCollect();F.items.splice(+b.dataset.frm,1);render()});
+    $('#faqOn').onchange=()=>{faqCollect();const o=ov.products[p.slug]=ov.products[p.slug]||{};o.faq=JSON.parse(JSON.stringify(F));save()};
+    $('#faqSave').onclick=()=>{faqCollect();F.items=F.items.filter(i=>i.q.trim());const o=ov.products[p.slug]=ov.products[p.slug]||{};o.faq=JSON.parse(JSON.stringify(F));save();render()};
+    $('#faqCopy').onclick=()=>{faqCollect();copyText(`Update the "faq" for ${p.name} in bigbirdvc/cmsdemo data/products.json to:\n`+JSON.stringify(F,null,1),'FAQ copied — paste it in a Claude chat')};
+    $('#faqReset').onclick=()=>{const o=ov.products[p.slug]||{};delete o.faq;state.faqDraft=null;save();render()};}
   const sd=$('#savedesign'); if(sd){
     const collect=()=>{const p=P(state.product), o=ov.products[p.slug]=ov.products[p.slug]||{}; o.palette={};
       document.querySelectorAll('[data-col]').forEach(i=>o.palette[i.dataset.col]=i.value); o.scroller=$('#scroller').value;
@@ -329,7 +347,7 @@ function bind(){
   }
   const sf=$('#saveflow'); if(sf) sf.onclick=()=>{ov.flow={...(ov.flow||{}),frontPrice:+$('#fp').value,upsellPrice:+$('#upp').value,buyLabel:$('#bl').value};save()};
 }
-function open(slug){state.secEdit=null;state.secDraft=null;state.view='product';state.product=slug;state.tab='stats';render()}
+function open(slug){state.faqDraft=null;state.secEdit=null;state.secDraft=null;state.view='product';state.product=slug;state.tab='stats';render()}
 $('#plist').innerHTML=products.map(p=>`<button class="nav" data-p="${p.slug}"><span class="dot" style="background:${theme(p).palette.accent}"></span>${p.name}</button>`).join('');
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>open(b.dataset.p));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{state.view=b.dataset.go;render()});
