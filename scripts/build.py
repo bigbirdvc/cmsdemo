@@ -63,10 +63,5 @@ for p in products + [SAMPLE]:
         src = (ROOT/"products"/p["slug"]/"index.html").read_text()
         src = src.replace('<script src="../../design/frame.js"></script>', f'<script>window.VIDEO_BASE="../products/{p["slug"]}/";</script><script>\n'+fjs+"\n</script>", 1)
         (ROOT/"standalone"/(p["slug"]+".html")).write_text(src)
-        # "Our AW recreation" preview: the same core page plus our mesh/grain/aurora layer (core-aw.layer.html). Not live; for comparing.
-        layer = (ROOT/"design/templates/core-aw.layer.html").read_text()
-        aw = src.replace('<div class="sky" aria-hidden="true"><div class="parts" id="parts"></div></div>', '<div class="sky" aria-hidden="true"><div class="parts" id="parts"></div></div>\n' + layer, 1)
-        aw = aw.replace("</title>", " (our AW recreation)</title>", 1)
-        (ROOT/"standalone"/(p["slug"]+"-aw.html")).write_text(aw)
 cms = (ROOT/"cms/cms.html").read_text().replace("/*__DATA__*/null", json.dumps({"products": products, "config": config, "stats": stats, "emails": emails, "design": design}))
 (ROOT/"index.html").write_text(cms); print("built CMS -> index.html")
