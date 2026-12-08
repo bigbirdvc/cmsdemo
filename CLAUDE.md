@@ -18,6 +18,7 @@ Repo: `bigbirdvc/cmsdemo`. This repo is the single source of truth. Chats don't 
   Layout: product title top-centre above everything · hero headline + subhead · copy `sections` (prose, panel, list, chapters, twoCol, reviews, price) · FAQ if enabled · #buy last ("Ready when you are!", cta, "Download Now: $X", "Secure checkout · Instant access · 30-day money-back guarantee.").
   Gift/upsell/thanks pages get `core.skin.html`, filled from theme.page by build.py. A lorem-ipsum sample product (`data/core_sample.json`) builds to `products/core-sample/` as the generic frame to copy from.
   Older one-off templates (storybook, poster, fresh, classic, garden, balloon) are kept for reference only.
+- `standalone/<slug>.html` — self-contained copy of each core-frame sales page (frame.js inlined), written by build.py. Opens anywhere without the repo.
 - `products/<slug>/` — generated pages (`index.html` sales, `upsell.html`, `thanks.html`), `copy.md`, `research.md`, PDFs
 
 ## Core design rules (never break per product)

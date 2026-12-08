@@ -55,5 +55,12 @@ design = {"motifs": re.findall(r"^\s*,?(\w+):`", motif_src, re.M),
 for p in products:  # every product's own theme must exist in frame.js
     t = p["theme"]; bad = [m for m in t["motifs"] if m not in design["motifs"]] + ([t["scroller"]] if t["scroller"] not in design["scrollers"] else [])
     if bad: print("  WARNING:", p["slug"], "uses undefined motif/scroller:", bad)
+# self-contained copies of every core-frame sales page (frame.js inlined): open anywhere, share, preview
+(ROOT/"standalone").mkdir(exist_ok=True)
+fjs = (ROOT/"design/frame.js").read_text()
+for p in products + [SAMPLE]:
+    if p.get("template") == "core":
+        src = (ROOT/"products"/p["slug"]/"index.html").read_text()
+        (ROOT/"standalone"/(p["slug"]+".html")).write_text(src.replace('<script src="../../design/frame.js"></script>', "<script>\n"+fjs+"\n</script>", 1))
 cms = (ROOT/"cms/cms.html").read_text().replace("/*__DATA__*/null", json.dumps({"products": products, "config": config, "stats": stats, "emails": emails, "design": design}))
 (ROOT/"index.html").write_text(cms); print("built CMS -> index.html")
