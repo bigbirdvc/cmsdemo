@@ -50,7 +50,7 @@ h1,h2,h3{font-family:var(--fh);font-weight:400;line-height:1.1;text-wrap:balance
 .robj.gone{opacity:0}
 .robj svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 0 18px rgba(var(--glow),.45))}
 .objform{display:flex;gap:6px;transition:opacity .4s,transform .4s}
-.objform[hidden],.hint[hidden],.scene[hidden]{display:none!important}
+[hidden]{display:none!important} /* anything hidden stays hidden, whatever its display style */
 .objform.done{opacity:0;transform:translateY(-8px);pointer-events:none}
 .deskform{position:fixed;z-index:6;right:1.5vw;top:5vh;width:17vw;min-width:200px;flex-wrap:wrap;justify-content:center}
 .deskform .objin{flex-basis:100%}
