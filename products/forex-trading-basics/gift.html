@@ -118,6 +118,7 @@ summary::after{content:"✦";color:var(--acc);transition:transform .3s}details[o
   background:linear-gradient(135deg,#fff,var(--acc) 45%,var(--acc2));box-shadow:0 0 30px rgba(var(--glow),.45),0 10px 0 rgba(0,0,0,.35);transition:transform .25s,box-shadow .4s}
 .buy:hover{transform:translateY(-3px)}.buy:active{transform:translateY(4px)}
 .buy:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.buy.gongshake{animation:gongshake .55s ease-out}@keyframes gongshake{20%{transform:translate(-5px,1px) rotate(-1deg)}40%{transform:translate(4px,-1px) rotate(1deg)}60%{transform:translate(-3px,0)}80%{transform:translate(2px,0)}}
 .buy.charged{box-shadow:0 0 70px 18px rgba(var(--glow),.75),0 10px 0 rgba(0,0,0,.35);animation:breathe 2.4s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.04)}}
 .hero .pre{margin:0 auto 18px}
 .pre{font:800 clamp(.95rem,.85rem + .4vw,1.15rem)/1.4 var(--fb);color:var(--acc2);max-width:46ch;margin:0 auto 18px;letter-spacing:.01em}
@@ -280,22 +281,17 @@ const OBJECTS={
     svg:()=>`<svg viewBox="0 0 120 170"><defs>
       <radialGradient id="g-halo"><stop offset="0" stop-color="#FFD89A" stop-opacity=".6"/><stop offset="1" stop-color="#FFC46B" stop-opacity="0"/></radialGradient>
       <radialGradient id="g-disc" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#F7C25A"/><stop offset=".8" stop-color="#D9822A"/><stop offset="1" stop-color="#A8561A"/></radialGradient>
-      <radialGradient id="g-boss" cx="38%" cy="35%"><stop offset="0" stop-color="#FF9A7A"/><stop offset="1" stop-color="#A82818"/></radialGradient>
-      <linearGradient id="g-lac" x1="0" x2="1"><stop offset="0" stop-color="#E0442B"/><stop offset="1" stop-color="#8A2216"/></linearGradient>
-      <linearGradient id="g-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0603F"/><stop offset="1" stop-color="#A82818"/></linearGradient></defs>
-      <circle cx="60" cy="88" r="78" fill="url(#g-halo)"/>
-      <path d="M22 26v122M98 26v122" stroke="#FFF3D0" stroke-width="10" stroke-linecap="round"/><path d="M22 26v122M98 26v122" stroke="url(#g-lac)" stroke-width="6" stroke-linecap="round"/>
-      <rect x="14" y="140" width="16" height="8" rx="3" fill="#6B1A10" stroke="#FFF3D0" stroke-width="2.5"/><rect x="90" y="140" width="16" height="8" rx="3" fill="#6B1A10" stroke="#FFF3D0" stroke-width="2.5"/>
-      <path d="M2 14q8 6 16 6h84q8 0 16-6l-2 10q-6 6-14 6H18q-8 0-14-6z" fill="url(#g-beam)" stroke="#FFF3D0" stroke-width="2.5"/><path d="M14 22h92" stroke="#FFD66B" stroke-opacity=".6" stroke-width="1.2"/>
-      <g transform="translate(92 26) rotate(10)"><path d="M0 0v8" stroke="#E9D6A8" stroke-width="1"/><rect x="-14" y="8" width="28" height="15" rx="3" fill="#FFF3D6" stroke="#D9B878"/><text x="0" y="19.5" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="9" fill="#A82818">Begin?</text></g>
-      <g class="swing"><path d="M46 24l8 22M74 24l-8 22" stroke="#E9D6A8" stroke-width="1.6"/>
-        <circle cx="60" cy="86" r="34" fill="url(#g-disc)" stroke="#FFF3D0" stroke-width="2.5"/>
-        <g fill="#FFF6C8" opacity=".35"><circle cx="44" cy="80" r="1.6"/><circle cx="70" cy="70" r="1.3"/><circle cx="76" cy="96" r="1.5"/><circle cx="52" cy="104" r="1.2"/><circle cx="64" cy="110" r="1.4"/><circle cx="40" cy="94" r="1.1"/><circle cx="82" cy="84" r="1.2"/></g>
-        <circle cx="60" cy="86" r="24" fill="none" stroke="#A8561A" stroke-opacity=".45" stroke-width="1.5"/><circle cx="60" cy="86" r="16" fill="none" stroke="#FFF6C8" stroke-opacity=".35"/>
-        <circle cx="60" cy="86" r="8.5" fill="url(#g-boss)" stroke="#FFF3D0" stroke-width="1.5"/><ellipse cx="57" cy="83" rx="2.6" ry="1.6" fill="#fff" opacity=".6"/>
-        <ellipse cx="46" cy="70" rx="9" ry="4.5" fill="#fff" opacity=".55" transform="rotate(-35 46 70)"/>
-        <path d="M80 62l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fff" opacity=".9"/></g></svg>`,
-    update:(el,p,t)=>{const g=el.querySelector('.swing');if(g)g.setAttribute('transform',`rotate(${Math.sin(t*.002)*6} 60 22)`)}},
+      <radialGradient id="g-boss" cx="38%" cy="35%"><stop offset="0" stop-color="#FF9A7A"/><stop offset="1" stop-color="#A82818"/></radialGradient></defs>
+      <circle cx="60" cy="96" r="74" fill="url(#g-halo)"/>
+      <g class="swing"><path d="M60 14v22" stroke="#E0442B" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="14" r="4" fill="#E0442B" stroke="#FFF3D0" stroke-width="2.5"/>
+        <path d="M54 40q6-6 12 0" stroke="#E0442B" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="60" cy="94" r="44" fill="url(#g-disc)" stroke="#FFF3D0" stroke-width="2.5"/>
+        <circle cx="60" cy="94" r="31" fill="none" stroke="#A8561A" stroke-opacity=".45" stroke-width="1.6"/>
+        <circle cx="60" cy="94" r="11" fill="url(#g-boss)" stroke="#FFF3D0" stroke-width="1.8"/><ellipse cx="56" cy="90" rx="3.4" ry="2" fill="#fff" opacity=".6"/>
+        <ellipse cx="42" cy="74" rx="11" ry="5.5" fill="#fff" opacity=".55" transform="rotate(-35 42 74)"/>
+        <path d="M86 66l2 4.4 4.4 2-4.4 2-2 4.4-2-4.4-4.4-2 4.4-2z" fill="#fff" opacity=".9"/>
+        <g transform="translate(96 40) rotate(12)"><path d="M-10 -4l6 6" stroke="#E9D6A8" stroke-width="1"/><rect x="-14" y="0" width="30" height="15" rx="3" fill="#FFF3D6" stroke="#D9B878"/><text x="1" y="11.5" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="9" fill="#A82818">Begin?</text></g></g></svg>`,
+    update:(el,p,t)=>{const g=el.querySelector('.swing');if(g)g.setAttribute('transform',`rotate(${Math.sin(t*.002)*6} 60 14)`)}},
   'candle-chart':{
     svg:()=>`<svg viewBox="0 0 120 170"><defs><radialGradient id="halo"><stop offset="0" stop-color="#7DFFC8" stop-opacity=".45"/><stop offset="1" stop-color="#7DFFC8" stop-opacity="0"/></radialGradient></defs>
       <circle cx="60" cy="88" r="76" fill="url(#halo)"/><rect x="10" y="26" width="100" height="120" rx="18" fill="rgba(10,30,50,.75)" stroke="#BFFFE6" stroke-width="2.5"/>
@@ -346,10 +342,12 @@ const BURSTS={
     idle:br=>{if(Math.random()<.3)parts.push({x:rnd(br.left,br.right),y:br.bottom,vx:0,vy:-rnd(.5,1.2),l:1,d:.012,s:rnd(3,6),h:pick([150,150,350]),g:0,shape:'tick'})}},
   petals:{ // KUNG FU: the gong hums (faint rings while it floats). Landing: the GONG STRIKES: three shockwave rings, then one bold ink-brush SLASH across the button, like a single strike.
     trail:r=>{if(Math.random()<.12)addFx(900,(g,k)=>{g.strokeStyle=`rgba(242,169,59,${.35*(1-k)})`;g.lineWidth=1.5;g.beginPath();g.arc(r.left+r.width/2,r.top+r.height*.5,20+k*50,0,6.283);g.stroke()})},
-    land:(x,y,bw)=>{for(let i=0;i<3;i++)setTimeout(()=>addFx(900,(g,k)=>{g.strokeStyle=`rgba(242,169,59,${.8*(1-k)})`;g.lineWidth=4*(1-k)+1;g.beginPath();g.arc(x,y,20+k*(160+i*40),0,6.283);g.stroke()}),i*150);
-      setTimeout(()=>addFx(1300,(g,k)=>{const p=Math.min(1,k*4),x0=x-bw*.75,y0=y+30,x1=x+bw*.75,y1=y-36;g.globalAlpha=1-Math.max(0,k-.55)/.45;g.lineCap='round';
-        for(let s=0;s<3;s++){g.strokeStyle=s?'rgba(42,15,12,.55)':'#2A0F0C';g.lineWidth=[16,10,5][s];g.beginPath();g.moveTo(x0,y0+s*3);g.quadraticCurveTo(x,y-10+s*4,x0+(x1-x0)*p,y0+(y1-y0)*p+s*2);g.stroke()}
-        g.fillStyle='#E0442B';g.globalAlpha*=.9;g.beginPath();g.arc(x1+8,y1-6,p>.95?6:0,0,6.283);g.fill();g.globalAlpha=1}),420)},
+    land:(x,y,bw)=>{for(let i=0;i<3;i++)setTimeout(()=>addFx(1000,(g,k)=>{g.strokeStyle=`rgba(242,169,59,${.85*(1-k)})`;g.lineWidth=4*(1-k)+1;g.shadowColor='#F2A93B';g.shadowBlur=12;g.beginPath();g.arc(x,y,30+k*(170+i*50),0,6.283);g.stroke()}),i*160);
+      addFx(1300,(g,k)=>{g.strokeStyle=`rgba(255,240,214,${.9*(1-k)})`;g.lineWidth=3;g.lineCap='round';g.shadowColor='#F2A93B';g.shadowBlur=10;for(const side of[-1,1])for(let j=0;j<3;j++){const r=bw*.55+j*16+k*40;g.beginPath();g.arc(x,y,r,side<0?Math.PI*.8:-Math.PI*.2,side<0?Math.PI*1.2:Math.PI*.2);g.stroke()}});
+      buy.classList.add('gongshake');setTimeout(()=>buy.classList.remove('gongshake'),600);
+      setTimeout(()=>addFx(2600,(g,k)=>{const p=Math.min(1,k*6),sc=1.8-.8*(1-Math.pow(1-p,3)),a=k<.8?1:(1-k)/.2,sx=x+bw*.5,sy2=y-40;g.globalAlpha=a;g.translate(sx,sy2);g.rotate(-.18);g.scale(sc,sc);
+        g.fillStyle='#C2301E';g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=6;g.fillRect(-40,-22,80,44);g.shadowBlur=0;g.strokeStyle='#FFE9D0';g.lineWidth=2;g.strokeRect(-35,-17,70,34);
+        g.fillStyle='#FFE9D0';g.font='700 22px Kalam,cursive';g.textAlign='center';g.textBaseline='middle';g.fillText('Begin!',0,1)}),380)},
     idle:br=>{if(Math.random()<.02)addFx(1200,(g,k)=>{g.strokeStyle=`rgba(242,169,59,${.4*(1-k)})`;g.lineWidth=2;g.beginPath();g.arc((br.left+br.right)/2,(br.top+br.bottom)/2,br.height*.6+k*80,0,6.283);g.stroke()})}},
   splash:{ // water: drops fall; on landing a crown splash
     trail:r=>parts.push({x:r.left+r.width*.5,y:r.bottom-6,vx:0,vy:rnd(.5,1),l:1,d:.014,s:rnd(1.5,2.5),h:195,g:.06,shape:'drop'}),
@@ -442,6 +440,12 @@ const DIVIDERS={
       const top=H*(.1+b.h*.3),sway=Math.sin(sy*.006+k*.7)*3;g.strokeStyle=cs.acc;g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(x,H);g.lineTo(x+sway,top);g.stroke();
       g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=1.5;for(let y=H-12;y>top+6;y-=14){g.beginPath();g.moveTo(x-3+sway*(1-y/H),y);g.lineTo(x+3+sway*(1-y/H),y);g.stroke()}
       if(b.l>.4){g.fillStyle=cs.acc2;g.beginPath();g.ellipse(x+sway+7,top+8,8,2.6,-.5,0,6.283);g.fill()}}}},
+  footprints:{init:()=>null,draw:(g,W,H,d,sy,cs)=>{ // kung fu: glowing footprints walk left → right with scroll; a dotted leap arc + dust puff mid-strip (the flying kick, implied)
+    const step=42,shift=(sy*.5)%(step*2),first=Math.floor(sy*.5/(step*2)),mid=W/2,y0=H/2;g.shadowColor=cs.acc;g.shadowBlur=12;
+    for(let k=-2;k<W/step+2;k++){const x=k*step+shift;if(Math.abs(x-mid)<70)continue;const f=fade(x,W);if(f<=0)continue;const left=((k%2)+2)%2===0,y=y0+(left?-8:8);
+      g.globalAlpha=.85*f;g.fillStyle=cs.acc;g.save();g.translate(x,y);g.rotate(Math.PI/2);g.beginPath();g.ellipse(0,0,5,9,0,0,6.283);g.fill();g.beginPath();g.ellipse(0,-14,4,4.5,0,0,6.283);g.fill();g.restore()}
+    g.shadowBlur=0;g.globalAlpha=.55;g.strokeStyle=cs.acc;g.lineWidth=2;g.setLineDash([3,6]);g.beginPath();g.moveTo(mid-60,y0);g.quadraticCurveTo(mid,y0-H*.5,mid+50,y0+4);g.stroke();g.setLineDash([]);
+    g.fillStyle=cs.acc;for(let i=0;i<6;i++){g.globalAlpha=.35;g.beginPath();g.arc(mid+58+Math.cos(i+sy*.01)*10,y0+8+Math.sin(i)*4,2.5,0,6.283);g.fill()}}},
   monk:{h:160,init:()=>null,draw:(g,W,H,d,sy,cs)=>{ // kung fu: a stop-motion monk walks, runs, then a flying kick as the strip scrolls through the screen
     const p=Math.max(0,Math.min(1,(innerHeight-d.top)/(innerHeight+d.height)));const X=60+p*(W-160),ground=H-14;
     // poses: absolute limb angles in degrees (0 = straight down, + = toward the right). [lean, lThigh,lShin, rThigh,rShin, lArm,lFore, rArm,rFore, lift]
