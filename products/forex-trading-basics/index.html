@@ -203,19 +203,19 @@ if(T.moon) $('parts').insertAdjacentHTML('afterend','<div class="moon"></div>');
 
 /* ---------- RIGHT ANIMATION OBJECTS (same glow, size and float path; different object) ---------- */
 const OBJECTS={
-  'wish-bottle':{label:'love',input:{placeholder:'love',aria:'What do you want to manifest?',button:'Wish',hint:'Write your wish by the bottle, then press Wish →',done:w=>'Your wish, '+w+', is in the bottle.'},
+  'wish-bottle':{arrive:'pour',label:'love',input:{placeholder:'love',aria:'What do you want to manifest?',button:'Wish',hint:'Write your wish by the bottle, then press Wish →',done:w=>'Your wish, '+w+', is in the bottle.'},
     svg:w=>`<svg viewBox="0 0 120 170"><defs><radialGradient id="bg" cx="50%" cy="62%" r="55%"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".55" stop-color="#FFD66B" stop-opacity=".85"/><stop offset="1" stop-color="#FF9FD0" stop-opacity=".35"/></radialGradient><radialGradient id="halo"><stop offset="0" stop-color="#FFE9A0" stop-opacity=".6"/><stop offset="1" stop-color="#FFE9A0" stop-opacity="0"/></radialGradient></defs>
       <circle cx="60" cy="108" r="74" fill="url(#halo)"/><path d="M46 34h28v14q0 6 6 10q26 16 26 50q0 52-46 52q-46 0-46-52q0-34 26-50q6-4 6-10z" fill="url(#bg)" stroke="#FFF3D0" stroke-width="2.5"/>
       <rect x="42" y="18" width="36" height="20" rx="5" fill="#B9773F"/><path d="M44 38q16 6 32 0" stroke="#E25C8E" stroke-width="4" fill="none"/><ellipse cx="42" cy="84" rx="6" ry="15" fill="#fff" opacity=".55" transform="rotate(20 42 84)"/>
       <g transform="translate(96 58) rotate(14)"><rect x="-26" y="0" width="52" height="18" rx="3" fill="#FFF3D6" stroke="#D9B878"/><text x="0" y="13" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="11" fill="#7B3FE4">Manifest?</text></g>
       <text class="lbl" x="60" y="118" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="16" fill="#6A2E7A">${esc(w)}</text></svg>`},
-  'tape-reel':{
+  'tape-reel':{arrive:'drop',
     svg:()=>`<svg viewBox="0 0 120 170"><defs><radialGradient id="halo"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       <pattern id="ticks" width="16" height="8" patternUnits="userSpaceOnUse"><rect width="16" height="8" fill="#fff"/><path d="M0 0h7M0 4h4" stroke="#BDB3A6" stroke-width="1"/></pattern></defs>
       <circle cx="60" cy="60" r="70" fill="url(#halo)"/><rect class="tape" x="52" y="92" width="16" height="10" fill="url(#ticks)" stroke="#BDB3A6"/><rect class="tapeEnd" x="48" y="98" width="24" height="7" rx="2" fill="var(--acc)"/>
       <rect x="18" y="22" width="84" height="76" rx="24" fill="#fff" stroke="#E7DCCB" stroke-width="2.5"/><circle cx="60" cy="58" r="22" fill="var(--acc)"/><circle cx="60" cy="58" r="8" fill="#fff"/><path d="M60 36v8M60 72v8M38 58h8M74 58h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
     update:(el,p,t,state)=>{const h=state==='float'?10+p*260:6;const a=el.querySelector('.tape'),b=el.querySelector('.tapeEnd');if(a){a.setAttribute('height',h.toFixed(1));b.setAttribute('y',(92+h-4).toFixed(1))}}},
-  'retro-monitor':{
+  'retro-monitor':{arrive:'crtoff',
     svg:()=>`<svg viewBox="0 0 120 170"><defs><radialGradient id="halo"><stop offset="0" stop-color="#7DFFC8" stop-opacity=".45"/><stop offset="1" stop-color="#7DFFC8" stop-opacity="0"/></radialGradient>
       <linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDE6D3"/><stop offset="1" stop-color="#CFC6AE"/></linearGradient></defs>
       <circle cx="60" cy="74" r="74" fill="url(#halo)"/>
@@ -227,7 +227,7 @@ const OBJECTS={
       <path d="M44 112h32l6 22H38z" fill="#CFC6AE" stroke="#F7F2E4" stroke-width="1.5"/><rect x="28" y="134" width="64" height="10" rx="4" fill="#E2DAC4" stroke="#F7F2E4" stroke-width="1.5"/></svg>`,
     update:(el,p,t,state)=>{const cur=el.querySelector('.cur'),ty=el.querySelector('.typed');if(!cur)return;cur.setAttribute('opacity',(Math.floor(t/500)%2)?0:1);
       const words=['learn','size','stop','demo','journal'],w=words[Math.min(words.length-1,Math.floor(p*words.length))];if(ty.textContent!==w)ty.textContent=w}},
-  'temple-gong':{
+  'temple-gong':{arrive:'pendulum',
     svg:()=>`<svg viewBox="0 0 120 170"><defs><radialGradient id="halo"><stop offset="0" stop-color="#FFC46B" stop-opacity=".55"/><stop offset="1" stop-color="#FFC46B" stop-opacity="0"/></radialGradient>
       <radialGradient id="gong" cx="40%" cy="38%"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".55" stop-color="#F2A93B"/><stop offset="1" stop-color="#B8641E"/></radialGradient></defs>
       <circle cx="60" cy="88" r="76" fill="url(#halo)"/><path d="M10 22h100" stroke="#C2402B" stroke-width="9" stroke-linecap="round"/><path d="M6 16h108" stroke="#E0442B" stroke-width="4" stroke-linecap="round"/>
@@ -252,14 +252,46 @@ const OBJECTS={
 };
 /* ---------- RIGHT ANIMATIONS (fire when the object lands on the button) ---------- */
 let parts=[];
+/* Each BURST is a different MOTION, not just a different colour:
+   trail(r)        what falls off the object while it floats
+   land(cx,cy,bw)  the moment it hits the buy button
+   idle(br)        what keeps happening on the button afterwards
+   Particle fields: x y vx vy l(ife) d(ecay) s(ize) h(ue) g(ravity) shape [r spin, sway, orbit, text, ring] */
+const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
 const BURSTS={
-  stardust:{trail:{hue:()=>Math.random()<.5?48:320,shape:'star',fall:.02},fire:(x,y,n,spd)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,v=Math.random()*spd;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.008+Math.random()*.012,s:1+Math.random()*2.8,h:Math.random()<.5?48:320,shape:'star',g:.02})}}},
-  confetti:{trail:{hue:()=>[340,200,140][Math.random()*3|0],shape:'rect',fall:.04},fire:(x,y,n,spd)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,v=Math.random()*spd;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:1,d:.007+Math.random()*.01,s:2+Math.random()*3,h:[340,200,140,40][Math.random()*4|0],shape:'rect',g:.12,r:Math.random()*6})}}},
-  coins:{trail:{hue:()=>[150,48][Math.random()*2|0],shape:'drop',fall:.05},fire:(x,y,n,spd)=>{for(let i=0;i<n;i++){const a=-Math.PI*(.05+Math.random()*.9),v=spd*(.5+Math.random()*.8);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.008+Math.random()*.01,s:2+Math.random()*3,h:Math.random()<.6?48:150,shape:'coin',g:.16,r:Math.random()*6})}}},
-  petals:{trail:{hue:()=>[18,40][Math.random()*2|0],shape:'petal',fall:.03},fire:(x,y,n,spd)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,v=Math.random()*spd;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:1,d:.006+Math.random()*.008,s:2.5+Math.random()*3,h:[8,18,38,350][Math.random()*4|0],shape:'petal',g:.05,r:Math.random()*6})}}},
-  splash:{trail:{hue:()=>195,shape:'drop',fall:.06},fire:(x,y,n,spd)=>{for(let i=0;i<n;i++){const a=-Math.PI*(.1+Math.random()*.8),v=spd*(.4+Math.random()*.8);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.01+Math.random()*.012,s:1.5+Math.random()*3,h:185+Math.random()*25,shape:'drop',g:.14})}}}
+  stardust:{ // manifestation: glitter pours from the bottle; on landing a VORTEX of stars spirals into the button, then one bright pop
+    trail:r=>parts.push({x:r.left+r.width*.5+rnd(-6,6),y:r.top+r.height*.2,vx:rnd(-.2,.2),vy:rnd(.3,1),l:1,d:.012,s:rnd(.8,2),h:pick([48,320]),g:.03,shape:'star'}),
+    land:(x,y)=>{for(let i=0;i<180;i++){const a=rnd(0,6.283),R=rnd(90,200);parts.push({orbit:{cx:x,cy:y,a,R,w:rnd(.05,.09)},x,y,vx:0,vy:0,l:1,d:.009,s:rnd(1,2.6),h:pick([48,48,320]),g:0,shape:'star'})}
+      setTimeout(()=>{for(let i=0;i<90;i++){const a=rnd(0,6.283),v=rnd(1,7);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.014,s:rnd(1,2.5),h:48,g:.02,shape:'star'})}},700)},
+    idle:br=>parts.push({x:rnd(br.left,br.right),y:br.top,vx:rnd(-.2,.2),vy:rnd(-1.2,-.4),l:1,d:.012,s:rnd(.8,1.8),h:48,g:-.005,shape:'star'})},
+  confetti:{ // weight loss: paper bits flutter off the tape; on landing two CONFETTI CANNONS fire up from the button's ends and flutter down
+    trail:r=>parts.push({x:r.left+r.width*.5,y:r.bottom-8,vx:rnd(-.6,.6),vy:rnd(.2,.8),l:1,d:.01,s:rnd(1.5,2.5),h:pick([340,200,140]),g:.02,sway:rnd(.5,1.5),r:rnd(0,6),shape:'rect'}),
+    land:(x,y,bw)=>{[-1,1].forEach(side=>{for(let i=0;i<110;i++){const a=-Math.PI/2+side*rnd(.15,.75),v=rnd(7,15);parts.push({x:x+side*bw*.45,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:rnd(.005,.009),s:rnd(2,4),h:pick([340,200,140,40]),g:.22,drag:.94,sway:rnd(.6,1.8),r:rnd(0,6),shape:'rect'})}})},
+    idle:br=>{if(Math.random()<.3)parts.push({x:rnd(br.left-60,br.right+60),y:-10,vx:0,vy:rnd(.6,1.4),l:1,d:.004,s:rnd(2,3.5),h:pick([340,200,140]),g:.01,sway:1.2,r:rnd(0,6),shape:'rect'})}},
+  coins:{ // forex: tiny up/down ticks drop off the monitor; on landing COINS RAIN from the top of the screen and bounce on the button, with a rising candle row
+    trail:r=>parts.push({x:r.left+rnd(.2,.8)*r.width,y:r.bottom-10,vx:0,vy:rnd(.4,1),l:1,d:.012,s:rnd(3,6),h:pick([150,350]),g:.01,shape:'tick'}),
+    land:(x,y,bw)=>{for(let i=0;i<70;i++)parts.push({x:x+rnd(-bw,bw),y:rnd(-300,-10),vx:rnd(-.4,.4),vy:rnd(2,5),l:1,d:.004,s:rnd(4,7),h:pick([48,48,150]),g:.25,floor:y-14,bounce:.45,r:rnd(0,6),shape:'coin'});
+      for(let i=0;i<12;i++){const up=Math.random()<.65;parts.push({x:x-bw*.6+i*bw*.11,y:y+30,vx:0,vy:-rnd(1.5,3)*(1+i*.08),l:1,d:.012,s:rnd(5,10),h:up?150:350,g:.03,shape:'tick'})}},
+    idle:br=>{if(Math.random()<.4)parts.push({x:rnd(br.left,br.right),y:br.bottom,vx:0,vy:-rnd(.5,1.2),l:1,d:.012,s:rnd(3,6),h:pick([150,150,350]),g:0,shape:'tick'})}},
+  petals:{ // kung fu: petals blow sideways off the gong; on landing the GONG STRIKES: shockwave rings, then petals whirl out in a circle
+    trail:r=>parts.push({x:r.left+r.width*.5,y:r.top+r.height*.5,vx:rnd(-2,-.8),vy:rnd(-.2,.4),l:1,d:.008,s:rnd(2,3.5),h:pick([8,18,38]),g:.01,sway:.8,r:rnd(0,6),shape:'petal'}),
+    land:(x,y)=>{for(let i=0;i<3;i++)setTimeout(()=>parts.push({x,y,vx:0,vy:0,l:1,d:.018,s:10,grow:6+i*1.5,h:38,g:0,shape:'ring'}),i*140);
+      for(let i=0;i<140;i++){const a=rnd(0,6.283),v=rnd(3,9);parts.push({x,y,vx:Math.cos(a)*v-Math.sin(a)*3,vy:Math.sin(a)*v+Math.cos(a)*3,l:1,d:rnd(.006,.01),s:rnd(2.5,5),h:pick([8,18,38,350]),g:.04,drag:.95,sway:.6,r:rnd(0,6),shape:'petal'})}},
+    idle:br=>{if(Math.random()<.35)parts.push({x:br.right,y:rnd(br.top,br.bottom),vx:rnd(.8,2),vy:rnd(-.5,.2),l:1,d:.008,s:rnd(2,3.5),h:pick([8,18,38]),g:.01,sway:.8,r:rnd(0,6),shape:'petal'})}},
+  splash:{ // water: drops fall; on landing a crown splash
+    trail:r=>parts.push({x:r.left+r.width*.5,y:r.bottom-6,vx:0,vy:rnd(.5,1),l:1,d:.014,s:rnd(1.5,2.5),h:195,g:.06,shape:'drop'}),
+    land:(x,y)=>{for(let i=0;i<120;i++){const a=-Math.PI*rnd(.1,.9),v=rnd(4,10);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.012,s:rnd(1.5,4),h:rnd(185,210),g:.25,shape:'drop'})}},
+    idle:br=>{}}
 };
-const OBJ=OBJECTS[T.rightObject]||OBJECTS['wish-bottle'], BUR=BURSTS[T.burst]||BURSTS.stardust;
+/* Each OBJECT also ARRIVES differently (e = eased 0→1 over `ms`): returns x, y, tilt, sx, sy relative to the generic path */
+const ARRIVALS={
+  arc:{ms:1100,f:(e,f,t)=>({x:f.x+(t.x-f.x)*e,y:f.y+(t.y-f.y)*e-Math.sin(e*Math.PI)*innerHeight*.12,tilt:-25*e,sx:1-e*.55,sy:1-e*.55})},
+  pour:{ms:1500,f:(e,f,t)=>{const m=Math.min(1,e/.6),q=Math.max(0,(e-.6)/.4);return {x:f.x+(t.x-f.x)*m,y:f.y+(t.y-f.y-60)*m-Math.sin(m*Math.PI)*innerHeight*.1,tilt:-170*Math.min(1,q*1.5),sx:.8,sy:.8}}},
+  drop:{ms:1200,f:(e,f,t)=>{const m=Math.min(1,e/.7),b=e>.7?Math.abs(Math.sin((e-.7)/.3*Math.PI*2))*(1-e)*120:0;return {x:f.x+(t.x-f.x)*Math.min(1,e*2),y:f.y+(t.y-f.y)*m*m-b,tilt:360*e,sx:1-e*.4,sy:1-e*.4}}},
+  crtoff:{ms:1200,f:(e,f,t)=>{if(e<.35){const k=e/.35;return {x:f.x,y:f.y,tilt:0,sx:1,sy:Math.max(.04,1-k)}}const k=(e-.35)/.65;return {x:f.x+(t.x-f.x)*k,y:f.y+(t.y-f.y)*k,tilt:0,sx:Math.max(.05,1-k*1.2)+(k>.85?(k-.85)*4:0),sy:.04}}},
+  pendulum:{ms:1300,f:(e,f,t)=>{const sw=Math.sin(e*Math.PI*2.5)*(1-e)*40;return {x:f.x+(t.x-f.x)*e+sw,y:f.y+(t.y-f.y)*e*e,tilt:sw*.8,sx:1-e*.45,sy:1-e*.45}}}
+};
+const OBJ=OBJECTS[T.rightObject]||OBJECTS['wish-bottle'], BUR=BURSTS[T.burst]||BURSTS.stardust, ARR=ARRIVALS[OBJ.arrive]||ARRIVALS.arc;
 const robj=$('robj'); let word=OBJ.label||''; robj.innerHTML=OBJ.svg(word);
 
 /* ---------- copy ---------- */
@@ -323,21 +355,43 @@ const DIVIDERS={
       const top=H*(.1+b.h*.3),sway=Math.sin(sy*.006+k*.7)*3;g.strokeStyle=cs.acc;g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(x,H);g.lineTo(x+sway,top);g.stroke();
       g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=1.5;for(let y=H-12;y>top+6;y-=14){g.beginPath();g.moveTo(x-3+sway*(1-y/H),y);g.lineTo(x+3+sway*(1-y/H),y);g.stroke()}
       if(b.l>.4){g.fillStyle=cs.acc2;g.beginPath();g.ellipse(x+sway+7,top+8,8,2.6,-.5,0,6.283);g.fill()}}}},
+  monk:{h:130,init:()=>null,draw:(g,W,H,d,sy,cs)=>{ // kung fu: a stop-motion monk walks, runs, then a flying kick as the strip scrolls through the screen
+    const p=Math.max(0,Math.min(1,(innerHeight-d.top)/(innerHeight+d.height)));const X=60+p*(W-160),ground=H-14;
+    // poses: absolute limb angles in degrees (0 = straight down, + = toward the right). [lean, lThigh,lShin, rThigh,rShin, lArm,lFore, rArm,rFore, lift]
+    const WALK=[[4,22,10,-18,-4,-20,-10,22,40,0],[4,6,0,-4,-20,-6,-6,8,20,1],[4,-18,-4,22,10,22,40,-20,-10,0],[4,-4,-20,6,0,8,20,-6,-6,1]];
+    const RUN=[[14,45,10,-40,-95,-45,40,50,140,2],[14,10,-60,-10,-30,-10,60,10,100,6],[14,-40,-95,45,10,50,140,-45,40,2],[14,-10,-30,10,-60,10,100,-10,60,6]];
+    const KICK=[[20,60,-40,-10,-70,-30,60,40,120,0],[5,80,-30,70,-60,-120,-60,130,100,22],[-12,96,90,-55,-110,-110,-90,150,170,30]];
+    const frame=Math.floor(X/26)%4;let pose,phase;
+    if(p<.38){pose=WALK[frame];phase=0}else if(p<.7){pose=RUN[frame];phase=1}else{const k=Math.min(2,Math.floor((p-.7)/.08));pose=KICK[k];phase=2}
+    const [lean,lT,lS,rT,rS,lA,lF,rA,rF,lift]=pose,v=(a,l)=>[Math.sin(a*Math.PI/180)*l,Math.cos(a*Math.PI/180)*l];
+    const hipX=X,hipY=ground-26-lift,[tx,ty]=v(180+lean,20),shX=hipX+tx,shY=hipY+ty; // torso goes up
+    // ground shadow + speed lines
+    g.globalAlpha=.35;g.fillStyle='#000';g.beginPath();g.ellipse(hipX,ground+3,18-lift*.3,3,0,0,6.283);g.fill();
+    if(phase>0){g.globalAlpha=.4;g.strokeStyle=cs.acc;g.lineWidth=2;g.lineCap='round';for(let i=0;i<3;i++){const yy=hipY-8+i*9,len=phase===2?46:26;g.beginPath();g.moveTo(hipX-30-i*6,yy);g.lineTo(hipX-30-i*6-len,yy);g.stroke()}}
+    g.globalAlpha=1;g.lineCap='round';g.lineJoin='round';
+    const limb=(x,y,a1,a2,l1,l2,w)=>{const [ax,ay]=v(a1,l1),[bx,by]=v(a2,l2);g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(x+ax,y+ay);g.lineTo(x+ax+bx,y+ay+by);g.stroke();return [x+ax+bx,y+ay+by]};
+    g.strokeStyle='#E9DCC8';limb(hipX,hipY,rT,rS,14,14,7);limb(shX,shY,rA,rF,10,9,5); // far limbs, slightly shaded
+    g.strokeStyle='#FFFFFF';g.lineWidth=11;g.beginPath();g.moveTo(hipX,hipY);g.lineTo(shX,shY);g.stroke(); // white robe torso
+    g.strokeStyle=cs.acc2;g.lineWidth=11.5;g.beginPath();const [sx1,sy1]=v(180+lean,5);g.moveTo(hipX,hipY);g.lineTo(hipX+sx1,hipY+sy1);g.stroke(); // sash
+    g.strokeStyle='#FFFFFF';limb(hipX,hipY,lT,lS,14,14,7.5);limb(shX,shY,lA,lF,10,9,5.5);
+    const [hx,hy]=v(180+lean,8);g.fillStyle='#F3C9A0';g.beginPath();g.arc(shX+hx,shY+hy,6.5,0,6.283);g.fill(); // shaved head
+    if(phase===2&&p>.86){g.globalAlpha=.6;g.strokeStyle=cs.acc;g.lineWidth=2;const fx=hipX+v(lT,14)[0]+v(lS,14)[0],fy=hipY+v(lT,14)[1]+v(lS,14)[1];for(let i=0;i<5;i++){const a=-.8+i*.4;g.beginPath();g.moveTo(fx+Math.cos(a)*8,fy+Math.sin(a)*8);g.lineTo(fx+Math.cos(a)*16,fy+Math.sin(a)*16);g.stroke()}}
+  }},
   wave:{init:()=>null,draw:(g,W,H,d,sy,cs)=>{for(let l=0;l<2;l++){g.beginPath();g.strokeStyle=l?cs.acc2:cs.acc;g.lineWidth=1.5;for(let x=0;x<=W;x+=6){const y=H/2+Math.sin(x*.02-sy*.01+l*2+d.ph)*H*.22;x?g.lineTo(x,y):g.moveTo(x,y)}
     const grd=g.createLinearGradient(0,0,W,0);grd.addColorStop(0,'transparent');grd.addColorStop(.15,l?cs.acc2:cs.acc);grd.addColorStop(.85,l?cs.acc2:cs.acc);grd.addColorStop(1,'transparent');g.strokeStyle=grd;g.globalAlpha=.6;g.stroke()}}}};
 const fade=(x,W)=>Math.min(1,x/80,(W-x)/80);
 const DIV=DIVIDERS[T.divider]?T.divider:'wave', dividers=[], CS={acc:getComputedStyle(root).getPropertyValue('--acc').trim()||'#FFD66B',acc2:getComputedStyle(root).getPropertyValue('--acc2').trim()||'#FF9FD0'};
 document.body.classList.add('has-divider');
 document.querySelectorAll('main .page:not(#buy)').forEach((s,i)=>{const d=document.createElement('div');d.className='divider';d.setAttribute('aria-hidden','true');d.innerHTML='<canvas></canvas>';s.after(d);
-  let seed=i*97+13;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;dividers.push({cv:d.querySelector('canvas'),data:DIVIDERS[DIV].init(rnd),ph:i*1.3})});
+  let seed=i*97+13;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;d.style.height=(DIVIDERS[DIV].h||70)+'px';dividers.push({cv:d.querySelector('canvas'),data:DIVIDERS[DIV].init(rnd),ph:i*1.3})});
 function drawDividers(time){for(const d of dividers){const r=d.cv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;
-  const W=r.width,H=r.height,dpr=devicePixelRatio;if(d.cv.width!==Math.round(W*dpr)){d.cv.width=W*dpr;d.cv.height=H*dpr}const g=d.cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  d.top=r.top;d.height=r.height;const W=r.width,H=r.height,dpr=devicePixelRatio;if(d.cv.width!==Math.round(W*dpr)||d.cv.height!==Math.round(H*dpr)){d.cv.width=W*dpr;d.cv.height=H*dpr}const g=d.cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
   DIVIDERS[DIV].draw(g,W,H,d,reduce?0:scrollY,CS,reduce?0:time);g.globalAlpha=1}}
 /* object input (only objects that define one, e.g. the wish bottle) */
 if(OBJ.input){const I=OBJ.input;$('hint').hidden=false;$('hint').textContent=I.hint;
   [['oF','oI'],['oF2','oI2']].forEach(([f,i])=>{$(f).hidden=false;$(i).placeholder=I.placeholder;$(i).setAttribute('aria-label',I.aria);$(f).querySelector('button').textContent=I.button;
     $(i).addEventListener('input',e=>{word=e.target.value.trim()||OBJ.label;['oI','oI2'].forEach(x=>{if($(x)!==e.target)$(x).value=e.target.value});const t=robj.querySelector('.lbl');if(t){t.textContent=word;t.setAttribute('font-size',word.length>9?12:16)}});
-    $(f).addEventListener('submit',e=>{e.preventDefault();document.querySelectorAll('.objform').forEach(x=>x.classList.add('done'));$('sr').textContent=I.done(word);const r=robj.getBoundingClientRect();if(!reduce)BUR.fire(r.left+r.width/2,r.top+r.height*.6,70,4)})});}
+    $(f).addEventListener('submit',e=>{e.preventDefault();document.querySelectorAll('.objform').forEach(x=>x.classList.add('done'));$('sr').textContent=I.done(word);const r=robj.getBoundingClientRect();if(!reduce)for(let i=0;i<40;i++)BUR.trail(r)})});}
 
 /* ---------- animation loop ---------- */
 const cv=$('fx'),cx=cv.getContext('2d');
@@ -354,24 +408,34 @@ function frame(time){
   const br=buy.getBoundingClientRect(),inView=br.top<innerHeight*.72&&br.bottom>0;
   if(state==='float'&&inView){state='fly';t0=time;from=pos(time)}
   if(state!=='float'&&!inView&&br.top>innerHeight*.85){state='float';buy.classList.remove('charged');robj.classList.remove('gone')}
-  let x,y,tilt,sc=1;
+  let x,y,tilt,sx=1,sy=1;
   if(state==='float')({x,y,tilt}=pos(time));
-  else{const tx=br.left+br.width/2-robj.offsetWidth/2,ty=br.top+br.height/2-robj.offsetHeight*.7,k=reduce?1:Math.min(1,(time-t0)/1100),e=1-Math.pow(1-k,3);
-    x=from.x+(tx-from.x)*e;y=from.y+(ty-from.y)*e-Math.sin(e*Math.PI)*innerHeight*.12;tilt=-25*e;sc=1-e*.55;
-    if(k>=1&&state==='fly'){state='landed';robj.classList.add('gone');buy.classList.add('charged');if(!reduce){BUR.fire(br.left+br.width/2,br.top+br.height/2,220,8);BUR.fire(br.left+br.width/2,br.top+br.height/2,60,3)}}}
-  robj.style.transform=`translate(${x}px,${y}px) rotate(${tilt}deg) scale(${sc})`;
+  else{const tg={x:br.left+br.width/2-robj.offsetWidth/2,y:br.top+br.height/2-robj.offsetHeight*.7},k=reduce?1:Math.min(1,(time-t0)/ARR.ms),e=1-Math.pow(1-k,3);
+    ({x,y,tilt,sx,sy}=ARR.f(e,from,tg));
+    if(k>=1&&state==='fly'){state='landed';robj.classList.add('gone');buy.classList.add('charged');if(!reduce)BUR.land(br.left+br.width/2,br.top+br.height/2,br.width)}}
+  robj.style.transform=`translate(${x}px,${y}px) rotate(${tilt}deg) scale(${sx},${sy})`;
   drawDividers(time);
   if(OBJ.update)OBJ.update(robj,reduce?1:Pc,reduce?0:time,state);
-  if(!reduce&&state==='float'&&Math.random()<.35){const r=robj.getBoundingClientRect(),tr=BUR.trail;parts.push({x:r.left+r.width/2+(Math.random()-.5)*r.width*.4,y:r.bottom-r.height*.12,vx:(Math.random()-.5)*.4,vy:.5+Math.random(),l:1,d:.014,s:1+Math.random()*1.8,h:tr.hue(),shape:tr.shape,g:tr.fall})}
-  if(!reduce&&state==='landed'&&Math.random()<.4)BUR.fire(br.left+Math.random()*br.width,br.top+Math.random()*br.height,1,1.2);
+  if(!reduce&&state==='float'&&Math.random()<.35)BUR.trail(robj.getBoundingClientRect());
+  if(!reduce&&state==='landed')BUR.idle(br);
   cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>(p.l-=p.d)>0);
-  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+p.g;cx.globalAlpha=p.l;cx.fillStyle=`hsl(${p.h} 100% 80%)`;cx.beginPath();
-    if(p.shape==='drop'){cx.arc(p.x,p.y,p.s,0,6.283);cx.fill()}else if(p.shape==='petal'){p.r=(p.r||0)+.05;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=`hsl(${p.h} 85% 70%)`;cx.beginPath();cx.ellipse(0,0,p.s*1.6,p.s*.7,0,0,6.283);cx.fill();cx.restore()}else if(p.shape==='coin'){p.r=(p.r||0)+.2;cx.ellipse(p.x,p.y,p.s*Math.abs(Math.cos(p.r))+.5,p.s,0,0,6.283);cx.fill()}else if(p.shape==='rect'){p.r=(p.r||0)+.15;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=`hsl(${p.h} 70% 72%)`;cx.fillRect(-p.s,-p.s*.5,p.s*2,p.s);cx.restore()}else{cx.moveTo(p.x,p.y-p.s*2);cx.lineTo(p.x+p.s*.6,p.y);cx.lineTo(p.x,p.y+p.s*2);cx.lineTo(p.x-p.s*.6,p.y);cx.fill();cx.fillRect(p.x-p.s*1.8,p.y-.4,p.s*3.6,.8)}}
+  for(const p of parts){
+    if(p.orbit){const o=p.orbit;o.a+=o.w;o.R*=.965;p.x=o.cx+Math.cos(o.a)*o.R;p.y=o.cy+Math.sin(o.a)*o.R*.6;if(o.R<4)p.l=0}
+    else{p.x+=p.vx+(p.sway?Math.sin(p.l*20+p.s)*p.sway:0);p.y+=p.vy;const dr=p.drag||.97;p.vx*=dr;p.vy=p.vy*dr+p.g;
+      if(p.floor!=null&&p.y>p.floor&&p.vy>0){p.y=p.floor;p.vy*=-p.bounce;p.vx*=.8;p.bounce*=.5}}
+    if(p.r!=null)p.r+=.12;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=cx.strokeStyle=`hsl(${p.h} 90% 72%)`;cx.beginPath();
+    switch(p.shape){
+      case 'drop':cx.arc(p.x,p.y,p.s,0,6.283);cx.fill();break;
+      case 'ring':p.s+=p.grow;cx.lineWidth=3*p.l;cx.arc(p.x,p.y,p.s,0,6.283);cx.stroke();break;
+      case 'tick':cx.fillRect(p.x-1.5,p.y-p.s/2,3,p.s);cx.fillRect(p.x-.5,p.y-p.s*.8,1,p.s*1.6);break;
+      case 'coin':cx.ellipse(p.x,p.y,p.s*Math.abs(Math.cos(p.r))+.6,p.s,0,0,6.283);cx.fill();cx.fillStyle='rgba(0,0,0,.18)';cx.beginPath();cx.ellipse(p.x,p.y,(p.s*.55)*Math.abs(Math.cos(p.r))+.3,p.s*.55,0,0,6.283);cx.fill();break;
+      case 'petal':case 'rect':cx.save();cx.translate(p.x,p.y);cx.rotate(p.r||0);if(p.shape==='petal'){cx.ellipse(0,0,p.s*1.6,p.s*.7,0,0,6.283);cx.fill()}else{cx.fillStyle=`hsl(${p.h} 70% 70%)`;cx.fillRect(-p.s,-p.s*.5*Math.abs(Math.cos(p.r*1.7)),p.s*2,p.s*Math.abs(Math.cos(p.r*1.7)))}cx.restore();break;
+      default:cx.moveTo(p.x,p.y-p.s*2);cx.lineTo(p.x+p.s*.6,p.y);cx.lineTo(p.x,p.y+p.s*2);cx.lineTo(p.x-p.s*.6,p.y);cx.fill();cx.fillRect(p.x-p.s*1.8,p.y-.4,p.s*3.6,.8)}}
   cx.globalAlpha=1;requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 
 document.querySelectorAll('[data-midcta]').forEach(a=>a.addEventListener('click',()=>S.track&&S.track('midcta_click')));
-buy.addEventListener('click',()=>{const r=buy.getBoundingClientRect();if(!reduce)BUR.fire(r.left+r.width/2,r.top+r.height/2,140,8);S.buy()});
+buy.addEventListener('click',()=>{const r=buy.getBoundingClientRect();if(!reduce)BUR.land(r.left+r.width/2,r.top+r.height/2,r.width);S.buy()});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('.page:not(.hero)').forEach(el=>{el.classList.add('reveal');io.observe(el)});
 const mbar=$('mbar');let heroGone=false,finIn=false;
