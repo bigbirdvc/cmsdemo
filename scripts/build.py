@@ -78,7 +78,9 @@ for p in products + [SAMPLE]:
     if p.get("template") == "core": share_image(p, out/"share.png")
     for page, file in [("sales", "index.html"), ("gift", "gift.html"), ("upsell", "upsell.html"), ("thanks", "thanks.html")]:
         html = PAGE.format(title=p["name"], page=page, product=json.dumps(p), config=json.dumps(config))
-        if page == "sales" and p.get("template"):  # custom sales-page design: design/templates/<template>.html
+        if page == "gift" and p.get("template") == "core":  # core gift page: same frame, minimal opt-in layout
+            html = (ROOT/"design/templates/core.html").read_text().replace("{{TITLE}}", p["name"]+" — free gift").replace("{{PRODUCT}}", json.dumps(p)).replace("{{CONFIG}}", json.dumps(config)).replace('data-page="sales" data-template="core"', 'data-page="gift" data-template="core"', 1)
+        elif page == "sales" and p.get("template"):  # custom sales-page design: design/templates/<template>.html
             html = (ROOT/"design/templates"/(p["template"]+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", json.dumps(p)).replace("{{CONFIG}}", json.dumps(config)).replace('<meta name="x-template" content="core">', '<meta name="x-template" content="core">\n' + seo_tags(p), 1)
         elif p.get("template") == "core":
             html = html.replace(f'<body data-page="{page}">', f'<body data-page="{page}">' + core_skin(p), 1)

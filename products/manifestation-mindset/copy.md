@@ -32,7 +32,8 @@ That's what this is. A single page you keep by the kettle. Clarify what you want
   "Maybe it was a vision board on the fridge. A list in the back of a notebook. A quiet 'please' on the drive home. For a few days it felt close.",
   "Then Thursday happened. A bill, a bad meeting, a tired evening. And the wish went back in the drawer with all the others.",
   "Here's the thing nobody tells you: wishing was never the problem. Keeping it going was. Most people do it once, feel great, and quit by the end of the week.",
-  "So I put the whole thing on one page. Five minutes. Every morning. Simple enough that you can't talk yourself out of it."
+  "So I put the whole thing on one page. Five minutes. Every morning. Simple enough that you can't talk yourself out of it.",
+  "Here's why most wishes quietly fade."
  ]
 }
 ```
@@ -69,7 +70,7 @@ That's what this is. A single page you keep by the kettle. Clarify what you want
   "Feel it: three good things you're grateful for today",
   "Act: one small action toward the goal, with a time next to it"
  ],
- "outro": "No moon water. No 47-step program. Just a page you keep by the kettle."
+ "outro": ""
 }
 ```
 
@@ -178,7 +179,8 @@ It is printed on a single page so that it can live where you will see it every m
  "paras": [
   "Setting a goal is easy. Returning to it every day is where most people struggle.",
   "Manifestation Mindset is a one-page morning routine. It combines four practices: a clear written intention, visualising the steps as well as the result, gratitude, and one small daily action.",
-  "It takes about five minutes and fits alongside whatever you already do. It is a personal development tool, and results depend on the actions you take."
+  "It takes about five minutes and fits alongside whatever you already do. It is a personal development tool, and results depend on the actions you take.",
+  "Most intentions fade for three simple reasons."
  ]
 }
 ```

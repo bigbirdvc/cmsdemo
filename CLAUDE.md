@@ -48,6 +48,18 @@ Products only change: palette, motifs, scroller, copy, PDFs.
 6. Run `python3 scripts/make_pdfs.py && python3 scripts/pull_stats.py && python3 scripts/build.py`. Check no PDF overflow or undefined motif/scroller warnings.
 7. Commit and push.
 
+## Copy rules (every product, every copywriter)
+- Never repeat a line between sections (e.g. the hero subhead must not reappear in the method section).
+- The story section ends with a one-line turn into the problem section ("Here's why most wishes quietly fade.").
+- `cta.heading` is a per-product promise; `cta.line` describes the RESULT ("Five minutes each morning to keep your wish alive all day."), never re-lists the method.
+- Section order and length may vary by copywriter (A/B tested); the frame handles any number of sections.
+- Low-price front end, higher-price upsell (tripwire: $2.97 then $9.97); the upsell is not mentioned on the sales page.
+
+## Gift page and popup (core frame)
+- `gift.html` for core products is the core frame in gift mode: product title, pre-headline (`gift.eyebrow`), `gift.headline`/`subhead`, one card with the free PDF title, `gift.bullets` and an email form. The right object floats as usual and flies into the "Send me the free page" button on submit, bursts, then goes to the sales page (`?from=gift`). Phones: burst only.
+- The exit popup is the small version: the product's sky as its background, the right object as a mini illustration, "Free gift · [free PDF title]", headline, one line, email, button.
+- A 30-day money-back guarantee block (seal + two lines) sits under the trust row on every sales page.
+
 ## Compliance
 Health / weight topics: no guaranteed results, no numbers of pounds, no medical claims; keep the disclaimer. Manifestation: no guaranteed money or outcomes. "Results vary" on every page.
 

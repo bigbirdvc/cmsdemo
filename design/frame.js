@@ -72,7 +72,11 @@ if (page==='sales'){
 }
 
 /* ---------------- GIFT OPT-IN (gift-first flow) ---------------- */
-if (page==='gift'){
+if (page==='gift' && tpl){
+  window.FRAME_SALES = {product:P, variant:'gift', copy:P.variants[Object.keys(P.variants)[0]], gift:true, price:money(C.flow.frontPrice), buyLabel:buyLabel(C.flow.frontPrice), faq:{enabled:false}, reviews:[], track,
+    buy:()=>{track('email_signup',{via:'optin'})}};
+  track('view');
+} else if (page==='gift'){
   const g = P.gift;
   main.innerHTML = `
     <p class="eyebrow">${g.eyebrow}</p>
@@ -143,7 +147,7 @@ function exitPopup(){
       <h3>${P.popup.headline}</h3><p style="color:var(--muted)">${P.popup.body}</p>
       <form><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn">Send it to me</button></form>
       <p class="demo-note">Demo: ${C.integrations.email.provider} not connected — the PDF downloads right here.</p></div></div>`);
-    document.body.append(m);
+    document.body.append(m); if (window.decoratePopup) window.decoratePopup(m); // the core frame styles the popup in the product's look
     m.querySelector('.x').onclick=()=>m.remove();
     m.querySelector('form').onsubmit=(ev)=>{ev.preventDefault(); track('email_signup');
       m.querySelector('.card').innerHTML=`<h3>Sent!</h3><p style="color:var(--muted)">It's on its way to your inbox. Grab it now too:</p>
