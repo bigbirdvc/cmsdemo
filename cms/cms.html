@@ -177,7 +177,11 @@ function pCopy(p){
   </div>${Object.entries(p.variants).map(([v,c])=>`<div class="variant"><span class="muted">${config.copywriters.find(x=>x.id===v)?.name}</span><h4>${c.headline}</h4><p class="muted" style="margin:0 0 8px">${c.subhead}</p>
    <a class="lnk" target="_blank" href="products/${p.slug}/index.html?v=${v}">Preview this version ↗</a> · <a class="lnk" target="_blank" href="https://github.com/bigbirdvc/cmsdemo/blob/main/products/${p.slug}/copy.md">copy.md</a>
    ${p.template?` · <a class="lnk" href="#" data-secedit="${v}">${state.secEdit===v?'Close sections':'Edit sections ('+secList(p,v).length+')'}</a>`:''}
-   ${state.secEdit===v?secEditor(p,v):''}</div>`).join('')}${p.template?faqEditor(p):''}`}
+   ${state.secEdit===v?secEditor(p,v):''}</div>`).join('')}${p.template?buyEditor(p)+faqEditor(p):''}`}
+/* ---------- buy section options ---------- */
+function buyEditor(p){const on=ov.products[p.slug]?.showPriceLine??p.cta?.showPriceLine??true;
+  return `<div class="card"><h3>Buy section</h3><p class="muted">The price section's items show above the button. Its heading can show as a short price line too, e.g. "Less than the coffee you'll drink while you do it."</p>
+  <label class="cw" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="priceLineOn" ${on?'checked':''}> <b>Show the price line above the button</b></label></div>`}
 /* ---------- FAQ editor (template pages; off by default) ---------- */
 const faqOf=p=>JSON.parse(JSON.stringify(ov.products[p.slug]?.faq||p.faq||{enabled:false,heading:'A few things people ask.',items:[]}));
 function faqEditor(p){const F=state.faqDraft&&state.faqDraft.slug===p.slug?state.faqDraft.f:(state.faqDraft={slug:p.slug,f:faqOf(p)}).f;
@@ -190,7 +194,7 @@ function faqEditor(p){const F=state.faqDraft&&state.faqDraft.slug===p.slug?state
 function faqCollect(){const F=state.faqDraft.f;F.enabled=$('#faqOn').checked;F.heading=$('#faqH').value;
   document.querySelectorAll('[data-fq]').forEach(e=>F.items[+e.dataset.fq].q=e.value);document.querySelectorAll('[data-fa]').forEach(e=>F.items[+e.dataset.fa].a=e.value)}
 /* ---------- long-copy sections editor (template pages) ---------- */
-const SEC_TYPES={prose:'Prose (paragraphs)',panel:'Panel (titled points)',list:'Sparkle list',chapters:'Numbered chapters',twoCol:'Two columns (for / not for)',reviews:'Reviews (real only)',price:'Price + inline buy link'};
+const SEC_TYPES={prose:'Prose (paragraphs)',panel:'Panel (titled points)',list:'Sparkle list',chapters:'Numbered chapters',twoCol:'Two columns (for / not for)',reviews:'Reviews (real only)',price:'Price (joins the buy section: items + heading as the price line)'};
 const secList=(p,v)=>JSON.parse(JSON.stringify(ov.products[p.slug]?.sections?.[v]||p.variants[v].sections||[]));
 const lines=a=>(a||[]).join('\n'), pairs=(a,k1,k2)=>(a||[]).map(i=>i[k1]+' | '+i[k2]).join('\n');
 const unlines=t=>t.split('\n').map(s=>s.trim()).filter(Boolean), unpairs=(t,k1,k2)=>unlines(t).map(l=>{const i=l.indexOf('|');return i<0?{[k1]:l,[k2]:''}:{[k1]:l.slice(0,i).trim(),[k2]:l.slice(i+1).trim()}});
@@ -331,6 +335,7 @@ function bind(){
     $('#ssave').onclick=()=>{secCollect();const o=ov.products[p.slug]=ov.products[p.slug]||{};o.sections=o.sections||{};o.sections[v]=JSON.parse(JSON.stringify(L));save()};
     $('#scopy').onclick=()=>{secCollect();copyText(`Update the "sections" for ${p.name}, copy variant "${v}", in bigbirdvc/cmsdemo data/products.json to:\n`+JSON.stringify(L,null,1),'Sections copied — paste them in a Claude chat')};
     $('#sreset').onclick=()=>{const o=ov.products[p.slug]||{};if(o.sections)delete o.sections[v];state.secDraft=null;save();render()};}
+  if($('#priceLineOn'))$('#priceLineOn').onchange=e=>{const o=ov.products[state.product]=ov.products[state.product]||{};o.showPriceLine=e.target.checked;save()};
   if($('#faqSave')){const p=P(state.product),F=state.faqDraft.f;
     $('#faqAdd').onclick=()=>{faqCollect();F.items.push({q:'',a:''});render()};
     document.querySelectorAll('[data-frm]').forEach(b=>b.onclick=()=>{faqCollect();F.items.splice(+b.dataset.frm,1);render()});

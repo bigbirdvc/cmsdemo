@@ -287,7 +287,7 @@ It is printed on a single page so that it can live where you will see it every m
 }
 ```
 
-### Section 7 · price — Price / One page. Use it every day.
+### Section 7 · price — Price / Less than a notebook, and you'll use it every morning.
 
 ```json
 {

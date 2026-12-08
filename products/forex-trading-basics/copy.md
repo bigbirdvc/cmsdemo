@@ -266,7 +266,7 @@
 }
 ```
 
-### Section 7 · price — The price / One page. $2.97.
+### Section 7 · price — The price / A small price for learning the risks first.
 
 ```json
 {

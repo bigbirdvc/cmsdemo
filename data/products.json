@@ -333,7 +333,7 @@
      {
       "type": "price",
       "kicker": "Price",
-      "heading": "One page. Use it every day.",
+      "heading": "Less than a notebook, and you'll use it every morning.",
       "paras": [
        "Manifestation Mindset costs $2.97."
       ],
@@ -360,7 +360,8 @@
   "template": "core",
   "cta": {
    "heading": "One page. Five minutes a day.",
-   "line": "Clarify, see it, feel it, act: a ritual small enough to keep, every single morning."
+   "line": "Clarify, see it, feel it, act: a ritual small enough to keep, every single morning.",
+   "showPriceLine": true
   },
   "disclaimer": "For personal development and entertainment. Not medical, financial or psychological advice. Results vary and depend on your own actions.",
   "faq": {
@@ -741,7 +742,8 @@
   "template": "core",
   "cta": {
    "heading": "One page. Five minutes a day.",
-   "line": "The kinder way back on track: no diet, no app, just the next good choice."
+   "line": "The kinder way back on track: no diet, no app, just the next good choice.",
+   "showPriceLine": true
   },
   "disclaimer": "This guide is about mindset and habits. It is not medical advice or a diet plan; talk to a doctor before changing how you eat or exercise. Results vary.",
   "faq": {
@@ -957,7 +959,8 @@
   },
   "cta": {
    "heading": "One page. Five minutes a day.",
-   "line": "Learn the words, respect the risk, then decide if trading is for you."
+   "line": "Learn the words, respect the risk, then decide if trading is for you.",
+   "showPriceLine": true
   },
   "disclaimer": "Trading foreign exchange on margin carries a high level of risk and is not suitable for everyone. You can lose more than you deposit. This guide is educational only and is not financial advice or a recommendation to trade. Results vary.",
   "faq": {
@@ -1219,7 +1222,7 @@
      {
       "type": "price",
       "kicker": "The price",
-      "heading": "One page. $2.97.",
+      "heading": "A small price for learning the risks first.",
       "paras": [
        "Forex Trading Basics costs $2.97."
       ],
