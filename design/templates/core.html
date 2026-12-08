@@ -12,7 +12,6 @@
     rightObject  the RIGHT ANIMATION OBJECT that floats down the right gutter and flies into the buy button: see OBJECTS below
     burst        the RIGHT ANIMATION that fires when it lands on the button: see BURSTS below
     colors       ink, ink2 (body text), acc (gold-like highlight), acc2 (second highlight), card (panel tint), btnInk
-    heroScene    optional illustration under the hero: "valley" | none
   Add a new object/burst/particles by adding one entry to OBJECTS / BURSTS / PARTICLES. Everything else is shared.
   Layout: product title top-centre above everything · hero (headline + subhead) · sections · optional FAQ · #buy (always last).
 -->
@@ -63,12 +62,12 @@ h1,h2,h3{font-family:var(--fh);font-weight:400;line-height:1.1;text-wrap:balance
 .objbtn{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--acc);color:var(--btnInk);font:800 .95rem var(--fb);cursor:pointer}
 .objin{flex:1;min-height:44px;padding:4px 6px;border:0;border-bottom:1.5px dashed var(--acc);background:transparent;color:var(--ink);font:700 clamp(1.1rem,1.6vw,1.45rem)/1.2 var(--fw);text-align:center;outline:none}
 .heroform{display:none}
-@media (max-width:760px){.robj{width:17vw}.deskform{display:none}
+@media (max-width:760px){.robj,.objform,.hint{display:none!important}.deskform{display:none}
   .heroform{display:flex;width:100%;margin:22px 0 0;padding:6px;border-radius:999px;background:rgba(var(--card),.6);border:1px solid var(--acc)}.heroform .objin{border-bottom:0}.hint{display:none}}
 
 /* letter layout: 1/5 · 3/5 · 1/5 */
 .letter{width:60vw;margin:0 auto;position:relative;z-index:3}
-@media (max-width:760px){.letter{width:auto;margin:0 20vw 0 5vw}}
+@media (max-width:760px){.letter{width:auto;margin:0 6vw}} /* phones: no right object, copy uses the full width */
 .divider{height:70px;position:relative;margin:0 -10vw;pointer-events:none}.divider canvas{width:100%;height:100%;display:block}
 body.has-divider .page{border-bottom:0}
 .page{padding:clamp(56px,9vh,110px) 0;border-bottom:1px dashed rgba(var(--glow),.18)}
@@ -111,7 +110,8 @@ summary::after{content:"✦";color:var(--acc);transition:transform .3s}details[o
 .final .lead{max-width:36ch;margin:0 auto 26px;color:var(--ink2);font-size:1.25rem}
 .ctaitems{display:inline-grid;text-align:left;margin:0 auto 8px}
 .ctaitems:empty{display:none}
-.priceline{font:700 1.2rem/1.3 var(--fw);color:var(--acc2);margin:10px 0 0}
+.flying .ctaitems,.flying .priceline{opacity:.15;transition:opacity .3s}
+.priceline{font:400 clamp(1.3rem,1.1rem + .8vw,1.7rem)/1.3 var(--fh);color:var(--acc2);margin:18px auto 4px;max-width:28ch}
 .buywrap{padding:22px 30px 30px}
 .buy{min-height:72px;padding:0 clamp(26px,4vw,46px);border:0;border-radius:999px;cursor:pointer;font:800 clamp(1.05rem,.9rem + .7vw,1.4rem)/1 var(--fb);color:var(--btnInk);
   background:linear-gradient(135deg,#fff,var(--acc) 45%,var(--acc2));box-shadow:0 0 30px rgba(var(--glow),.45),0 10px 0 rgba(0,0,0,.35);transition:transform .25s,box-shadow .4s}
@@ -120,15 +120,16 @@ summary::after{content:"✦";color:var(--acc);transition:transform .3s}details[o
 .buy.charged{box-shadow:0 0 70px 18px rgba(var(--glow),.75),0 10px 0 rgba(0,0,0,.35);animation:breathe 2.4s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.04)}}
 .hero .pre{margin:0 auto 18px}
 .pre{font:800 clamp(.95rem,.85rem + .4vw,1.15rem)/1.4 var(--fb);color:var(--acc2);max-width:46ch;margin:0 auto 18px;letter-spacing:.01em}
-.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px auto 0;max-width:520px}
-.tb{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;border:1px solid rgba(var(--glow),.35);background:rgba(var(--card),.55);font:800 .72rem/1 var(--fb);letter-spacing:.04em;color:var(--ink2)}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px auto 0;max-width:640px}
+@media (min-width:761px){.trust{flex-wrap:nowrap}}
+.tb{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;white-space:nowrap;border-radius:8px;border:1px solid rgba(var(--glow),.35);background:rgba(var(--card),.55);font:800 .72rem/1 var(--fb);letter-spacing:.04em;color:var(--ink2)}
 .tb svg{width:12px;height:12px;color:var(--acc)}.tb.lock{color:var(--ink)}
 .ps{max-width:42ch;margin:40px auto 0;text-align:left;font:700 1.15rem/1.5 var(--fw);color:var(--ink2)}.ps b{color:var(--acc)}
 .midcta{text-align:center;padding:6px 0 0}.midcta a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--acc);color:var(--acc);font:800 1rem var(--fb);text-decoration:none;background:rgba(var(--card),.4)}
 .midcta a:hover{background:var(--acc);color:var(--btnInk)}
 .review{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;text-align:left;font-style:normal;opacity:1}
 .review img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--acc)}.review b{display:block;color:var(--acc);font-style:normal;margin-top:6px}
-.secure{margin:14px 0 0;font-size:.8125rem;font-style:italic;color:var(--ink2);opacity:.8}
+.secure{margin:14px 0 0;font-size:.95rem;font-style:italic;color:var(--ink2);opacity:.95}
 .foot{font-size:.8125rem;color:var(--ink2);opacity:.65;max-width:46ch;margin:60px auto 0}
 .mbar{display:none}
 @media (max-width:760px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(var(--card),.9);backdrop-filter:blur(10px);border:1px solid var(--acc);transform:translateY(140%);transition:transform .45s}
@@ -163,7 +164,6 @@ summary::after{content:"✦";color:var(--acc);transition:transform .3s}details[o
     <p class="lead" id="sub"></p>
     <p class="hint" id="hint" hidden></p>
     <form class="objform heroform" id="oF2" hidden><input class="objin" id="oI2" maxlength="16"><button class="objbtn" type="submit"></button></form>
-    <div class="scene" id="scene" hidden></div>
   </section>
   <!-- sections render here -->
   <section class="page final" id="buy">
@@ -319,7 +319,6 @@ const cta=Object.assign({heading:'One page. Five minutes a day.',line:c.close},P
 $('ctaH').textContent=cta.heading; $('ctaL').textContent=cta.line;
 $('buyBtn').textContent='Download Now: '+S.price; $('mBuy').textContent=S.buyLabel;
 $('foot').innerHTML=esc(P.disclaimer||'For personal development and entertainment. Results vary and depend on your own actions.');
-if(T.heroScene==='valley'){$('scene').hidden=false;$('scene').innerHTML=`<svg viewBox="0 0 800 240" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C5CD6"/><stop offset="1" stop-color="#3B2A8C"/></linearGradient><linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E8F7A"/><stop offset="1" stop-color="#16503F"/></linearGradient></defs><path d="M0 120Q90 40 180 100Q260 30 360 90Q470 20 560 95Q680 40 800 100V240H0Z" fill="url(#m1)"/><path d="M0 170Q200 130 400 165T800 160V240H0Z" fill="url(#m2)"/><g transform="translate(150 140)"><rect x="0" y="16" width="46" height="32" rx="5" fill="#F4C7A1"/><path d="M-8 20Q23-16 54 20Z" fill="#B44E7A"/><rect x="18" y="30" width="10" height="18" rx="5" fill="#6B3A2A"/><rect x="5" y="24" width="9" height="9" rx="2" fill="#FFE07A"/></g><g fill="#123F33"><circle cx="640" cy="175" r="34"/><circle cx="680" cy="160" r="26"/></g><path d="M0 210Q400 190 800 205V240H0Z" fill="#0E2E25"/></svg>`}
 if(S.ps){$('ps').hidden=false;$('ps').innerHTML='<b>P.S.</b> '+esc(S.ps)}
 if(S.banner) $('p1').insertAdjacentHTML('afterbegin',S.banner);
 
@@ -345,7 +344,7 @@ if(S.faq&&S.faq.enabled&&S.faq.items&&S.faq.items.length) secs=secs.concat([{typ
 const MIDCTA_WORDS=P.midCtaWords||250, wc=h=>h.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
 let since=0; const html=secs.map((s,i)=>{const body=`<section class="page" id="s${i+1}">${s.kicker?`<p class="kicker">${esc(s.kicker)}</p>`:''}${s.heading?`<h2>${esc(s.heading)}</h2>`:''}${R[s.type](s)}</section>`;
   since+=wc(body); const next=secs[i+1];
-  if(i>0&&next&&next.type!=='faq'&&since>=MIDCTA_WORDS){since=0;return body+`<div class="midcta"><a href="#buy" data-midcta>${esc(S.midLabel||('Get '+P.name+' · '+S.price))} →</a></div>`}
+  if(i>0&&next&&next.type!=='faq'&&since>=MIDCTA_WORDS){since=0;return body+`<div class="midcta"><a href="#buy" data-midcta>${esc('Download Now: '+S.price)} →</a></div>`}
   return body}).join('');
 $('buy').insertAdjacentHTML('beforebegin',html);
 
@@ -417,7 +416,8 @@ const A=T.sky.a.map(hex),B=T.sky.b.map(hex),mix=(a,b,t)=>a.map((v,i)=>Math.round
 const buy=$('buyBtn');let Pc=0,state='float',t0=0,from=null;
 function pos(time){const vw=innerWidth,bw=robj.offsetWidth,gut=vw*.2,tt=reduce?0:time;
   const swing=Math.sin(tt*.0011+1.7+Pc*6)*(vw<=760?bw*.35:gut/2+bw*.25);
-  return {x:Math.max(4,Math.min(vw-bw-4,vw-gut/2+swing-bw/2)),y:innerHeight*((vw>760?.24:.16)+Pc*.48)+Math.sin(tt*.0016)*10,tilt:Math.cos(tt*.0011+1.7+Pc*6)*-10}}
+  const lr=document.getElementById('main').getBoundingClientRect().right+12; // never over the copy column
+  return {x:Math.max(lr,Math.min(vw-bw-4,vw-gut/2+swing-bw/2)),y:innerHeight*((vw>760?.24:.16)+Pc*.48)+Math.sin(tt*.0016)*10,tilt:Math.cos(tt*.0011+1.7+Pc*6)*-10}}
 function frame(time){
   const max=root.scrollHeight-innerHeight;Pc=max>0?Math.min(1,scrollY/max):0;
   const w=(1-Math.cos((Pc*3+(reduce?0:time*.00004))*Math.PI*2))/2; // softly to colour b and back again
@@ -426,13 +426,13 @@ function frame(time){
   if((frame.n=(frame.n||0)+1)%2===0){const tt=reduce?0:time*.00005;for(let k=0;k<4;k++){const ph=(1-Math.cos((Pc*3+tt*.8+k*.7)*Math.PI*2))/2,c=mix(A[(k+1)%3],B[(k+2)%3],ph);
     root.style.setProperty('--p'+k+'c',`rgba(${c.join(',')},.75)`);root.style.setProperty('--p'+k+'x',(50+38*Math.sin(tt*(1+k*.3)+k*1.7+Pc*2)).toFixed(1)+'%');root.style.setProperty('--p'+k+'y',(50+38*Math.cos(tt*(.8+k*.25)+k*2.3-Pc*2)).toFixed(1)+'%')}}
   const br=buy.getBoundingClientRect(),inView=br.top<innerHeight*.72&&br.bottom>0;
-  if(state==='float'&&inView){state='fly';t0=time;from=pos(time)}
+  if(state==='float'&&inView){state='fly';t0=time;from=pos(time);$('buy').classList.add('flying')}
   if(state!=='float'&&!inView&&br.top>innerHeight*.85){state='float';buy.classList.remove('charged');robj.classList.remove('gone')}
   let x,y,tilt,sx=1,sy=1;
   if(state==='float')({x,y,tilt}=pos(time));
   else{const tg={x:br.left+br.width/2-robj.offsetWidth/2,y:br.top+br.height/2-robj.offsetHeight*.7},k=reduce?1:Math.min(1,(time-t0)/ARR.ms),e=1-Math.pow(1-k,3);
     ({x,y,tilt,sx,sy}=ARR.f(e,from,tg));
-    if(k>=1&&state==='fly'){state='landed';robj.classList.add('gone');buy.classList.add('charged');if(!reduce)BUR.land(br.left+br.width/2,br.top+br.height/2,br.width)}}
+    if(k>=1&&state==='fly'){state='landed';$('buy').classList.remove('flying');robj.classList.add('gone');buy.classList.add('charged');if(!reduce)BUR.land(br.left+br.width/2,br.top+br.height/2,br.width)}}
   robj.style.transform=`translate(${x}px,${y}px) rotate(${tilt}deg) scale(${sx},${sy})`;
   drawDividers(time);
   if(OBJ.update)OBJ.update(robj,reduce?1:Pc,reduce?0:time,state);

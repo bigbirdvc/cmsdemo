@@ -35,7 +35,6 @@
     "moon": true,
     "rightObject": "wish-bottle",
     "burst": "stardust",
-    "heroScene": "valley",
     "colors": {
      "ink": "#FFF8EC",
      "ink2": "#EDE3FF",
@@ -162,14 +161,10 @@
        {
         "title": "Evening check (optional)",
         "text": "Before bed, note one sign of progress, however small."
-       },
-       {
-        "title": "A reminder to keep",
-        "text": "Your mindset shapes what you do, and what you do shapes your results. Results vary."
        }
       ],
       "kicker": "What's on the page",
-      "heading": "Six short parts, one page."
+      "heading": "Five short parts, one page."
      },
      {
       "type": "twoCol",
@@ -296,10 +291,6 @@
        {
         "title": "Evening check (optional)",
         "text": "Before bed, note one sign of progress, however small."
-       },
-       {
-        "title": "A reminder to keep",
-        "text": "Your mindset shapes what you do, and what you do shapes your results. Results vary."
        }
       ],
       "kicker": "Contents",
@@ -362,7 +353,7 @@
   },
   "template": "core",
   "cta": {
-   "heading": "One page. Five minutes a day.",
+   "heading": "Start tomorrow morning.",
    "line": "Clarify, see it, feel it, act: a ritual small enough to keep, every single morning.",
    "showPriceLine": true
   },
@@ -752,7 +743,7 @@
   },
   "template": "core",
   "cta": {
-   "heading": "One page. Five minutes a day.",
+   "heading": "Your next good choice starts here.",
    "line": "The kinder way back on track: no diet, no app, just the next good choice.",
    "showPriceLine": true
   },
@@ -1141,7 +1132,7 @@
   },
   "template": "core",
   "cta": {
-   "heading": "Four weeks. 15–20 minutes a day.",
+   "heading": "Your first stance starts tomorrow.",
    "line": "Every Shaolin student starts with the same stances. Start yours tomorrow.",
    "showPriceLine": true
   },
@@ -1262,7 +1253,7 @@
    ]
   },
   "cta": {
-   "heading": "One page. Five minutes a day.",
+   "heading": "Learn the risks before you trade.",
    "line": "Learn the words, respect the risk, then decide if trading is for you.",
    "showPriceLine": true
   },

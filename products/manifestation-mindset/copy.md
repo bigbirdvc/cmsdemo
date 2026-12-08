@@ -73,7 +73,7 @@ That's what this is. A single page you keep by the kettle. Clarify what you want
 }
 ```
 
-### Section 4 · chapters — What's on the page / Six short parts, one page.
+### Section 4 · chapters — What's on the page / Five short parts, one page.
 
 ```json
 {
@@ -97,10 +97,6 @@ That's what this is. A single page you keep by the kettle. Clarify what you want
   {
    "title": "Evening check (optional)",
    "text": "Before bed, note one sign of progress, however small."
-  },
-  {
-   "title": "A reminder to keep",
-   "text": "Your mindset shapes what you do, and what you do shapes your results. Results vary."
   }
  ]
 }
@@ -247,10 +243,6 @@ It is printed on a single page so that it can live where you will see it every m
   {
    "title": "Evening check (optional)",
    "text": "Before bed, note one sign of progress, however small."
-  },
-  {
-   "title": "A reminder to keep",
-   "text": "Your mindset shapes what you do, and what you do shapes your results. Results vary."
   }
  ]
 }

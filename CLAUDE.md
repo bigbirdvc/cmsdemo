@@ -12,13 +12,15 @@ Repo: `bigbirdvc/cmsdemo`. This repo is the single source of truth. Chats don't 
 - `design/templates/core.html` — THE CORE SALES-PAGE FRAME (`"template": "core"`). Every new product uses it. Per product, set `theme.page` in products.json:
   `sky` {a:[3 colours], b:[3 colours]} the background blends softly a → b → a, vertically AND in all directions (four drifting colour pools, each out of step) (keep both mid-tone so text stays readable; `"scheme":"light"` for pale skies with dark ink),
   `particles` (soft background animation: stars | bubbles | sparks | ticks | embers | none), `rightObject` (the RIGHT ANIMATION OBJECT floating down the right gutter: wish-bottle | tape-reel | water-glass | candle-chart | retro-monitor | temple-gong), `divider` (STANDARD animated strip between every part, moving left → right with scroll: candles | constellation | tape | bamboo | monk | wave; each new niche adds its own),
-  `burst` (the RIGHT ANIMATION when it lands on the buy button: stardust | confetti | coins | petals | splash), `colors` (ink, ink2, acc, acc2, card, glow, btnInk), optional `moon`, `heroScene` ("valley").
+  `burst` (the RIGHT ANIMATION when it lands on the buy button: stardust | confetti | coins | petals | splash), `colors` (ink, ink2, acc, acc2, card, glow, btnInk), optional `moon`.
   The right object and burst must be UNIQUE in motion per niche, not just colour: each OBJECT has its own `arrive` (pour | drop | crtoff | pendulum | arc) and each BURST its own trail / land / idle motion (vortex, cannons, coin rain, gong shockwave…).
   A new niche (e.g. forex) adds ONE entry to OBJECTS / BURSTS / ARRIVALS / PARTICLES / DIVIDERS in core.html, in the same glowing style ("same hand"), and never changes the shared layout.
-  Also per product: `cta` {heading (default "One page. Five minutes a day."), line (one powerful sentence)}, `disclaimer`, `faq` {enabled (false by default), heading, items:[{q,a}]} — FAQ is edited in the CMS.
+  Also per product: `cta` {heading (a per-product promise, e.g. "Start tomorrow morning."), line (one powerful sentence)}, `disclaimer`, `faq` {enabled (false by default), heading, items:[{q,a}]} — FAQ is edited in the CMS.
   Layout: product title top-centre above everything · hero headline + subhead · copy `sections` (prose, panel, list, chapters, twoCol, reviews, price) · FAQ if enabled · #buy last ("Ready when you are!", cta, "Download Now: $X", "Secure checkout · Instant access · 30-day money-back guarantee.").
   Per variant: `eyebrow` (pre-headline call-out above the headline) and `ps` (P.S. under the buy button, also editable in the CMS). Per product: `reviews` [{name,text,photo}] (real only; added in the CMS Testimonials card; empty = 3 placeholder slots), optional `midCtaWords` (default 250).
   Per product: `video` {enabled, file} — optional video right under the hero headline (default position); the file lives in `products/<slug>/video/<file>` (toggle + preview upload in the CMS Video card).
+  Phones: no right object (and no wish box); copy uses the full width. Desktop: the right object never swings over the copy column.
+  SEO/sharing: build.py adds a meta description, canonical, Open Graph + Twitter tags and generates `products/<slug>/share.png` (1200×630, product colours) for every core page.
   Buy links throughout: an inline buy link is added at a section break once ~250 words have been read since the last one (never after the first section, never just before the FAQ/#buy). Trust row (ClickBank + cards) sits under the button.
   Gift/upsell/thanks pages get `core.skin.html`, filled from theme.page by build.py. A lorem-ipsum sample product (`data/core_sample.json`) builds to `products/core-sample/` as the generic frame to copy from.
   Older one-off templates (storybook, poster, fresh, classic, garden, balloon) are kept for reference only.
@@ -28,7 +30,7 @@ Repo: `bigbirdvc/cmsdemo`. This repo is the single source of truth. Chats don't 
 
 ## Core design rules (never break per product)
 1. Frame border around the whole viewport. 2. Headline centred top, serif, clamp(2.2rem,5.5vw,3.8rem).
-3. Buy bar fixed bottom centre, label from `config.flow.buyLabel` ("Limited: $2.97").
+3. Buy bar fixed bottom centre, label from `config.flow.buyLabel` ("Download Now: $2.97"; every buy label on the page uses "Download Now").
 4. Scroller element in the right gutter that travels with scroll. 5. Exit popup offers the free 1-page PDF. 6. Flow type (`config.flow.type` or per product in the CMS): sales-first, gift-first (`gift.html` opt-in -> sales page with free download banner) or split 50/50.
 Products only change: palette, motifs, scroller, copy, PDFs.
 

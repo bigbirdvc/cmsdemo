@@ -14,6 +14,57 @@ PAGE = """<!DOCTYPE html>
 <script>window.PRODUCT={product};window.CONFIG={config};</script>
 <script src="../../design/frame.js"></script></body></html>
 """
+
+SITE = "https://bigbirdvc.github.io/cmsdemo"
+def share_image(p, out):
+    """1200x630 social share image in the product's own sky + colours (used for og:image). Skipped if Pillow/fonts are missing."""
+    try:
+        from PIL import Image, ImageDraw, ImageFilter, ImageFont
+        F = "/usr/share/fonts/truetype/google-fonts/ofl/"
+        serif, sans = ImageFont.truetype(F+"crimsontext/CrimsonText-SemiBold.ttf", 76), ImageFont.truetype(F+"dmsans/DMSans[opsz,wght].ttf", 30)
+        big = ImageFont.truetype(F+"crimsontext/CrimsonText-Bold.ttf", 96)
+    except Exception as e:
+        print("  share image skipped:", e); return
+    pg = p["theme"].get("page", {}); col = pg.get("colors", {}); a = pg["sky"]["a"]; b = pg["sky"]["b"]
+    hexrgb = lambda h: tuple(int(h[i:i+2], 16) for i in (1, 3, 5))
+    W, H = 1200, 630; img = Image.new("RGB", (W, H)); d = ImageDraw.Draw(img)
+    top, mid, low = map(hexrgb, a)
+    for y in range(H):
+        t = y / H; c = [int(top[i] + (mid[i]-top[i]) * min(1, t*2)) if t < .5 else int(mid[i] + (low[i]-mid[i]) * (t-.5)*2) for i in range(3)]
+        d.line([(0, y), (W, y)], fill=tuple(c))
+    pools = Image.new("RGBA", (W, H), (0, 0, 0, 0)); pd = ImageDraw.Draw(pools)
+    for (x, y, r, h) in [(200, 120, 320, b[1]), (1000, 200, 360, b[2]), (650, 620, 380, col.get("acc2", b[0]))]:
+        pd.ellipse([x-r, y-r, x+r, y+r], fill=hexrgb(h) + (110,))
+    img.paste(pools.filter(ImageFilter.GaussianBlur(120)), (0, 0), pools.filter(ImageFilter.GaussianBlur(120)))
+    d = ImageDraw.Draw(img); ink, acc = hexrgb(col.get("ink", "#ffffff")), hexrgb(col.get("acc", "#FFD66B"))
+    def wrap(text, font, width):
+        words, lines, cur = text.split(), [], ""
+        for w in words:
+            if d.textlength((cur + " " + w).strip(), font=font) <= width: cur = (cur + " " + w).strip()
+            else: lines.append(cur); cur = w
+        return lines + [cur]
+    hl = next(iter(p["variants"].values()))["headline"]
+    for scale in (1, .9, .8, .7, .62):  # shrink until title + headline end well above the button
+        bf, sf = ImageFont.truetype(F+"crimsontext/CrimsonText-Bold.ttf", int(96*scale)), ImageFont.truetype(F+"crimsontext/CrimsonText-SemiBold.ttf", int(76*scale))
+        tl, hls = wrap(p["name"], bf, 1060), wrap(hl, sf, 1040)
+        if 70 + len(tl)*104*scale + 20 + len(hls)*82*scale <= H - 140: break
+    y = 70
+    for line in tl: d.text((W/2, y), line, font=bf, fill=acc, anchor="ma"); y += 104*scale
+    y += 20
+    for line in hls: d.text((W/2, y), line, font=sf, fill=ink, anchor="ma"); y += 82*scale
+    price = "Download Now: $" + format(config["flow"]["frontPrice"], ".2f")
+    d.rounded_rectangle([W/2-200, H-110, W/2+200, H-50], radius=30, fill=acc)
+    d.text((W/2, H-80), price, font=sans, fill=hexrgb(col.get("btnInk", "#000000")), anchor="mm")
+    img.save(out, optimize=True)
+
+def seo_tags(p):
+    v = next(iter(p["variants"].values())); desc = (v.get("subhead") or v["headline"]).replace('"', "&quot;")
+    url = f'{SITE}/products/{p["slug"]}/'; title = f'{p["name"]}: {v["headline"]}'.replace('"', "&quot;")
+    return (f'<meta name="description" content="{desc}">\n<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:type" content="product"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">\n'
+            f'<meta property="og:url" content="{url}"><meta property="og:image" content="{url}share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{url}share.png">\n')
+
 def core_skin(p):  # theme.page values -> the core skin for gift/upsell/thanks
     pg = p["theme"].get("page", {}); col = pg.get("colors", {}); a, b = pg["sky"]["a"], pg["sky"]["b"]
     rep = {"A0": a[0], "A1": a[1], "A2": a[2], "B0": b[0], "B1": b[1], "B2": b[2], "INK": col.get("ink", "#fff"), "INK2": col.get("ink2", "#eee"),
@@ -24,10 +75,11 @@ def core_skin(p):  # theme.page values -> the core skin for gift/upsell/thanks
 SAMPLE = json.loads((ROOT/"data/core_sample.json").read_text())  # lorem-ipsum product: the generic core frame, built to products/core-sample/
 for p in products + [SAMPLE]:
     out = ROOT/"products"/p["slug"]; out.mkdir(parents=True, exist_ok=True)
+    if p.get("template") == "core": share_image(p, out/"share.png")
     for page, file in [("sales", "index.html"), ("gift", "gift.html"), ("upsell", "upsell.html"), ("thanks", "thanks.html")]:
         html = PAGE.format(title=p["name"], page=page, product=json.dumps(p), config=json.dumps(config))
         if page == "sales" and p.get("template"):  # custom sales-page design: design/templates/<template>.html
-            html = (ROOT/"design/templates"/(p["template"]+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", json.dumps(p)).replace("{{CONFIG}}", json.dumps(config))
+            html = (ROOT/"design/templates"/(p["template"]+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", json.dumps(p)).replace("{{CONFIG}}", json.dumps(config)).replace('<meta name="x-template" content="core">', '<meta name="x-template" content="core">\n' + seo_tags(p), 1)
         elif p.get("template") == "core":
             html = html.replace(f'<body data-page="{page}">', f'<body data-page="{page}">' + core_skin(p), 1)
         elif p.get("template") and (ROOT/"design/templates"/(p["template"]+".skin.html")).exists():  # gift/upsell/thanks: core frame + the template's skin
