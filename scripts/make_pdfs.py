@@ -110,6 +110,7 @@ def build():
     products = json.loads((ROOT/"data/products.json").read_text())
     for p in products:
         out = ROOT/"products"/p["slug"]; out.mkdir(parents=True, exist_ok=True)
+        if p["slug"] not in CONTENT: print("  skip (no PDFs yet):", p["slug"]); continue
         for kind, pages in CONTENT[p["slug"]].items():
             meta = p["pdfs"][kind]; path = out/meta["file"]
             c = canvas.Canvas(str(path), pagesize=A4); c.setTitle(meta["title"]); c.setAuthor(p["name"])
