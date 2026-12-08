@@ -91,6 +91,8 @@ summary::after{content:"✦";color:var(--acc);transition:transform .3s}details[o
 
 /* title + hero */
 .ptitle{position:relative;z-index:3;text-align:center;padding:clamp(28px,6vh,56px) 5vw 0;font:400 clamp(2.2rem,1.2rem + 4vw,4.2rem)/1.05 var(--fh);color:var(--acc);text-shadow:0 0 30px rgba(var(--glow),.35)}
+.vid{margin:0 auto 34px;display:flex;justify-content:center}
+.vid video{display:block;max-width:min(100%,720px);max-height:72vh;border-radius:22px;border:1.5px solid rgba(var(--glow),.45);box-shadow:0 0 40px rgba(var(--glow),.3);background:#000}
 .hero{min-height:calc(100svh - 120px);display:grid;align-content:center;text-align:center}
 .hero .hl{font-size:clamp(2rem,1.1rem + 3.4vw,3.6rem);text-shadow:0 3px 24px rgba(0,0,0,.3)}
 .hero .lead{font-size:clamp(1.125rem,1rem + .5vw,1.375rem);max-width:36ch;margin:20px auto 0;color:var(--ink2)}
@@ -148,6 +150,7 @@ summary::after{content:"✦";color:var(--acc);transition:transform .3s}details[o
 <h1 class="ptitle" id="ptitle"></h1>
 <main class="letter" id="main">
   <section class="page hero" id="p1">
+    <div class="vid" id="vid" hidden><video id="vidEl" controls playsinline preload="metadata"></video></div>
     <p class="pre" id="pre" hidden></p>
     <h2 class="hl" id="hl"></h2>
     <p class="lead" id="sub"></p>
@@ -296,6 +299,12 @@ const robj=$('robj'); let word=OBJ.label||''; robj.innerHTML=OBJ.svg(word);
 
 /* ---------- copy ---------- */
 $('ptitle').textContent=P.name; $('mName').textContent=P.name;
+/* VIDEO (optional, per product, set in the CMS): sits right under the product title */
+const V=S.video||P.video;
+if(V&&V.enabled){const show=src=>{if(!src)return;$('vidEl').src=src;$('vid').hidden=false;S.track&&$('vidEl').addEventListener('play',()=>S.track('video_play'),{once:true})};
+  if(V.local){try{const rq=indexedDB.open('cms_media',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('files');
+    rq.onsuccess=()=>{const g=rq.result.transaction('files').objectStore('files').get(P.slug+':video');g.onsuccess=()=>show(g.result?URL.createObjectURL(g.result):(V.file?(window.VIDEO_BASE||'')+'video/'+V.file:''))}}catch(e){}}
+  else if(V.file) show((window.VIDEO_BASE||'')+'video/'+V.file);}
 if(c.eyebrow){$('pre').hidden=false;$('pre').textContent=c.eyebrow}
 $('hl').textContent=c.headline; $('sub').textContent=c.subhead;
 const cta=Object.assign({heading:'One page. Five minutes a day.',line:c.close},P.cta||{});

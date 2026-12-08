@@ -50,7 +50,7 @@ if (page==='sales'){
   const c = {...P.variants[v]}; if (pov.sections && pov.sections[v]) c.sections = pov.sections[v];
   const fromGift = qs.get('from')==='gift';
   if (tpl){
-    window.FRAME_SALES = {product:P, variant:v, copy:c, buyLabel:buyLabel(C.flow.frontPrice), price:money(C.flow.frontPrice), ps:(pov.ps&&pov.ps[v]!=null?pov.ps[v]:c.ps), reviews:(pov.reviews||P.reviews||[]), track, showPriceLine:(pov.showPriceLine??P.cta?.showPriceLine??true), faq:pov.faq||P.faq||{enabled:false,items:[]},
+    window.FRAME_SALES = {product:P, variant:v, copy:c, buyLabel:buyLabel(C.flow.frontPrice), price:money(C.flow.frontPrice), ps:(pov.ps&&pov.ps[v]!=null?pov.ps[v]:c.ps), reviews:(pov.reviews||P.reviews||[]), video:(pov.video?{...(P.video||{}),...pov.video}:P.video), track, showPriceLine:(pov.showPriceLine??P.cta?.showPriceLine??true), faq:pov.faq||P.faq||{enabled:false,items:[]},
       buy:()=>checkout('front', C.flow.frontPrice, ()=>location.href='upsell.html'),
       banner: fromGift?`<a class="dl" href="${P.pdfs.free.file}" download style="display:block;margin:0 auto 30px;max-width:520px;padding:14px;border:1px solid var(--acc);border-radius:14px;color:var(--ink);text-decoration:none"><b>✓ ${P.gift.bridge}</b><br><small>Download ${P.pdfs.free.title}</small></a>`:''};
     track('view'); if (!fromGift) exitPopup();

@@ -393,7 +393,11 @@
     }
    ]
   },
-  "reviews": []
+  "reviews": [],
+  "video": {
+   "enabled": true,
+   "file": "presenter.mp4"
+  }
  },
  {
   "slug": "weight-loss-mindset",
@@ -779,7 +783,11 @@
     }
    ]
   },
-  "reviews": []
+  "reviews": [],
+  "video": {
+   "enabled": false,
+   "file": ""
+  }
  },
  {
   "slug": "shaolin-kung-fu-30-days",
@@ -1160,6 +1168,10 @@
      "a": "Right after checkout you get a download link on screen, and we email it to you too."
     }
    ]
+  },
+  "video": {
+   "enabled": false,
+   "file": ""
   }
  },
  {
@@ -1529,6 +1541,10 @@
     "ps": "Education only, not financial advice. Trading carries a high risk of loss. 30-day money-back guarantee."
    }
   },
-  "reviews": []
+  "reviews": [],
+  "video": {
+   "enabled": false,
+   "file": ""
+  }
  }
 ]

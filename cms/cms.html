@@ -178,7 +178,17 @@ function pCopy(p){
    <a class="lnk" target="_blank" href="products/${p.slug}/index.html?v=${v}">Preview this version ↗</a> · <a class="lnk" target="_blank" href="https://github.com/bigbirdvc/cmsdemo/blob/main/products/${p.slug}/copy.md">copy.md</a>
    ${p.template?` · <a class="lnk" href="#" data-secedit="${v}">${state.secEdit===v?'Close sections':'Edit sections ('+secList(p,v).length+')'}</a>`:''}
    ${p.template?`<label class="muted" style="display:block;margin-top:10px">P.S. (under the buy button)<textarea data-ps="${v}" rows="2" style="width:100%">${esc(ov.products[p.slug]?.ps?.[v]??c.ps??'')}</textarea></label><button class="btn sec sm" data-pssave="${v}">Save P.S.</button>`:''}
-   ${state.secEdit===v?secEditor(p,v):''}</div>`).join('')}${p.template?buyEditor(p)+reviewsEditor(p)+faqEditor(p):''}`}
+   ${state.secEdit===v?secEditor(p,v):''}</div>`).join('')}${p.template?videoEditor(p)+buyEditor(p)+reviewsEditor(p)+faqEditor(p):''}`}
+/* ---------- video (optional, under the product title) ---------- */
+const vidOf=p=>({...(p.video||{enabled:false,file:''}),...(ov.products[p.slug]?.video||{})});
+function videoEditor(p){const V=vidOf(p);
+  return `<div class="card"><h3>Video</h3><p class="muted">Shows near the top of the sales page, right under the product title. MP4 works everywhere.</p>
+  <label class="cw" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vidOn" ${V.enabled?'checked':''}> <b>Include video</b></label>
+  <p class="muted" style="margin:8px 0">${V.local?'Using the video uploaded in this browser.':V.file?'Using <code>products/'+p.slug+'/video/'+esc(V.file)+'</code> from the repo.':'No video yet.'}</p>
+  <label class="btn sec sm" style="cursor:pointer">Upload video file<input type="file" accept="video/*" id="vidFile" hidden></label>
+  ${V.local?' <button class="btn sec sm" id="vidClear">Remove uploaded video</button>':''}
+  <p class="muted" style="margin-bottom:0">Uploads are kept in this browser for previewing. To put a video live for everyone, send the file in a Claude chat ("add this video to ${esc(p.name)} in cmsdemo").</p></div>`}
+function mediaDB(cb){const rq=indexedDB.open('cms_media',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('files');rq.onsuccess=()=>cb(rq.result)}
 /* ---------- buy section options ---------- */
 function buyEditor(p){const on=ov.products[p.slug]?.showPriceLine??p.cta?.showPriceLine??true;
   return `<div class="card"><h3>Buy section</h3><p class="muted">The price section's items show above the button. Its heading can show as a short price line too, e.g. "Less than the coffee you'll drink while you do it."</p>
@@ -349,6 +359,10 @@ function bind(){
     $('#ssave').onclick=()=>{secCollect();const o=ov.products[p.slug]=ov.products[p.slug]||{};o.sections=o.sections||{};o.sections[v]=JSON.parse(JSON.stringify(L));save()};
     $('#scopy').onclick=()=>{secCollect();copyText(`Update the "sections" for ${p.name}, copy variant "${v}", in bigbirdvc/cmsdemo data/products.json to:\n`+JSON.stringify(L,null,1),'Sections copied — paste them in a Claude chat')};
     $('#sreset').onclick=()=>{const o=ov.products[p.slug]||{};if(o.sections)delete o.sections[v];state.secDraft=null;save();render()};}
+  if($('#vidOn')){const p=P(state.product),o=()=>(ov.products[p.slug]=ov.products[p.slug]||{});
+    $('#vidOn').onchange=e=>{const x=o();x.video={...(x.video||{}),enabled:e.target.checked};save()};
+    $('#vidFile').onchange=e=>{const f=e.target.files[0];if(!f)return;mediaDB(db=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').put(f,p.slug+':video');tx.oncomplete=()=>{const x=o();x.video={...(x.video||{}),enabled:true,local:true,name:f.name};save();render()}})};
+    if($('#vidClear'))$('#vidClear').onclick=()=>mediaDB(db=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').delete(p.slug+':video');tx.oncomplete=()=>{const x=o();if(x.video){delete x.video.local;delete x.video.name}save();render()}});}
   if($('#priceLineOn'))$('#priceLineOn').onchange=e=>{const o=ov.products[state.product]=ov.products[state.product]||{};o.showPriceLine=e.target.checked;save()};
   document.querySelectorAll('[data-pssave]').forEach(b=>b.onclick=()=>{const v=b.dataset.pssave,o=ov.products[state.product]=ov.products[state.product]||{};o.ps=o.ps||{};o.ps[v]=document.querySelector(`[data-ps="${v}"]`).value;save()});
   if($('#revSave')){const p=P(state.product),L=state.revDraft.l;

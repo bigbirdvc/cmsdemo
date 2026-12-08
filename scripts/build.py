@@ -61,6 +61,7 @@ fjs = (ROOT/"design/frame.js").read_text()
 for p in products + [SAMPLE]:
     if p.get("template") == "core":
         src = (ROOT/"products"/p["slug"]/"index.html").read_text()
-        (ROOT/"standalone"/(p["slug"]+".html")).write_text(src.replace('<script src="../../design/frame.js"></script>', "<script>\n"+fjs+"\n</script>", 1))
+        src = src.replace('<script src="../../design/frame.js"></script>', f'<script>window.VIDEO_BASE="../products/{p["slug"]}/";</script><script>\n'+fjs+"\n</script>", 1)
+        (ROOT/"standalone"/(p["slug"]+".html")).write_text(src)
 cms = (ROOT/"cms/cms.html").read_text().replace("/*__DATA__*/null", json.dumps({"products": products, "config": config, "stats": stats, "emails": emails, "design": design}))
 (ROOT/"index.html").write_text(cms); print("built CMS -> index.html")
