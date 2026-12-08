@@ -799,7 +799,34 @@
     "bamboo",
     "gong"
    ],
-   "scroller": "bamboo-staff"
+   "scroller": "bamboo-staff",
+   "page": {
+    "sky": {
+     "a": [
+      "#3a1410",
+      "#5a2216",
+      "#7a3a1c"
+     ],
+     "b": [
+      "#4a1a14",
+      "#7a2e1a",
+      "#9a5222"
+     ]
+    },
+    "particles": "embers",
+    "rightObject": "temple-gong",
+    "burst": "petals",
+    "divider": "bamboo",
+    "colors": {
+     "ink": "#FFF4E2",
+     "ink2": "#F2DCC0",
+     "acc": "#F2A93B",
+     "acc2": "#E0442B",
+     "card": "#2A0F0C",
+     "glow": "#F2A93B",
+     "btnInk": "#2A0F0C"
+    }
+   }
   },
   "pdfs": {
    "free": {
@@ -847,7 +874,120 @@
      "Your first punch and front kick, done from a stance",
      "A simple way to time your horse stance and watch it grow"
     ],
-    "close": "It's $2.97. You won't be a master in 30 days — nobody is. You'll have a real foundation."
+    "close": "It's $2.97. You won't be a master in 30 days — nobody is. You'll have a real foundation.",
+    "ps": "Tomorrow morning, before anything else, try one horse stance and time it. That's Day 1. $2.97, with a 30-day money-back guarantee.",
+    "sections": [
+     {
+      "type": "prose",
+      "kicker": "Dear friend,",
+      "heading": "Nobody starts with the flying kick.",
+      "dropcap": true,
+      "paras": [
+       "You've seen the films. The spinning kicks, the perfect balance, the stillness before the strike.",
+       "Here's what the films leave out: every Shaolin student starts by standing. Horse stance. Bow stance. Over and over, until the legs remember. Old-school teachers often wanted students to hold the horse stance for five minutes before teaching them a single form.",
+       "That foundation is something you can start building at home, tomorrow, in 15 minutes. This page shows you how, week by week."
+      ]
+     },
+     {
+      "type": "panel",
+      "kicker": "Why most beginners quit",
+      "heading": "Three ways people stall before week two.",
+      "items": [
+       {
+        "title": "1. Starting with the flashy stuff",
+        "text": "Kicks without stances wobble. Wobbling is discouraging. The stances come first for a reason."
+       },
+       {
+        "title": "2. Going too low, too soon",
+        "text": "Sinking deep with a rounded back and caving knees feels hard-core and teaches bad habits. Higher with good form wins."
+       },
+       {
+        "title": "3. No plan",
+        "text": "'Practise kung fu' isn't a plan. Knowing exactly what today's session is keeps you showing up."
+       }
+      ]
+     },
+     {
+      "type": "list",
+      "kicker": "The plan",
+      "heading": "Stand. Strike. Link. Flow.",
+      "intro": "The one-page plan gives you four weeks, about 15–20 minutes a day:",
+      "items": [
+       "Stand: the five basic stances, held and checked",
+       "Strike: the straight punch and front kick, from a stance",
+       "Link: the Five Stances sequence, slowly",
+       "Flow: build your horse stance time and finish with a gentle cool-down"
+      ],
+      "outro": "No uniform. No gym. Just a clear space and a plan."
+     },
+     {
+      "type": "chapters",
+      "items": [
+       {
+        "title": "Every session",
+        "text": "A 3-minute warm-up and a Baduanjin-style cool-down, 'holding up the sky'."
+       },
+       {
+        "title": "Week 1: the five stances",
+        "text": "Horse, bow, empty, drop and rest, with the one check that matters for each."
+       },
+       {
+        "title": "Week 2: punch and kick",
+        "text": "The straight punch from horse stance and a controlled front kick."
+       },
+       {
+        "title": "Week 3: link them",
+        "text": "The Five Stances sequence (Wu Bu Quan), slow and smooth."
+       },
+       {
+        "title": "Week 4: build and flow",
+        "text": "Add ten seconds a day to your horse stance, then compare Day 30 with Day 1."
+       }
+      ],
+      "kicker": "What's on the page",
+      "heading": "Five parts, one page."
+     },
+     {
+      "type": "twoCol",
+      "left": {
+       "title": "It's for you if…",
+       "items": [
+        "you've always wanted to try kung fu but never started",
+        "you want a short daily routine you can do at home",
+        "you like a clear plan, week by week"
+       ]
+      },
+      "right": {
+       "title": "It's not for you if…",
+       "items": [
+        "you want to master kung fu or learn to fight in a month",
+        "you have an injury or condition your doctor hasn't cleared for exercise",
+        "you want a full martial arts course or a qualified teacher"
+       ]
+      },
+      "kicker": "Is this for you?",
+      "heading": "Honest answers, before you buy."
+     },
+     {
+      "type": "reviews",
+      "kicker": "From students",
+      "heading": "What people are saying.",
+      "items": []
+     },
+     {
+      "type": "price",
+      "kicker": "The price",
+      "heading": "Less than one class at a martial arts school.",
+      "paras": [
+       "It's $2.97. You won't be a master in 30 days. You'll have a real foundation."
+      ],
+      "items": [
+       "Shaolin Kung Fu In 30 Days: The One-Page Plan (PDF)",
+       "Instant download, emailed to you too",
+       "Print it and keep it where you practise"
+      ]
+     }
+    ]
    },
    "ogilvy": {
     "eyebrow": "A one-page beginner's plan",
@@ -864,7 +1004,120 @@
      "Week 3: the Five Stances sequence",
      "Week 4: building stance time and flow"
     ],
-    "close": "One page, about 15–20 minutes a day. $2.97."
+    "close": "One page, about 15–20 minutes a day. $2.97.",
+    "ps": "A beginner's foundation, about 15–20 minutes a day, with a 30-day money-back guarantee. Results vary.",
+    "sections": [
+     {
+      "type": "prose",
+      "kicker": "A beginner's plan",
+      "heading": "The foundation Shaolin students learn first.",
+      "dropcap": true,
+      "paras": [
+       "Contemporary wushu and many Shaolin schools start beginners in the same place: five basic stances, practised until they are stable.",
+       "Shaolin Kung Fu In 30 Days arranges that foundation into four weeks of short daily practice: stances, then a basic punch and kick, then the Five Stances sequence, finishing each session with a gentle Baduanjin-style cool-down.",
+       "It is a home practice plan for beginners. It is not a substitute for a qualified teacher and makes no promise of fighting skill."
+      ]
+     },
+     {
+      "type": "panel",
+      "kicker": "Principles",
+      "heading": "How the plan is built.",
+      "items": [
+       {
+        "title": "Stances first",
+        "text": "Every strike starts from a stable stance, so the first week is stances only."
+       },
+       {
+        "title": "Form before depth",
+        "text": "Beginners stay higher with a straight back; depth comes with flexibility over time."
+       },
+       {
+        "title": "Short, daily, measurable",
+        "text": "15–20 minutes a day, with a timed horse stance on Day 1 and Day 30."
+       }
+      ]
+     },
+     {
+      "type": "list",
+      "kicker": "The routine",
+      "heading": "Four weeks, one page.",
+      "intro": "Each week has one focus:",
+      "items": [
+       "Week 1: the five stances",
+       "Week 2: straight punch and front kick",
+       "Week 3: the Five Stances sequence",
+       "Week 4: building stance time and flow"
+      ],
+      "outro": "Every session starts with a warm-up and ends with a cool-down."
+     },
+     {
+      "type": "chapters",
+      "items": [
+       {
+        "title": "Every session",
+        "text": "A 3-minute warm-up and a Baduanjin-style cool-down, 'holding up the sky'."
+       },
+       {
+        "title": "Week 1: the five stances",
+        "text": "Horse, bow, empty, drop and rest, with the one check that matters for each."
+       },
+       {
+        "title": "Week 2: punch and kick",
+        "text": "The straight punch from horse stance and a controlled front kick."
+       },
+       {
+        "title": "Week 3: link them",
+        "text": "The Five Stances sequence (Wu Bu Quan), slow and smooth."
+       },
+       {
+        "title": "Week 4: build and flow",
+        "text": "Add ten seconds a day to your horse stance, then compare Day 30 with Day 1."
+       }
+      ],
+      "kicker": "Contents",
+      "heading": "What the page covers."
+     },
+     {
+      "type": "twoCol",
+      "left": {
+       "title": "It's for you if…",
+       "items": [
+        "you've always wanted to try kung fu but never started",
+        "you want a short daily routine you can do at home",
+        "you like a clear plan, week by week"
+       ]
+      },
+      "right": {
+       "title": "It's not for you if…",
+       "items": [
+        "you want to master kung fu or learn to fight in a month",
+        "you have an injury or condition your doctor hasn't cleared for exercise",
+        "you want a full martial arts course or a qualified teacher"
+       ]
+      },
+      "kicker": "Suitability",
+      "heading": "Who it suits, and who it doesn't."
+     },
+     {
+      "type": "reviews",
+      "kicker": "From students",
+      "heading": "What people are saying.",
+      "items": []
+     },
+     {
+      "type": "price",
+      "kicker": "Price",
+      "heading": "One page, four weeks of practice.",
+      "paras": [
+       "Shaolin Kung Fu In 30 Days costs $2.97."
+      ],
+      "items": [
+       "The One-Page Plan (PDF)",
+       "Instant download, also emailed",
+       "Printable"
+      ]
+     }
+    ]
    }
   },
   "gift": {
@@ -877,6 +1130,36 @@
     "A 5-minute starter session for today"
    ],
    "bridge": "Your Horse Stance Starter is on its way. Before you go…"
+  },
+  "template": "core",
+  "cta": {
+   "heading": "Four weeks. 15–20 minutes a day.",
+   "line": "Every Shaolin student starts with the same stances. Start yours tomorrow.",
+   "showPriceLine": true
+  },
+  "disclaimer": "A beginner home-practice guide, not a substitute for a qualified teacher. Not medical advice: warm up, stop if anything hurts, and check with a doctor before starting a new exercise routine. Results vary.",
+  "reviews": [],
+  "faq": {
+   "enabled": false,
+   "heading": "A few things people ask.",
+   "items": [
+    {
+     "q": "Will I master kung fu in 30 days?",
+     "a": "No, and nobody does. You'll build a real beginner foundation: the five stances, a basic punch and kick, and the Five Stances sequence."
+    },
+    {
+     "q": "Do I need a school or equipment?",
+     "a": "No. A clear space at home and 15–20 minutes a day."
+    },
+    {
+     "q": "Is it safe for beginners?",
+     "a": "The plan starts high and slow. Warm up, stop if anything hurts, and check with a doctor before starting any new exercise routine."
+    },
+    {
+     "q": "How do I get it?",
+     "a": "Right after checkout you get a download link on screen, and we email it to you too."
+    }
+   ]
   }
  },
  {
