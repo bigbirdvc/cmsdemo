@@ -903,7 +903,7 @@
      ]
     },
     "particles": "ticks",
-    "rightObject": "candle-chart",
+    "rightObject": "retro-monitor",
     "burst": "coins",
     "colors": {
      "ink": "#F2FFF9",
@@ -913,7 +913,8 @@
      "card": "#0A2236",
      "glow": "#4FE3A5",
      "btnInk": "#0B1E2E"
-    }
+    },
+    "divider": "candles"
    }
   },
   "pdfs": {

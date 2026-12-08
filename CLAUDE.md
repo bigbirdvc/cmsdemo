@@ -11,7 +11,7 @@ Repo: `bigbirdvc/cmsdemo`. This repo is the single source of truth. Chats don't 
 - `data/stats.json` — written by `scripts/pull_stats.py` every 24h (demo data for now)
 - `design/templates/core.html` — THE CORE SALES-PAGE FRAME (`"template": "core"`). Every new product uses it. Per product, set `theme.page` in products.json:
   `sky` {a:[3 colours], b:[3 colours]} the background blends softly a → b → a (keep both mid-tone so text stays readable; `"scheme":"light"` for pale skies with dark ink),
-  `particles` (soft background animation: stars | bubbles | sparks | none), `rightObject` (the RIGHT ANIMATION OBJECT floating down the right gutter: wish-bottle | tape-reel | water-glass),
+  `particles` (soft background animation: stars | bubbles | sparks | none), `rightObject` (the RIGHT ANIMATION OBJECT floating down the right gutter: wish-bottle | tape-reel | water-glass | candle-chart | retro-monitor), `divider` (between parts: dashed | candles),
   `burst` (the RIGHT ANIMATION when it lands on the buy button: stardust | confetti | splash), `colors` (ink, ink2, acc, acc2, card, glow, btnInk), optional `moon`, `heroScene` ("valley").
   A new niche (e.g. forex) adds ONE entry to OBJECTS / BURSTS / PARTICLES in core.html, in the same glowing style ("same hand"), and never changes the shared layout.
   Also per product: `cta` {heading (default "One page. Five minutes a day."), line (one powerful sentence)}, `disclaimer`, `faq` {enabled (false by default), heading, items:[{q,a}]} — FAQ is edited in the CMS.
