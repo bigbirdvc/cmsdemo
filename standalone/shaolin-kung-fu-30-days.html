@@ -568,7 +568,7 @@ const DIVIDERS={
     const RUN=[[14,45,10,-40,-95,-45,40,50,140,2],[14,10,-60,-10,-30,-10,60,10,100,6],[14,-40,-95,45,10,50,140,-45,40,2],[14,-10,-30,10,-60,10,100,-10,60,6]];
     const KICK=[[20,60,-40,-10,-70,-30,60,40,120,0],[5,80,-30,70,-60,-120,-60,130,100,22],[-12,96,90,-55,-110,-110,-90,150,170,30]];
     const frame=Math.floor(X/26)%4;let pose,phase;
-    if(p<.38){pose=WALK[frame];phase=0}else if(p<.7){pose=RUN[frame];phase=1}else{const k=Math.min(2,Math.floor((p-.7)/.08));pose=KICK[k];phase=2}
+    if(p<.22){pose=WALK[frame];phase=0}else if(p<.38){pose=RUN[frame];phase=1}else if(p<.62){const k=Math.min(2,Math.floor((p-.38)/.06));pose=KICK[k];phase=2}else if(p<.8){pose=RUN[frame];phase=1}else{pose=WALK[frame];phase=0} // walk → run → flying kick in the MIDDLE → run → walk out
     const [lean,lT,lS,rT,rS,lA,lF,rA,rF,lift]=pose,v=(a,l)=>[Math.sin(a*Math.PI/180)*l,Math.cos(a*Math.PI/180)*l];
     const hipX=X,hipY=ground-26-lift,[tx,ty]=v(180+lean,20),shX=hipX+tx,shY=hipY+ty; // torso goes up
     // ground shadow + speed lines
@@ -581,7 +581,7 @@ const DIVIDERS={
     g.strokeStyle=cs.acc2;g.lineWidth=11.5;g.beginPath();const [sx1,sy1]=v(180+lean,5);g.moveTo(hipX,hipY);g.lineTo(hipX+sx1,hipY+sy1);g.stroke(); // sash
     g.strokeStyle='#FFFFFF';limb(hipX,hipY,lT,lS,14,14,7.5);limb(shX,shY,lA,lF,10,9,5.5);
     const [hx,hy]=v(180+lean,8);g.fillStyle='#F3C9A0';g.beginPath();g.arc(shX+hx,shY+hy,6.5,0,6.283);g.fill(); // shaved head
-    if(phase===2&&p>.86){g.globalAlpha=.6;g.strokeStyle=cs.acc;g.lineWidth=2;const fx=hipX+v(lT,14)[0]+v(lS,14)[0],fy=hipY+v(lT,14)[1]+v(lS,14)[1];for(let i=0;i<5;i++){const a=-.8+i*.4;g.beginPath();g.moveTo(fx+Math.cos(a)*8,fy+Math.sin(a)*8);g.lineTo(fx+Math.cos(a)*16,fy+Math.sin(a)*16);g.stroke()}}
+    if(phase===2&&p>.5){g.globalAlpha=.6;g.strokeStyle=cs.acc;g.lineWidth=2;const fx=hipX+v(lT,14)[0]+v(lS,14)[0],fy=hipY+v(lT,14)[1]+v(lS,14)[1];for(let i=0;i<5;i++){const a=-.8+i*.4;g.beginPath();g.moveTo(fx+Math.cos(a)*8,fy+Math.sin(a)*8);g.lineTo(fx+Math.cos(a)*16,fy+Math.sin(a)*16);g.stroke()}}
   }},
   wave:{init:()=>null,draw:(g,W,H,d,sy,cs)=>{for(let l=0;l<2;l++){g.beginPath();g.strokeStyle=l?cs.acc2:cs.acc;g.lineWidth=1.5;for(let x=0;x<=W;x+=6){const y=H/2+Math.sin(x*.02-sy*.01+l*2+d.ph)*H*.22;x?g.lineTo(x,y):g.moveTo(x,y)}
     const grd=g.createLinearGradient(0,0,W,0);grd.addColorStop(0,'transparent');grd.addColorStop(.15,l?cs.acc2:cs.acc);grd.addColorStop(.85,l?cs.acc2:cs.acc);grd.addColorStop(1,'transparent');g.strokeStyle=grd;g.globalAlpha=.6;g.stroke()}}}};
