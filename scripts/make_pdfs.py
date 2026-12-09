@@ -1,5 +1,6 @@
 """Builds every product PDF from the content below, in each product's palette.
-Run: python3 scripts/make_pdfs.py   (writes into products/<slug>/)"""
+Run: python3 scripts/make_pdfs.py   (writes into products/<slug>/)
+PDFs whose products.json entry has a "source" are multi-page ebooks built by scripts/make_ebooks.py instead."""
 import json, pathlib
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
@@ -11,32 +12,6 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 W, H = A4
 
 CONTENT = {
- "manifestation-mindset": {
-  "free": [("The 3-Minute Gratitude Reset", "A free morning practice from Manifestation Mindset", [
-     ("Why gratitude first", "Noticing what is already going well trains your attention to spot opportunities and progress. It is the quickest way to start the day focused on what you want more of, instead of what is missing."),
-     ("Minute 1 — Three good things", "Write down three things that went well in the last 24 hours, however small. Add one line on why each happened."),
-     ("Minute 2 — Feel one of them", "Pick one and replay it in your mind for thirty seconds. Notice where you feel it in your body."),
-     ("Minute 3 — Carry it forward", "Finish the sentence: 'Today I'm looking for more…' and keep that phrase with you."),
-     ("Tip", "Do it at the same time each day, attached to something you already do, like boiling the kettle. That is habit stacking, and it is what makes the practice stick.")])],
-  "main": [("Manifestation Mindset", "The One-Page Daily Ritual — about five minutes, every morning", [
-     ("1. Clarify — write your intention (1 min)", "Write one specific goal in the present tense, as if it is already happening: 'I am…', 'I have…'. Specific goals give your attention a target, and the present tense helps you act as the person who has it."),
-     ("2. See it — the open-eyes visualization (1 min)", "Picture the moment the goal is real: where you are, who is there, what you hear. Then picture yourself doing the next step that leads there. Seeing the steps, not just the outcome, is what keeps you moving."),
-     ("3. Feel it — three good things (1 min)", "List three things you are grateful for today. Gratitude builds an abundance mindset, the sense that there is enough to go round, and it keeps you open to opportunities."),
-     ("4. Act — one aligned action (2 min)", "Choose one small action that moves you toward the goal today and write when you will do it: 'At 12:30 I will…'. Manifestation works best when belief is paired with effort."),
-     ("Evening check (optional)", "Before bed, note one sign of progress. Tracking evidence strengthens your belief that you can reach the goal — and that belief keeps you going."),
-     ("Remember", "Your mindset shapes your thoughts, and your thoughts shape what you do. Results vary and depend on the actions you take.")])],
-  "upsell": [
-    ("The 30-Day Scripting Journal", "Page 1 — Days 1 to 15", [
-     ("How to script", "Each morning, write a short paragraph about the day as if your goal is already true. Use the present tense, include feelings and details, and finish with one action for today."),
-     ("Week 1 — Clarity", "Day 1: Describe your ideal ordinary day.  Day 2: What do you see when you wake up?  Day 3: Who do you talk to first?  Day 4: What are you proud of this week?  Day 5: What has become easy?  Day 6: What do you no longer worry about?  Day 7: Weekly evidence log."),
-     ("Week 2 — Belief", "Day 8: Write as the version of you who already has it.  Day 9: What does that person do before 9am?  Day 10: What would they say no to?  Day 11: Describe a compliment you receive.  Day 12: What did you learn this year?  Day 13: Who did you help today?  Day 14: Weekly evidence log."),
-     ("Day 15 — Halfway letter", "Write a short thank-you letter from your future self to today's you, naming three things you did that made the difference.")]),
-    ("The 30-Day Scripting Journal", "Page 2 — Days 16 to 30", [
-     ("Week 3 — Action", "Day 16: Script the hardest step as already done.  Day 17: What did you ask for?  Day 18: What did you finish?  Day 19: Describe a door that opened.  Day 20: What habit runs on autopilot?  Day 21: Weekly evidence log."),
-     ("Week 4 — Receiving", "Day 22: What are you celebrating?  Day 23: Describe your space now.  Day 24: What feels normal that once felt impossible?  Day 25: Who do you share it with?  Day 26: What's next?  Day 27: Gratitude letter to someone who helped.  Day 28: Weekly evidence log."),
-     ("Days 29–30 — Review", "Read your 28 scripts. Circle the lines that felt most true. Rewrite them into one paragraph — your new intention for next month."),
-     ("Weekly evidence log", "Each week, list: 3 signs of progress · 1 thing that surprised you · 1 action you're most proud of · what to keep doing next week.")])]
- },
 "shaolin-kung-fu-30-days": {
   "free": [("The 5-Minute Horse Stance Starter", "A free page from Shaolin Kung Fu In 30 Days", [
      ("Why the horse stance first", "Ma Bu, the horse stance, is where many Shaolin students begin. Punches, kicks and forms all come out of stances, and the horse stance builds the leg strength and stability they need. Some traditional schools asked students to hold it for around five minutes before learning forms."),
@@ -113,6 +88,7 @@ def build():
         if p["slug"] not in CONTENT: print("  skip (no PDFs yet):", p["slug"]); continue
         for kind, pages in CONTENT[p["slug"]].items():
             meta = p["pdfs"][kind]; path = out/meta["file"]
+            if meta.get("source"): continue  # multi-page ebook, built by make_ebooks.py
             c = canvas.Canvas(str(path), pagesize=A4); c.setTitle(meta["title"]); c.setAuthor(p["name"])
             for i, (t, s, secs) in enumerate(pages):
                 page(c, p["theme"]["palette"], t, s, secs, f"{p['name']} · page {i+1} of {len(pages)}", small=len(pages) > 1)

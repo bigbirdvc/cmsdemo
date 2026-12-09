@@ -97,6 +97,7 @@ summary::after{content:"✦";color:var(--acc);transition:transform .3s}details[o
 
 /* title + hero */
 .ptitle{position:relative;z-index:3;text-align:center;padding:clamp(28px,6vh,56px) 5vw 0;font:400 clamp(2.2rem,1.2rem + 4vw,4.2rem)/1.05 var(--fh);color:var(--acc);text-shadow:0 0 30px rgba(var(--glow),.35)}
+@media (min-width:900px){.ptitle{padding-left:max(5vw,300px);padding-right:max(5vw,300px);text-wrap:balance}} /* long titles wrap inside the centre column, clear of the moon and the right object */
 .vid{margin:30px auto 6px;display:flex;justify-content:center}
 .vid video{display:block;max-width:min(100%,720px);max-height:72vh;border-radius:22px;border:1.5px solid rgba(var(--glow),.45);box-shadow:0 0 40px rgba(var(--glow),.3);background:#000}
 .hero{min-height:calc(100svh - 120px);display:grid;align-content:start;text-align:center;padding-top:clamp(28px,5vh,56px)} /* content sits right under the title; the hero still fills the first screen, so the first divider stays below the fold */

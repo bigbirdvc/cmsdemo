@@ -5,64 +5,64 @@
    {
     "id": "mm-f1",
     "day": 0,
-    "subject": "Your 3-Minute Gratitude Reset is here",
-    "body": "Hi {{first_name}},\n\nHere's your free page: {{free_link}}\n\nPrint it or keep it on your phone, and try it tomorrow morning while the kettle boils. Three minutes: three good things, feel one of them, carry it forward.\n\nThat's it. No candles required (though they don't hurt).\n\nTomorrow I'll tell you why most manifesting fizzles out by Thursday — and the boring fix.\n\nTalk soon,\nThe Manifestation Mindset team"
+    "subject": "Your Thank-You-in-Advance Letter is here",
+    "body": "Hi {{first_name}},\n\nHere's your free letter: {{free_link}}\n\nIt takes five minutes. Pick something small you'd love, something you can honestly picture happening soon, and write a short thank-you as if it has already arrived. Past tense, three real details, and name the feeling.\n\nTonight or tomorrow morning is perfect. Then pop it somewhere you'll see it.\n\nTomorrow: the little word that follows almost every wish, and why it matters.\n\nTalk soon,\nThe DAWN Method team"
    },
    {
     "id": "mm-f2",
     "day": 1,
-    "subject": "Why manifesting fizzles out by Thursday",
-    "body": "Hi {{first_name}},\n\nMost people start manifesting on a Monday full of energy. Vision board, affirmations, the lot.\n\nBy Thursday it's forgotten.\n\nThe problem isn't belief. It's that the practice is too big to repeat. Research on goals keeps pointing to the same thing: clear, specific goals plus a belief that you can act on them keep people going.\n\nSo the fix is small and boring: one ritual, same time, every day. Did you try the Gratitude Reset this morning? Hit reply and tell me one of your three good things — I read every reply.\n\nThe Manifestation Mindset team"
+    "subject": "The \"but\" that follows every wish",
+    "body": "Hi {{first_name}},\n\nTry this. Say your wish out loud, and listen to what comes next.\n\n\"I'd love an extra $300 a month… but I've never been good with money.\"\n\"I'd love someone kind… but all the good ones are taken.\"\n\nThat \"but\" is your old story. Almost nobody chooses it; we pick it up as children, the way we pick up an accent. And it quietly pulls against every wish we make.\n\nThe good news: an accent can change. So can a story.\n\nWhat's your \"but\"? Hit reply and tell me. I read every reply.\n\nThe DAWN Method team"
    },
    {
     "id": "mm-f3",
     "day": 3,
-    "subject": "The missing step (gratitude is only one of four)",
-    "body": "Hi {{first_name}},\n\nGratitude is the warm-up. On its own it makes you feel better — but it doesn't move you toward anything.\n\nThe full daily ritual has four steps:\n1. Write one clear intention in the present tense\n2. See it — including the next step, not just the finish line\n3. Feel it — your three good things\n4. Act — one small action, with a time attached\n\nWe put all four on one page you can keep by the kettle. It's {{front_price}}: {{sales_link}}\n\nThe Manifestation Mindset team"
+    "subject": "Your letter was step A. Here are the other three.",
+    "body": "Hi {{first_name}},\n\nThe thank-you letter you tried is one step of a five-minute morning called DAWN:\n\nD · Decide: one clear wish, and why you want it\nA · Assume: feel it as done (your letter is this step)\nW · Walk: one small step today, and a plan for doubt\nN · Notice: what's already here, then let go of the timing\n\nThe full method is in Law of Attraction: The DAWN Method, a short book you can read in about 30 minutes, with a printable DAWN card and three worked examples (money, love and work).\n\nIt's {{front_price}}: {{sales_link}}\n\nThe DAWN Method team"
    },
    {
     "id": "mm-f4",
     "day": 5,
     "subject": "\"But isn't this just wishful thinking?\"",
-    "body": "Hi {{first_name}},\n\nFair question. On its own, wishing is a weak strategy — even psychologists who study this say so.\n\nWhat does help is self-belief paired with effort: people who believe they can reach a goal tend to start sooner and keep going longer.\n\nThat's why our ritual ends with an action, not an affirmation. Five minutes, every morning, and the last step is always something you actually do.\n\nIf that's the kind of manifesting you want: {{sales_link}} ({{front_price}})\n\nThe Manifestation Mindset team"
+    "body": "Hi {{first_name}},\n\nFair question. Here's the honest answer.\n\nPsychologists have found that daydreaming about a happy outcome on its own can leave people relaxed rather than ready. What helps is pairing the dream with a plan for what usually gets in the way.\n\nThat's why DAWN isn't only feeling. The W is a small daily step plus a one-sentence if-then plan for the moments doubt hits, one of the best-tested tools in goal research.\n\nSo it's not wishful thinking. It's wishing, plus walking. Nobody can promise you a result, but you'll start each day clearer and calmer.\n\n{{sales_link}}\n\nThe DAWN Method team"
    },
    {
     "id": "mm-f5",
     "day": 7,
-    "subject": "Last note about the one-page ritual",
-    "body": "Hi {{first_name}},\n\nThis is the last email I'll send about Manifestation Mindset.\n\nIf you've been enjoying the Gratitude Reset, the full ritual adds the three steps that turn a good feeling into progress. One page, about five minutes a day, {{front_price}}.\n\nGet it here: {{sales_link}}\n\nEither way, keep the gratitude habit. It's worth it on its own.\n\nThe Manifestation Mindset team\n\nP.S. Results depend on what you do with it — the page just makes doing it easier."
+    "subject": "Last note about DAWN",
+    "body": "Hi {{first_name}},\n\nThis is my last email about it, promise.\n\nIf you liked the thank-you letter, The DAWN Method is the next step: the whole Law of Attraction in one simple shape, and a five-minute morning you can start tomorrow.\n\nIt's {{front_price}} and comes with a 30-day money-back guarantee, so if it isn't for you, you've lost nothing.\n\n{{sales_link}}\n\nEither way, keep writing those letters.\n\nThe DAWN Method team"
    }
   ],
   "buyer": [
    {
     "id": "mm-b1",
     "day": 0,
-    "subject": "Your Manifestation Mindset ritual (download inside)",
-    "body": "Hi {{first_name}},\n\nThank you — here's your download: {{download_link}}\n\nBest way to start: print it and put it where you'll see it first thing tomorrow. Do all four steps once, even if it feels clunky. It gets quicker by day three.\n\nKeep this email so you can always find the link.\n\nThe Manifestation Mindset team"
+    "subject": "Your DAWN Method is here (download inside)",
+    "body": "Hi {{first_name}},\n\nThank you! Here's your book: {{download_link}}\n\nTo get the most from it:\n1. Read it in one sitting. It takes about 30 minutes.\n2. Tonight, write four things: your wish sentence, your heaviest \"but\", its new line, and one if-then.\n3. Print the DAWN card from Chapter 10 and put it by the kettle.\n4. Tomorrow morning, do your first DAWN. Five minutes.\n\nResults vary, and the practice is yours to shape. Enjoy it.\n\nThe DAWN Method team"
    },
    {
     "id": "mm-b2",
     "day": 1,
-    "subject": "How to write an intention that works",
-    "body": "Hi {{first_name}},\n\nStep 1 is where most people go vague. \"I want to be happier\" gives your mind nothing to look for.\n\nTry: specific, present tense, and something you can picture.\n✗ \"I want more money\"\n✓ \"I am finishing my first paid client project this month\"\n\nRewrite yours today if it's fuzzy. The other three steps get much easier once this one is sharp.\n\nThe Manifestation Mindset team"
+    "subject": "How was your first DAWN?",
+    "body": "Hi {{first_name}},\n\nThree small tips that make the biggest difference:\n\n· See your scene through your own eyes, not like a film of yourself. Add one sense at a time.\n· If the wish feels heavy, don't force joy. Climb one rung: find a thought that feels just a little better.\n· Make your step tiny. Two to fifteen minutes. Done beats perfect.\n\nHit reply and tell me how your first morning went. I'd love to know.\n\nThe DAWN Method team"
    },
    {
     "id": "mm-b3",
     "day": 3,
     "subject": "Missed a morning? Read this",
-    "body": "Hi {{first_name}},\n\nIf you've skipped a day already — good, now we can talk about it.\n\nMissing once doesn't matter. Missing twice starts a new habit (the wrong one). So the rule is simple: never miss twice.\n\nIf mornings are chaos, attach the ritual to something you already do every day — coffee, brushing your teeth, the commute. Same anchor, every day.\n\nThe Manifestation Mindset team"
+    "body": "Hi {{first_name}},\n\nIf you've missed a morning already, good. Now you get to practise the most important rule: never miss twice.\n\nNo catching up, no guilt. Just do tomorrow's DAWN. On busy days, write one word for each letter. It still counts.\n\nAnd if it starts to feel like homework, make it shorter, not less often. Light a candle. Play a song you love. This is meant to feel like a treat.\n\nThe DAWN Method team"
    },
    {
     "id": "mm-b4",
     "day": 6,
-    "subject": "Turn the ritual into 30 days of momentum",
-    "body": "Hi {{first_name}},\n\nOne week in. If the daily ritual is sticking, this is the moment people ask: \"what next?\"\n\nThe 30-Day Scripting Journal gives you a prompt for every day of the month — writing your day as if the goal is already real — plus a weekly evidence log to notice what's changing.\n\nTwo printable pages, {{upsell_price}}: {{upsell_link}}\n\n(If you already added it at checkout, ignore this — you've got it.)\n\nThe Manifestation Mindset team"
+    "subject": "Want a page for every morning?",
+    "body": "Hi {{first_name}},\n\nA notebook and the DAWN card are all you truly need. But some people love having a page ready every morning, so I made one.\n\n30 Dawns: The Law of Attraction Workbook is a printable page for each of the next 30 mornings, each with its own prompt, plus set-up worksheets (your wish, your old and new story, a dream-life list of 50, scripts and if-then plans), weekly reviews and three fun Bonus Rituals.\n\nIt's {{upsell_price}}: {{upsell_link}}\n\nThat's the only time I'll mention it.\n\nThe DAWN Method team"
    },
    {
     "id": "mm-b5",
     "day": 14,
     "subject": "Quick question (one-line reply is perfect)",
-    "body": "Hi {{first_name}},\n\nTwo weeks with the ritual. I'd love to know:\n\nWhat's one thing that's different since you started?\n\nBig or tiny, hit reply and tell me. It helps us make the guide better — and writing it down is step 3 of the ritual anyway.\n\nThank you,\nThe Manifestation Mindset team"
+    "body": "Hi {{first_name}},\n\nTwo weeks in. What's one piece of evidence you've noticed, however small?\n\nA conversation, an idea, a coincidence, a feeling that's shifted. Just hit reply with one line. I read every one, and they help me make DAWN better.\n\nThank you for being here.\n\nThe DAWN Method team"
    }
   ]
  },

@@ -39,7 +39,7 @@ Products only change: palette, motifs, scroller, copy, PDFs.
 
 ## New product pipeline ("New product: <Topic>")
 1. Research the topic on the web -> `products/<slug>/research.md` (sources listed).
-2. Write 3 PDFs in `scripts/make_pdfs.py` CONTENT: free (1 page), main (1 page, front price), upsell (2 pages, upsell price). Sales copy must only promise what the PDFs contain.
+2. Write the 3 PDFs. Real products are multi-page ebooks: HTML sources in `scripts/ebooks/<slug>/` (shared style `scripts/ebooks/ebook.css`, the product's colours from `theme.ebook` {sky:[6 colours top→bottom], gold, rose, cream, card, line}), each set as `"source"` on its `pdfs.<kind>` entry and built by `python3 scripts/make_ebooks.py [slug]` (Paged.js in Chromium; it writes the page count back to products.json and warns if a fixed block splits). Ladder: free (Step 1 · Try it), main at the front price (Step 2 · Learn it), upsell at the upsell price (Step 3 · Live it). Covers and openers use the night sky; inside pages are cream, so they're readable and printable. `scripts/make_pdfs.py` CONTENT (1–2 page PDFs) is the older quick format. Sales copy must only promise what the PDFs contain. Reference product: `manifestation-mindset` (Law of Attraction: The DAWN Method).
 3. Use the core frame (`"template": "core"`) and give the product its OWN `theme.page` (sky, particles, rightObject, burst, divider, colors) plus `cta`, `disclaimer` and `faq` (off), and long-copy `sections` per variant. Also keep the legacy theme below for the CMS:
    - a new palette (bg, surface, ink, muted, accent, accent2) that fits the topic;
    - 2–3 new motifs added to the `motif()` map in `design/frame.js` (topic icons, palette vars only);
@@ -48,7 +48,7 @@ Products only change: palette, motifs, scroller, copy, PDFs.
    The CMS picks up new motifs/scrollers automatically at build time; build.py warns if a product uses an undefined one.
 4. Add the product to `data/products.json`: theme, pdfs, popup, gift (opt-in page copy for the gift-first flow), upsell, and one copy variant per copywriter in `config.abTest.activeVariants` (or as ticked in the CMS).
 5. Write the email sequences in `data/emails.json`: `free` (5 emails, days 0/1/3/5/7) and `buyer` (5 emails, days 0/1/3/6/14), same rules as the copy.
-6. Run `python3 scripts/make_pdfs.py && python3 scripts/pull_stats.py && python3 scripts/build.py`. Check no PDF overflow or undefined motif/scroller warnings.
+6. Run `python3 scripts/make_pdfs.py && python3 scripts/make_ebooks.py && python3 scripts/pull_stats.py && python3 scripts/build.py`. Check no PDF overflow or undefined motif/scroller warnings.
 7. Commit and push.
 
 ## Copy rules (every product, every copywriter)
@@ -63,8 +63,13 @@ Products only change: palette, motifs, scroller, copy, PDFs.
 - The exit popup is the small version: the product's sky as its background, the right object as a mini illustration, "Free gift · [free PDF title]", headline, one line, email, button.
 - A 30-day money-back guarantee block (seal + two lines) sits under the trust row on every sales page.
 
-## Compliance
+## Compliance and content rules (every product, agreed with Dan 2026-12-09)
 Health / weight topics: no guaranteed results, no numbers of pounds, no medical claims; keep the disclaimer. Manifestation: no guaranteed money or outcomes. "Results vary" on every page.
+- Fresh text only: sources give ideas, never wording, structure or examples. Public-domain originals (e.g. Atkinson 1906) may be quoted briefly; modern editions' added text may not. No other brand's name as a title or endorsement ("The Secret", "Abraham").
+- No health claims (thoughts causing or curing illness), no income or earnings promises, no guaranteed results, no fake scarcity or baseless countdowns, no victim-blaming, no telling people in hardship their need is the problem, no methods aimed at a specific other person, nothing nudging risky money moves (crypto, gambling, spending on credit "as if"). Real testimonials only.
+- Positioning: belief plus behaviour. Cite real research honestly where it helps.
+- Keep exercises fun, easy and simple. Leave out anything that feels like a lot of work (e.g. 55x5) or needs extra tools (e.g. making a mind movie in Canva).
+- Law of Attraction products lead their titles with "Law of Attraction" and share one spine: decide → old story → lack or plenty → new story → already here → one step a day → if-then for doubt → let go, with DAWN (Decide, Assume, Walk, Notice) as the morning ritual.
 
 ## Integrations (demo until connected)
 ClickBank (checkout in `frame.js → checkout()`), Kit/ConvertKit (email in `frame.js → exitPopup()` + thanks page), Netlify (`netlify/functions/track.js`), daily pull (`.github/workflows/daily-stats.yml`).
