@@ -47,7 +47,7 @@
 }
 ```
 
-### Section 3 · list — The basics / Learn it. Size it. Protect it. Practise it.
+### Section 3 · list — The basics / Learn it. Size it. Protect it. Practice it.
 
 ```json
 {
@@ -56,7 +56,7 @@
   "Learn the language: pairs, pips, spreads, lots and leverage",
   "Size every trade so one loss can't hurt you badly",
   "Set your stop-loss before you enter, every time",
-  "Practise on a demo account and keep a one-line journal"
+  "Practice on a demo account and keep a one-line journal"
  ],
  "outro": "No signals. No secret system. Just the basics, in plain English."
 }
@@ -85,7 +85,7 @@
   },
   {
    "title": "Demo before real money",
-   "text": "Practise on a demo account until your process is boring and repeatable."
+   "text": "Practice on a demo account until your process is boring and repeatable."
   },
   {
    "title": "The one-line trade journal",
@@ -196,7 +196,7 @@
   "Learning the core terms",
   "Limiting risk on each trade, for example to 1% of the account",
   "Setting a stop-loss before entering",
-  "Practising on a demo account and keeping a journal"
+  "Practicing on a demo account and keeping a journal"
  ],
  "outro": "These habits do not remove risk, but they help you understand it."
 }
@@ -225,7 +225,7 @@
   },
   {
    "title": "Demo before real money",
-   "text": "Practise on a demo account until your process is boring and repeatable."
+   "text": "Practice on a demo account until your process is boring and repeatable."
   },
   {
    "title": "The one-line trade journal",

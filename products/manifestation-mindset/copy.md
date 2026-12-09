@@ -13,7 +13,7 @@ Look, I'll be straight with you. The Law of Attraction works best when it's simp
 
 So I went back to the classics, all the way to 1906, and the modern teachers too. Under all the different words, they say the same few things. I put those few things into one short book, and then into a five-minute morning called DAWN.
 
-Decide what you want. Assume it's already yours. Walk towards it with one small step. Notice what's already here. That's the whole thing.
+Decide what you want. Assume it's already yours. Walk toward it with one small step. Notice what's already here. That's the whole thing.
 
 - Why your old story says "but" every time you make a wish, and how to rewrite it in one sitting
 - The two-minute scene that lets you feel it as done, and the best time of day to replay it
@@ -176,17 +176,17 @@ Decide what you want. Assume it's already yours. Walk towards it with one small 
 
 ## Variant: ogilvy (style of David Ogilvy)
 
-**Eyebrow:** For anyone who wants the Law of Attraction explained clearly, with a routine to practise it
+**Eyebrow:** For anyone who wants the Law of Attraction explained clearly, with a routine to practice it
 
-# The Law of Attraction, Distilled Into Four Steps You Can Practise Every Morning
+# The Law of Attraction, Distilled Into Four Steps You Can Practice Every Morning
 
 *A 32-page guide that brings a century of Law of Attraction teaching and modern goal research together in one simple routine.*
 
 Since William Walker Atkinson published Thought Vibration in 1906, the Law of Attraction has been taught in hundreds of ways. Its core has barely changed: clarity, feeling, action, appreciation and trust.
 
-The DAWN Method organises that core into four steps (Decide, Assume, Walk, Notice) and adds two tools from psychology research: if-then planning and gratitude.
+The DAWN Method organizes that core into four steps (Decide, Assume, Walk, Notice) and adds two tools from psychology research: if-then planning and gratitude.
 
-The result is a book you can read in about thirty minutes, and a routine you can practise in five.
+The result is a book you can read in about thirty minutes, and a routine you can practice in five.
 
 - Decide: a clear wish, and the reason behind it
 - Assume: a new story and a two-minute scene
@@ -202,7 +202,7 @@ The result is a book you can read in about thirty minutes, and a routine you can
 {
  "dropcap": true,
  "paras": [
-  "Most people drawn to the Law of Attraction have met the idea many times, in books, films and countless videos. What's usually missing is a clear routine for practising it.",
+  "Most people drawn to the Law of Attraction have met the idea many times, in books, films and countless videos. What's usually missing is a clear routine for practicing it.",
   "The DAWN Method is that routine: a 32-page guide in eleven short chapters, with a printable card for your morning.",
   "It is a personal development practice. It doesn't promise outcomes, and results depend on what you do with it.",
   "Here's why most intentions fade."

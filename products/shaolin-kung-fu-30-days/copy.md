@@ -51,7 +51,7 @@ This one-page plan gives you four weeks: stances first, then punches and kicks, 
   },
   {
    "title": "3. No plan",
-   "text": "'Practise kung fu' isn't a plan. Knowing exactly what today's session is keeps you showing up."
+   "text": "'Practice kung fu' isn't a plan. Knowing exactly what today's session is keeps you showing up."
   }
  ]
 }
@@ -142,7 +142,7 @@ This one-page plan gives you four weeks: stances first, then punches and kicks, 
  "items": [
   "Shaolin Kung Fu In 30 Days: The One-Page Plan (PDF)",
   "Instant download, emailed to you too",
-  "Print it and keep it where you practise"
+  "Print it and keep it where you practice"
  ]
 }
 ```
@@ -153,9 +153,9 @@ This one-page plan gives you four weeks: stances first, then punches and kicks, 
 
 # Shaolin Kung Fu In 30 Days: A Beginner's Foundation, Week by Week
 
-*The five basic stances, basic strikes and a short qigong cool-down, organised into four weeks.*
+*The five basic stances, basic strikes and a short qigong cool-down, organized into four weeks.*
 
-Contemporary wushu and many Shaolin schools teach the same starting point: five basic stances — horse, bow, empty, drop and rest — practised until they are stable.
+Contemporary wushu and many Shaolin schools teach the same starting point: five basic stances — horse, bow, empty, drop and rest — practiced until they are stable.
 
 This guide arranges that foundation into four weeks of short daily practice: stances, then basic punches and kicks, then the Five Stances sequence, finishing each session with Baduanjin, a gentle qigong set studied for its benefits to balance.
 
@@ -175,7 +175,7 @@ It is a home practice plan for beginners, not a substitute for a qualified teach
 {
  "dropcap": true,
  "paras": [
-  "Contemporary wushu and many Shaolin schools start beginners in the same place: five basic stances, practised until they are stable.",
+  "Contemporary wushu and many Shaolin schools start beginners in the same place: five basic stances, practiced until they are stable.",
   "Shaolin Kung Fu In 30 Days arranges that foundation into four weeks of short daily practice: stances, then a basic punch and kick, then the Five Stances sequence, finishing each session with a gentle Baduanjin-style cool-down.",
   "It is a home practice plan for beginners. It is not a substitute for a qualified teacher and makes no promise of fighting skill."
  ]
@@ -300,7 +300,7 @@ It is a home practice plan for beginners, not a substitute for a qualified teach
 
 ## Upsell
 
-**Want every day of the 30 laid out for you?** — Add The 30-Day Training Cards: a day-by-day session for all 30 days, so you never wonder what to practise next.
+**Want every day of the 30 laid out for you?** — Add The 30-Day Training Cards: a day-by-day session for all 30 days, so you never wonder what to practice next.
 
 - A short session written out for each of the 30 days
 - A gentle Baduanjin (Eight Brocades) cool-down to finish

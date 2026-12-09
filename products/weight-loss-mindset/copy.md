@@ -156,7 +156,7 @@ This one-page reset gives you the words, the plan and the tiny daily habit to ma
 
 Healthy habits are hard to keep, and many people blame a lack of willpower when things slip. Research on self-compassion and growth mindset points to a more useful approach.
 
-Weight Loss Mindset summarises that approach in four parts: a growth-mindset reframe, a self-compassion script for setbacks, if-then planning, and a short daily check-in.
+Weight Loss Mindset summarizes that approach in four parts: a growth-mindset reframe, a self-compassion script for setbacks, if-then planning, and a short daily check-in.
 
 It is a mindset guide, not a diet or medical program, and it works alongside whatever eating and activity plan suits you.
 

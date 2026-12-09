@@ -23,9 +23,9 @@ CONTENT = {
      ("Every session", "Warm up for 3 minutes (marching, joint circles). Do the week's practice. Finish with 3 minutes of Baduanjin-style 'holding up the sky': lift your hands overhead on the in-breath, lower them on the out-breath, slowly, ten times."),
      ("Week 1 — The five stances (days 1–7)", "Horse (Ma Bu): wide, knees out. Bow (Gong Bu): front knee bent over the ankle, back leg straight. Empty (Xu Bu): weight on the back leg, front toes lightly touching. Drop (Pu Bu): one leg bent, the other straight along the floor; go only as low as is comfortable. Rest (Xie Bu): legs crossed, sitting down onto the back leg. Hold each for 3 x 20 seconds."),
      ("Week 2 — Punch and kick (days 8–14)", "Straight punch from horse stance: fist from hip, turning palm-down as the arm extends; alternate 20 per side. Front kick: lift the knee, extend the foot, bring it back under control; 10 per leg, slow first. Keep the stances from Week 1 as your warm-up."),
-     ("Week 3 — Link them (days 15–21)", "Practise the Five Stances sequence (Wu Bu Quan): move from bow to kick to horse to drop to rest to empty, with a punch where it feels natural. Go slowly; smooth beats fast. Repeat 3–5 times."),
+     ("Week 3 — Link them (days 15–21)", "Practice the Five Stances sequence (Wu Bu Quan): move from bow to kick to horse to drop to rest to empty, with a punch where it feels natural. Go slowly; smooth beats fast. Repeat 3–5 times."),
      ("Week 4 — Build and flow (days 22–30)", "Add 10 seconds a day to one timed horse stance. Run the sequence 5 times, then one run at your own pace focusing on breathing. On Day 30, compare your horse stance time with Day 1."),
-     ("Important", "A beginner foundation, not mastery or self-defence training. Not medical advice: warm up, stop on pain, and check with a doctor before starting. Results vary.")])],
+     ("Important", "A beginner foundation, not mastery or self-defense training. Not medical advice: warm up, stop on pain, and check with a doctor before starting. Results vary.")])],
   "upsell": [
     ("The 30-Day Training Cards", "Page 1 — Days 1 to 15", [
      ("How to use the cards", "Each day: 3-minute warm-up, the card for that day, then the cool-down from page 2. Tick the day when done. Missed one? Do that day's card tomorrow; don't double up."),

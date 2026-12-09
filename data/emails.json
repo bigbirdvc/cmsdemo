@@ -50,7 +50,7 @@
     "id": "mm-b3",
     "day": 3,
     "subject": "Missed a morning? Read this",
-    "body": "Hi {{first_name}},\n\nIf you've missed a morning already, good. Now you get to practise the most important rule: never miss twice.\n\nNo catching up, no guilt. Just do tomorrow's DAWN. On busy days, write one word for each letter. It still counts.\n\nAnd if it starts to feel like homework, make it shorter, not less often. Light a candle. Play a song you love. This is meant to feel like a treat.\n\nThe DAWN Method team"
+    "body": "Hi {{first_name}},\n\nIf you've missed a morning already, good. Now you get to practice the most important rule: never miss twice.\n\nNo catching up, no guilt. Just do tomorrow's DAWN. On busy days, write one word for each letter. It still counts.\n\nAnd if it starts to feel like homework, make it shorter, not less often. Light a candle. Play a song you love. This is meant to feel like a treat.\n\nThe DAWN Method team"
    },
    {
     "id": "mm-b4",
@@ -176,7 +176,7 @@
     "id": "sk-b1",
     "day": 0,
     "subject": "Your 30-day plan (download inside)",
-    "body": "Hi {{first_name}},\n\nThank you. Here's Shaolin Kung Fu In 30 Days: {{download_link}}\n\nPrint it and put it where you'll practise. Start with Week 1 tomorrow — or today, if you've got 15 minutes.\n\nWarm up first, stop if anything hurts, and check with a doctor before starting a new exercise routine. Results vary.\n\nThe Shaolin 30 team"
+    "body": "Hi {{first_name}},\n\nThank you. Here's Shaolin Kung Fu In 30 Days: {{download_link}}\n\nPrint it and put it where you'll practice. Start with Week 1 tomorrow — or today, if you've got 15 minutes.\n\nWarm up first, stop if anything hurts, and check with a doctor before starting a new exercise routine. Results vary.\n\nThe Shaolin 30 team"
    },
    {
     "id": "sk-b2",
