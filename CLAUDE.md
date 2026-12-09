@@ -49,7 +49,8 @@ Products only change: palette, motifs, scroller, copy, PDFs.
 4. Add the product to `data/products.json`: theme, pdfs, popup, gift (opt-in page copy for the gift-first flow), upsell, and one copy variant per copywriter in `config.abTest.activeVariants` (or as ticked in the CMS).
 5. Write the email sequences in `data/emails.json`: `free` (5 emails, days 0/1/3/5/7) and `buyer` (5 emails, days 0/1/3/6/14), same rules as the copy.
 6. Run `python3 scripts/make_pdfs.py && python3 scripts/make_ebooks.py && python3 scripts/pull_stats.py && python3 scripts/build.py`. Check no PDF overflow or undefined motif/scroller warnings.
-7. Commit and push.
+7. Independent review (the `independent-review` skill): a reviewer agent in a separate context gets ONLY the brief, the rules (this file + the project docs), the deliverables and the sources, never the builder's reasoning or self-assessment. It decides what to check, gathers its own evidence (PDF page renders and quotes, browser click-through of sales → buy → upsell → thank-you → downloads at desktop and phone width, every sales promise matched to a PDF page, rule and spelling scans, copied-wording check against sources) and writes `products/<slug>/review.md` with BLOCKER / MAJOR / MINOR findings. Fix, then the same reviewer retests; up to 3 rounds. PASS = no BLOCKER or MAJOR. New products also get a second reviewer on a different model.
+8. Commit and push (including review.md).
 
 ## Copy rules (every product, every copywriter)
 - Never repeat a line between sections (e.g. the hero subhead must not reappear in the method section).
