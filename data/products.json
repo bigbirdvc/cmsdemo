@@ -32,7 +32,6 @@
      ]
     },
     "particles": "stars",
-    "moon": true,
     "rightObject": "wish-bottle",
     "burst": "stardust",
     "colors": {
