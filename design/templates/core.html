@@ -190,13 +190,13 @@ body.gift .trust,body.gift .guar,body.gift .ps,body.gift .priceline,body.gift .m
     <ul class="sparkle-list ctaitems" id="ctaItems"></ul>
     <p class="priceline" id="ctaPrice" hidden></p>
     <div class="buywrap"><button class="buy" id="buyBtn" type="button"></button></div>
-    <p class="secure">Secure checkout · Instant access · 30-day money-back guarantee.</p>
+    <p class="secure">Secure checkout · Instant access · {{REFUND_DAYS}}-day money-back guarantee.</p>
     <div class="trust" aria-label="Payment and security">
       <span class="tb lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z" fill="currentColor"/></svg>Sold securely via ClickBank</span>
       <span class="tb">Visa</span><span class="tb">Mastercard</span><span class="tb">Amex</span><span class="tb">Discover</span><span class="tb">PayPal</span>
     </div>
-    <div class="guar" id="guar"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/><text x="32" y="30" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="currentColor">30</text><text x="32" y="42" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="7" fill="currentColor" letter-spacing=".5">DAY</text></svg>
-      <div><b>30-day money-back guarantee</b><p>Try it for 30 days. If it's not for you, email us and we'll refund you in full.</p></div></div>
+    <div class="guar" id="guar"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/><text x="32" y="30" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="currentColor">{{REFUND_DAYS}}</text><text x="32" y="42" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="7" fill="currentColor" letter-spacing=".5">DAY</text></svg>
+      <div><b>{{REFUND_DAYS}}-day money-back guarantee</b><p>Try it for {{REFUND_DAYS}} days. If it's not for you, ask for a refund within {{REFUND_DAYS}} days of purchase and you'll get every cent back.</p></div></div>
     <p class="ps" id="ps" hidden></p>
     <p class="foot" id="foot"></p>
   </section>
@@ -388,7 +388,7 @@ if(GIFT){document.body.classList.add('gift');const g=P.gift||{};
   const fin=$('buy');fin.querySelector('.kicker').textContent='Your free page';$('ctaH').textContent=P.pdfs.free.title;$('ctaL').remove();$('ctaItems').remove();
   fin.querySelector('.buywrap').outerHTML=`<div class="glass giftcard"><ul class="sparkle-list">${(g.bullets||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
     <form class="optin" id="optin"><input type="email" required placeholder="you@email.com" aria-label="Your email"><button class="buy" id="buyBtn" type="submit">Send me the free page</button></form>
-    <p class="fine">Free. Unsubscribe any time. Then see the full ${esc(P.name)} guide.</p></div>`;
+    <p class="fine">Free. Unsubscribe any time. Then see the full ${esc(P.name)} guide.<br>By signing up you agree to get emails from ${esc((window.CONFIG.business||{}).name||"us")}. <a href="${(window.CONFIG.site||{}).url||""}/legal/privacy.html" target="_blank" rel="noopener" style="color:inherit">Privacy Policy</a></p></div>`;
   fin.querySelector('.secure').remove();}
 const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
 const R={

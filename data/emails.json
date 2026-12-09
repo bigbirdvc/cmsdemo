@@ -30,7 +30,7 @@
     "id": "mm-f5",
     "day": 7,
     "subject": "Last note about DAWN",
-    "body": "Hi {{first_name}},\n\nThis is my last email about it, promise.\n\nIf you liked the thank-you letter, The DAWN Method is the next step: the whole Law of Attraction in one simple shape, and a five-minute morning you can start tomorrow.\n\nIt's {{front_price}} and comes with a 30-day money-back guarantee, so if it isn't for you, you've lost nothing.\n\n{{sales_link}}\n\nEither way, keep writing those letters.\n\nThe DAWN Method team"
+    "body": "Hi {{first_name}},\n\nThis is my last email about it, promise.\n\nIf you liked the thank-you letter, The DAWN Method is the next step: the whole Law of Attraction in one simple shape, and a five-minute morning you can start tomorrow.\n\nIt's {{front_price}} and comes with a 60-day money-back guarantee, so if it isn't for you, you've lost nothing.\n\n{{sales_link}}\n\nEither way, keep writing those letters.\n\nThe DAWN Method team"
    }
   ],
   "buyer": [

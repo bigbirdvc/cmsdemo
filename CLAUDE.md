@@ -19,7 +19,7 @@ Repo: `bigbirdvc/cmsdemo`. This repo is the single source of truth. Chats don't 
   The right object moves on a fluid, curving (figure-of-eight style) path in the right gutter and may drift slightly into the copy, never far.
   A new niche (e.g. forex) adds ONE entry to OBJECTS / BURSTS / ARRIVALS / PARTICLES / DIVIDERS in core.html, in the same glowing style ("same hand"). Changes to the shared layout may come from any chat and always apply to every page.
   Also per product: `cta` {heading (a per-product promise, e.g. "Start tomorrow morning."), line (one powerful sentence)}, `disclaimer`, `faq` {enabled (false by default), heading, items:[{q,a}]} — FAQ is edited in the CMS.
-  Layout: product title top-center above everything · hero headline + subhead · copy `sections` (prose, panel, list, chapters, twoCol, reviews, price) · FAQ if enabled · #buy last ("Ready when you are!", cta, "Download Now: $X", "Secure checkout · Instant access · 30-day money-back guarantee.").
+  Layout: product title top-center above everything · hero headline + subhead · copy `sections` (prose, panel, list, chapters, twoCol, reviews, price) · FAQ if enabled · #buy last ("Ready when you are!", cta, "Download Now: $X", "Secure checkout · Instant access · 60-day money-back guarantee.").
   Per variant: `eyebrow` (pre-headline call-out above the headline) and `ps` (P.S. under the buy button, also editable in the CMS). Per product: `reviews` [{name,text,photo}] (real only; added in the CMS Testimonials card; empty = 3 placeholder slots), optional `midCtaWords` (default 250).
   Per product: `video` {enabled, file} — optional video right under the hero headline (default position); the file lives in `products/<slug>/video/<file>` (toggle + preview upload in the CMS Video card).
   Phones: no right object (and no wish box); copy uses the full width. Desktop: the right object never swings over the copy column.
@@ -61,7 +61,7 @@ Products only change: palette, motifs, scroller, copy, PDFs.
 ## Gift page and popup (core frame)
 - `gift.html` for core products is the core frame in gift mode: product title, pre-headline (`gift.eyebrow`), `gift.headline`/`subhead`, one card with the free PDF title, `gift.bullets` and an email form. The right object floats as usual and flies into the "Send me the free page" button on submit, bursts, then goes to the sales page (`?from=gift`). Phones: burst only.
 - The exit popup is the small version: the product's sky as its background, the right object as a mini illustration, "Free gift · [free PDF title]", headline, one line, email, button.
-- A 30-day money-back guarantee block (seal + two lines) sits under the trust row on every sales page.
+- A 60-day money-back guarantee block (seal + two lines) sits under the trust row on every sales page.
 
 ## Compliance and content rules (every product, agreed with Dan 2026-12-09)
 Health / weight topics: no guaranteed results, no numbers of pounds, no medical claims; keep the disclaimer. Manifestation: no guaranteed money or outcomes. "Results vary" on every page.
@@ -71,6 +71,18 @@ Health / weight topics: no guaranteed results, no numbers of pounds, no medical 
 - Positioning: belief plus behavior. Cite real research honestly where it helps.
 - Keep exercises fun, easy and simple. Leave out anything that feels like a lot of work (e.g. 55x5) or needs extra tools (e.g. making a mind movie in Canva).
 - Law of Attraction products lead their titles with "Law of Attraction" and share one spine: decide → old story → lack or plenty → new story → already here → one step a day → if-then for doubt → let go, with DAWN (Decide, Assume, Walk, Notice) as the morning ritual.
+
+## ClickBank requirements and legal pages (every page, every product)
+Built into the frame, so every product gets them automatically. Settings live in `data/config.json`:
+- `business` {name, supportEmail, address, jurisdiction, refundDays (60, ClickBank's policy), legalUpdated}. Placeholders until Dan fills them in.
+- `site.url` (canonical/share links and legal links); `clickbank` {vendor (account nickname: turns on the ClickBank Trust Badge on sales, upsell and thank-you pages), disclaimer, orderSupportUrl (www.clkbank.com), billingName (CLKBANK*COM)}.
+- `frame.js → siteFooter()` adds a footer to every page: "For Product Support, please contact the seller HERE" (mailto support email) and "For Order Support, please contact ClickBank HERE" (clkbank.com), with equal prominence; the ClickBank retailer disclaimer; Privacy Policy · Terms & Refund Policy · Contact links; © business name and address.
+- Sales page: price beside every buy button, "{refundDays}-day money-back guarantee" in the secure line and the seal (core.html uses `{{REFUND_DAYS}}`, filled by build.py). Upsell page: one-time payment, ClickBank checkout and refund line beside the order button.
+- Thank-you page: how to open the PDFs (any browser or free PDF reader), "Your credit card statement will show a charge from CLKBANK*COM", and the support email.
+- Opt-in forms (gift page, exit popup): "Unsubscribe any time" plus a Privacy Policy link.
+- `legal/privacy.html` and `legal/terms.html` are generated by build.py from `design/legal/*.html`, filled with the config values. Terms include the 60-day refund policy, ClickBank as retailer, the personal-use license, not-professional-advice (health, money and trading risk), the results disclaimer, and governing law. Edit the wording in `design/legal/`, never in `legal/`.
+- Emails: the email provider adds the physical address and unsubscribe link to every email (CAN-SPAM). Keep `business.address` filled in.
+- After approval, don't make big changes to an approved sales page (claims, images, message, video) without telling ClickBank's Product Approval team. Test big variations before submitting.
 
 ## Integrations (demo until connected)
 ClickBank (checkout in `frame.js → checkout()`), Kit/ConvertKit (email in `frame.js → exitPopup()` + thanks page), Netlify (`netlify/functions/track.js`), daily pull (`.github/workflows/daily-stats.yml`).

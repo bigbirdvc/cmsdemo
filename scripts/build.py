@@ -15,7 +15,8 @@ PAGE = """<!DOCTYPE html>
 <script src="../../design/frame.js"></script></body></html>
 """
 
-SITE = "https://bigbirdvc.github.io/cmsdemo"
+SITE = config.get("site", {}).get("url", "https://bigbirdvc.github.io/cmsdemo").rstrip("/")
+REFUND_DAYS = str(config.get("business", {}).get("refundDays", 60))
 def share_image(p, out):
     """1200x630 social share image in the product's own sky + colours (used for og:image). Skipped if Pillow/fonts are missing."""
     try:
@@ -86,7 +87,7 @@ for p in products + [SAMPLE]:
             html = html.replace(f'<body data-page="{page}">', f'<body data-page="{page}">' + core_skin(p), 1)
         elif p.get("template") and (ROOT/"design/templates"/(p["template"]+".skin.html")).exists():  # gift/upsell/thanks: core frame + the template's skin
             html = html.replace(f'<body data-page="{page}">', f'<body data-page="{page}">' + (ROOT/"design/templates"/(p["template"]+".skin.html")).read_text(), 1)
-        (out/file).write_text(html)
+        (out/file).write_text(html.replace("{{REFUND_DAYS}}", REFUND_DAYS))
     for t in p.get("templatePreviews", []):  # extra sales-page designs to compare: products/<slug>/preview-<template>.html
         (out/f"preview-{t}.html").write_text((ROOT/"design/templates"/(t+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", json.dumps(p)).replace("{{CONFIG}}", json.dumps(config)))
     if p is SAMPLE: print("built core sample -> products/core-sample/"); continue
@@ -117,5 +118,41 @@ for p in products + [SAMPLE]:
         src = (ROOT/"products"/p["slug"]/"index.html").read_text()
         src = src.replace('<script src="../../design/frame.js"></script>', f'<script>window.VIDEO_BASE="../products/{p["slug"]}/";</script><script>\n'+fjs+"\n</script>", 1)
         (ROOT/"standalone"/(p["slug"]+".html")).write_text(src)
+# legal pages shared by every product: legal/privacy.html and legal/terms.html, filled from config.business / config.clickbank
+LEGAL = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · {name}</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+body{{margin:0;background:#FFF9EF;color:#2A1D55;font:400 17px/1.7 "Nunito",system-ui,sans-serif}}
+.wrap{{max-width:760px;margin:0 auto;padding:40px 24px 80px}}
+.brand{{font:800 .78rem/1 "Nunito",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A6AA8;margin-bottom:30px}}
+h1{{font:700 2.3rem/1.15 Georgia,"Times New Roman",serif;color:#4B2A9A;margin:0 0 6px}}
+h2{{font:700 1.3rem/1.3 Georgia,"Times New Roman",serif;color:#4B2A9A;margin:34px 0 8px}}
+h3{{font:800 .95rem/1.4 "Nunito",sans-serif;margin:18px 0 4px}}
+.updated{{color:#7A6AA8;font-size:.9rem;margin:0 0 26px}}
+a{{color:#6B3FB5}} ul{{padding-left:22px}} li{{margin-bottom:6px}}
+footer{{border-top:1px solid #E7D9C2;margin-top:50px;padding-top:18px;font-size:.85rem;color:#7A6AA8}}
+footer a{{margin-right:14px}}
+</style></head><body><div class="wrap">
+<div class="brand">{name}</div>
+{body}
+<footer>© {year} {name} · <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Refund Policy</a><a href="mailto:{email}">Contact</a></footer>
+</div></body></html>
+"""
+import datetime
+B, K = config.get("business", {}), config.get("clickbank", {})
+fill = {"NAME": B.get("name", ""), "EMAIL": B.get("supportEmail", ""), "ADDRESS": B.get("address", ""), "JURISDICTION": B.get("jurisdiction", ""),
+        "REFUND_DAYS": REFUND_DAYS, "UPDATED": B.get("legalUpdated", ""), "EMAIL_PROVIDER": config["integrations"]["email"]["provider"],
+        "CB_DISCLAIMER": K.get("disclaimer", ""), "CB_SUPPORT": K.get("orderSupportUrl", "https://www.clkbank.com"), "CB_BILLING": K.get("billingName", "CLKBANK*COM")}
+(ROOT/"legal").mkdir(exist_ok=True)
+for name, title in [("privacy", "Privacy Policy"), ("terms", "Terms of Service & Refund Policy")]:
+    body = (ROOT/"design/legal"/(name+".html")).read_text()
+    body = body[body.index("-->")+3:] if body.lstrip().startswith("<!--") else body
+    for k, v in fill.items(): body = body.replace("{{"+k+"}}", v)
+    (ROOT/"legal"/(name+".html")).write_text(LEGAL.format(title=title, name=fill["NAME"], email=fill["EMAIL"], year=datetime.date.today().year, body=body.strip()))
+print("built legal -> legal/privacy.html, legal/terms.html")
+
 cms = (ROOT/"cms/cms.html").read_text().replace("/*__DATA__*/null", json.dumps({"products": products, "config": config, "stats": stats, "emails": emails, "design": design}))
 (ROOT/"index.html").write_text(cms); print("built CMS -> index.html")

@@ -85,7 +85,7 @@ if (page==='gift' && tpl){
     <div class="motif">${theme.motifs.map(motif).join('')}</div>
     <section class="block"><h2>${P.pdfs.free.title}</h2><ul class="ticks">${g.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
       <form id="optin" style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><input type="email" required placeholder="you@email.com" aria-label="Email" style="flex:1;min-width:200px;padding:16px;border-radius:999px;border:1px solid var(--muted);background:var(--bg);color:var(--ink);font-size:1rem"><button class="btn">Send me the free page</button></form>
-      <p class="demo-note">Free. Unsubscribe any time. Demo: ${C.integrations.email.provider} not connected.</p></section>
+      <p class="demo-note">Free. Unsubscribe any time. <a href="${legalUrl('privacy')}" target="_blank" rel="noopener" style="color:inherit">Privacy Policy</a>. Demo: ${C.integrations.email.provider} not connected.</p></section>
     <p class="disclaimer">${P.slug.includes('weight')?'Mindset and habits only — not medical advice. Results vary.':'For personal development. Results vary.'}</p>`;
   main.querySelector('#optin').onsubmit = (ev)=>{ev.preventDefault(); track('email_signup',{via:'optin'}); location.href='index.html?from=gift'};
   track('view');
@@ -100,6 +100,7 @@ if (page==='upsell'){
     <p class="subhead">${u.body}</p>
     <div class="motif">${theme.motifs.map(motif).join('')}</div>
     <section class="block"><h2>${P.pdfs.upsell.title}</h2><ul class="ticks">${u.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></section>
+    <p class="cb-terms" style="text-align:center;color:var(--muted);font-size:.85rem;margin:0 0 18px">One-time payment of ${money(C.flow.upsellPrice)}, no subscription · Secure checkout via ClickBank · ${refundDays()}-day money-back guarantee.</p>
     <p style="text-align:center"><button class="btn ghost" id="no">No thanks, take me to my download</button></p>`;
   buyBar('Yes, add it — '+buyLabel(C.flow.upsellPrice), ()=>checkout('upsell', C.flow.upsellPrice, ()=>location.href='thanks.html?u=1'));
   main.querySelector('#no').onclick = ()=>{track('upsell_decline'); location.href='thanks.html?u=0'};
@@ -115,6 +116,10 @@ if (page==='thanks'){
     <h1 class="headline">Your downloads are ready</h1>
     <p class="subhead">We've also emailed them to you, so you'll always have a copy.</p>
     ${files.map(f=>`<a class="dl" href="${f.file}" download><span><b>${f.title}</b><br><small>${f.pages} page PDF</small></span><span class="btn" style="padding:12px 20px">Download</span></a>`).join('')}
+    <section class="block thanks-help"><h2>Opening your files</h2>
+      <p>Tap <b>Download</b> next to each title. They're PDF files, so they open in any web browser or a free PDF reader (such as Adobe Acrobat Reader) on your phone, tablet or computer, and you can print them.</p>
+      <p>Your credit card statement will show a charge from <b>${(C.clickbank||{}).billingName||'CLKBANK*COM'}</b>.</p>
+      <p>Need help with your download? Email <a href="${supportMail()}" style="color:inherit;text-decoration:underline">${(C.business||{}).supportEmail||''}</a> and we'll sort it out.</p></section>
     <p class="demo-note">Demo: email sending is simulated (${C.integrations.email.provider} not connected yet).</p>`;
   track('downloads_view',{upsell:up});
   track('email_sent',{files:files.map(f=>f.file)});
@@ -146,6 +151,7 @@ function exitPopup(){
       <button class="x" aria-label="Close">×</button>
       <h3>${P.popup.headline}</h3><p style="color:var(--muted)">${P.popup.body}</p>
       <form><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn">Send it to me</button></form>
+      <p class="demo-note">Free. Unsubscribe any time. <a href="${legalUrl('privacy')}" target="_blank" rel="noopener" style="color:inherit">Privacy Policy</a></p>
       <p class="demo-note">Demo: ${C.integrations.email.provider} not connected — the PDF downloads right here.</p></div></div>`);
     document.body.append(m); if (window.decoratePopup) window.decoratePopup(m); // the core frame styles the popup in the product's look
     m.querySelector('.x').onclick=()=>m.remove();
@@ -205,4 +211,30 @@ function scroller(kind){
   addEventListener('scroll', update, {passive:true}); addEventListener('resize', update); requestAnimationFrame(update);
   return wrap;
 }
+/* ---------------- ClickBank requirements + legal footer (every page of every product) ----------------
+   Settings live in data/config.json: business {name, supportEmail, address, refundDays}, site.url, clickbank {vendor, disclaimer, orderSupportUrl, billingName}. */
+function refundDays(){ return (C.business||{}).refundDays || 60; }
+function legalUrl(name){ return ((C.site||{}).url||'') + '/legal/' + name + '.html'; }
+function supportMail(){ return 'mailto:' + ((C.business||{}).supportEmail||'') + '?subject=' + encodeURIComponent(P.name + ' support'); }
+function siteFooter(){
+  if (document.querySelector('.site-foot')) return;
+  const B = C.business||{}, K = C.clickbank||{};
+  document.head.insertAdjacentHTML('beforeend', `<style>
+    .site-foot{position:relative;z-index:3;max-width:720px;margin:48px auto 0;padding:22px 22px 140px;text-align:center;font:400 .78rem/1.6 var(--text,"Nunito",system-ui,sans-serif);color:var(--ink2,var(--muted,#ccc));border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+    .site-foot p{margin:0 0 10px}.site-foot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+    .site-foot .sup{font-size:.86rem}.site-foot .cbd{font-size:.72rem;opacity:.75}.site-foot .links a{margin:0 7px}
+  </style>`);
+  document.body.append(el(`<footer class="site-foot">
+    <p class="sup">For Product Support, please contact the seller <a href="${supportMail()}">HERE</a>.<br>For Order Support, please contact ClickBank <a href="${K.orderSupportUrl||'https://www.clkbank.com'}" target="_blank" rel="noopener">HERE</a>.</p>
+    <p class="cbd">${K.disclaimer||''}</p>
+    <p class="links"><a href="${legalUrl('privacy')}">Privacy Policy</a>·<a href="${legalUrl('terms')}">Terms &amp; Refund Policy</a>·<a href="${supportMail()}">Contact</a></p>
+    <p>© ${new Date().getFullYear()} ${B.name||''}${B.address?' · '+B.address:''}</p>
+  </footer>`));
+}
+function trustBadge(){  // ClickBank Trust Badge: required on pages with a ClickBank order link, and on the thank-you page
+  const v = (C.clickbank||{}).vendor; if (!v || document.getElementById('cbtb')) return;
+  const s = document.createElement('script'); s.id = 'cbtb'; s.src = 'https://cbtb.clickbank.net/?vendor=' + encodeURIComponent(v); document.body.append(s);
+}
+siteFooter();
+if (['sales','upsell','thanks'].includes(page)) trustBadge();
 })();
