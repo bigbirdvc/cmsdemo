@@ -98,11 +98,16 @@ if (page==='upsell'){
     <p class="eyebrow">Your order is confirmed — one optional add-on</p>
     <h1 class="headline">${u.headline}</h1>
     <p class="subhead">${u.body}</p>
+    <p style="text-align:center;margin:4px 0 6px"><button class="btn yes">Yes, add it — ${buyLabel(C.flow.upsellPrice)}</button></p>
+    <p class="cb-terms" style="text-align:center;color:var(--muted);font-size:.8rem;margin:0 0 10px">One-time payment of ${money(C.flow.upsellPrice)}, no subscription · Secure checkout via ClickBank · ${refundDays()}-day money-back guarantee.</p>
     <div class="motif">${theme.motifs.map(motif).join('')}</div>
     <section class="block"><h2>${P.pdfs.upsell.title}</h2><ul class="ticks">${u.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></section>
+    <p style="text-align:center;margin:8px 0 10px"><button class="btn yes" id="yes">Yes, add it — ${buyLabel(C.flow.upsellPrice)}</button></p>
     <p class="cb-terms" style="text-align:center;color:var(--muted);font-size:.85rem;margin:0 0 18px">One-time payment of ${money(C.flow.upsellPrice)}, no subscription · Secure checkout via ClickBank · ${refundDays()}-day money-back guarantee.</p>
-    <p style="text-align:center"><button class="btn ghost" id="no">No thanks, take me to my download</button></p>`;
-  buyBar('Yes, add it — '+buyLabel(C.flow.upsellPrice), ()=>checkout('upsell', C.flow.upsellPrice, ()=>location.href='thanks.html?u=1'));
+    <p style="text-align:center"><button class="btn ghost" id="no">No thanks, take me to my download</button></p>
+    <p class="disclaimer">${P.disclaimer||'Results vary.'}</p>`;
+  // the order button sits in the page, right above the payment and refund line (a fixed bar would cover the offer)
+  main.querySelectorAll('.yes').forEach(b=>b.onclick = ()=>checkout('upsell', C.flow.upsellPrice, ()=>location.href='thanks.html?u=1'));
   main.querySelector('#no').onclick = ()=>{track('upsell_decline'); location.href='thanks.html?u=0'};
   track('view');
 }
@@ -120,6 +125,7 @@ if (page==='thanks'){
       <p>Tap <b>Download</b> next to each title. They're PDF files, so they open in any web browser or a free PDF reader (such as Adobe Acrobat Reader) on your phone, tablet or computer, and you can print them.</p>
       <p>Your credit card statement will show a charge from <b>${(C.clickbank||{}).billingName||'CLKBANK*COM'}</b>.</p>
       <p>Need help with your download? Email <a href="${supportMail()}" style="color:inherit;text-decoration:underline">${(C.business||{}).supportEmail||''}</a> and we'll sort it out.</p></section>
+    <p class="disclaimer">${P.disclaimer||'Results vary.'}</p>
     <p class="demo-note">Demo: email sending is simulated (${C.integrations.email.provider} not connected yet).</p>`;
   track('downloads_view',{upsell:up});
   track('email_sent',{files:files.map(f=>f.file)});
@@ -157,7 +163,7 @@ function exitPopup(){
     m.querySelector('.x').onclick=()=>m.remove();
     m.querySelector('form').onsubmit=(ev)=>{ev.preventDefault(); track('email_signup');
       m.querySelector('.card').innerHTML=`<h3>Sent!</h3><p style="color:var(--muted)">It's on its way to your inbox. Grab it now too:</p>
-      <a class="dl" href="${P.pdfs.free.file}" download><span><b>${P.pdfs.free.title}</b><br><small>Free · 1 page PDF</small></span></a>
+      <a class="dl" href="${P.pdfs.free.file}" download><span><b>${P.pdfs.free.title}</b><br><small>Free · ${P.pdfs.free.pages||1}-page PDF</small></span></a>
       <button class="btn ghost" onclick="this.closest('.modal').remove()">Back to the page</button>`};
   };
   document.addEventListener('mouseout', e=>{ if(!e.relatedTarget && e.clientY<=0) show(); });

@@ -7,9 +7,9 @@
 <meta name="x-template" content="core">
 <meta name="description" content="Why one bad day derails most people — and the simple way to stop the spiral.">
 <link rel="canonical" href="https://bigbirdvc.github.io/cmsdemo/products/weight-loss-mindset/">
-<meta property="og:type" content="product"><meta property="og:title" content="Weight Loss Mindset: It Was Never About Willpower. Here's the One-Page Mindset Reset."><meta property="og:description" content="Why one bad day derails most people — and the simple way to stop the spiral.">
+<meta property="og:type" content="product"><meta property="og:title" content="Weight Loss Mindset | It Was Never About Willpower. Here's the One-Page Mindset Reset."><meta property="og:description" content="Why one bad day derails most people — and the simple way to stop the spiral.">
 <meta property="og:url" content="https://bigbirdvc.github.io/cmsdemo/products/weight-loss-mindset/"><meta property="og:image" content="https://bigbirdvc.github.io/cmsdemo/products/weight-loss-mindset/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Weight Loss Mindset: It Was Never About Willpower. Here's the One-Page Mindset Reset."><meta name="twitter:description" content="Why one bad day derails most people — and the simple way to stop the spiral."><meta name="twitter:image" content="https://bigbirdvc.github.io/cmsdemo/products/weight-loss-mindset/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Weight Loss Mindset | It Was Never About Willpower. Here's the One-Page Mindset Reset."><meta name="twitter:description" content="Why one bad day derails most people — and the simple way to stop the spiral."><meta name="twitter:image" content="https://bigbirdvc.github.io/cmsdemo/products/weight-loss-mindset/share.png">
 
 <!--
   CORE SALES-PAGE FRAME. Every product looks "made by the same hand"; per product only these change (products.json → theme.page):
@@ -75,7 +75,7 @@ h1,h2,h3{font-family:var(--fh);font-weight:400;line-height:1.1;text-wrap:balance
 /* letter layout: 1/5 · 3/5 · 1/5 */
 .letter{width:60vw;margin:0 auto;position:relative;z-index:3}
 @media (max-width:760px){.letter{width:auto;margin:0 6vw}} /* phones: no right object, copy uses the full width */
-.divider{height:70px;position:relative;margin:0 -10vw;pointer-events:none}.divider canvas{width:100%;height:100%;display:block}
+.divider{height:70px;position:relative;margin:0;pointer-events:none}@media (min-width:900px){.divider{margin:0 -10vw}}html,body{overflow-x:clip}.divider canvas{width:100%;height:100%;display:block}
 body.has-divider .page{border-bottom:0}
 .page{padding:clamp(56px,9vh,110px) 0;border-bottom:1px dashed rgba(var(--glow),.18)}
 .kicker{font:800 .9375rem/1.3 var(--fb);color:var(--acc);margin:0 0 12px}
@@ -410,6 +410,8 @@ let secs=GIFT?[]:Array.isArray(c.sections)&&c.sections.length?c.sections.filter(
   [{type:'prose',dropcap:true,paras:c.body||[]},{type:'list',kicker:'What you get',heading:P.pdfs.main.title,items:c.bullets||[]}];
 /* the 'price' section is not shown on its own: its items and its heading (the reason the price feels small) join the buy section */
 const priceSec=secs.find(s=>s.type==='price'); secs=secs.filter(s=>s.type!=='price');
+/* reviews: real ones only. With none yet, the section is hidden on live pages; add ?preview to see the empty slots */
+if(!(S.reviews&&S.reviews.length)&&!new URLSearchParams(location.search).has('preview')) secs=secs.filter(s=>s.type!=='reviews');
 if(priceSec){$('ctaItems').innerHTML=li(priceSec.items);
   if(S.showPriceLine!==false&&priceSec.heading){$('ctaPrice').hidden=false;$('ctaPrice').textContent=priceSec.heading}}
 if(!GIFT&&S.faq&&S.faq.enabled&&S.faq.items&&S.faq.items.length) secs=secs.concat([{type:'faq',kicker:'Questions',heading:S.faq.heading||'A few things people ask.',items:S.faq.items}]);

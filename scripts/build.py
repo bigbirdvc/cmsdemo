@@ -60,7 +60,7 @@ def share_image(p, out):
 
 def seo_tags(p):
     v = next(iter(p["variants"].values())); desc = (v.get("subhead") or v["headline"]).replace('"', "&quot;")
-    url = f'{SITE}/products/{p["slug"]}/'; title = f'{p["name"]}: {v["headline"]}'.replace('"', "&quot;")
+    url = f'{SITE}/products/{p["slug"]}/'; title = f'{p["name"]} | {v["headline"]}'.replace('"', "&quot;")
     return (f'<meta name="description" content="{desc}">\n<link rel="canonical" href="{url}">\n'
             f'<meta property="og:type" content="product"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">\n'
             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{url}share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
@@ -116,7 +116,13 @@ fjs = (ROOT/"design/frame.js").read_text()
 for p in products + [SAMPLE]:
     if p.get("template") == "core":
         src = (ROOT/"products"/p["slug"]/"index.html").read_text()
-        src = src.replace('<script src="../../design/frame.js"></script>', f'<script>window.VIDEO_BASE="../products/{p["slug"]}/";</script><script>\n'+fjs+"\n</script>", 1)
+        src = src.replace('<script src="../../design/frame.js"></script>', '<script>\n'+fjs+"\n</script>", 1)
+        # links (upsell, thank-you, PDFs, video) resolve from the live product folder, so the file works anywhere
+        # the base tag sends file links (upsell, PDFs) to the live site; this keeps "#" links scrolling in the page
+        keep_hash = ('<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href^="#"]\');'
+                     'if(!a)return;var id=a.getAttribute("href").slice(1),t=id?document.getElementById(id):null;'
+                     'e.preventDefault();if(t){t.scrollIntoView({behavior:"smooth"})}},true)</script>')
+        src = src.replace("<head>", f'<head><base href="{SITE}/products/{p["slug"]}/">{keep_hash}', 1)
         (ROOT/"standalone"/(p["slug"]+".html")).write_text(src)
 # legal pages shared by every product: legal/privacy.html and legal/terms.html, filled from config.business / config.clickbank
 LEGAL = """<!DOCTYPE html>

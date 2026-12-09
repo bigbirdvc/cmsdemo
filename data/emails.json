@@ -12,7 +12,7 @@
     "id": "mm-f2",
     "day": 1,
     "subject": "The \"but\" that follows every wish",
-    "body": "Hi {{first_name}},\n\nTry this. Say your wish out loud, and listen to what comes next.\n\n\"I'd love an extra $300 a month… but I've never been good with money.\"\n\"I'd love someone kind… but all the good ones are taken.\"\n\nThat \"but\" is your old story. Almost nobody chooses it; we pick it up as children, the way we pick up an accent. And it quietly pulls against every wish we make.\n\nThe good news: an accent can change. So can a story.\n\nWhat's your \"but\"? Hit reply and tell me. I read every reply.\n\nThe DAWN Method team"
+    "body": "Hi {{first_name}},\n\nTry this. Say your wish out loud, and listen to what comes next.\n\n\"I'd love an extra $300 a month… but I've never been good with money.\"\n\"I'd love someone kind… but all the good ones are taken.\"\n\nThat \"but\" is your old story. Almost nobody chooses it; we pick it up as children, the way we pick up an accent. And it quietly pulls against every wish we make.\n\nThe good news: an accent can change. So can a story.\n\nWhat's your \"but\"? Hit reply and tell us. We read every reply.\n\nThe DAWN Method team"
    },
    {
     "id": "mm-f3",
@@ -24,13 +24,13 @@
     "id": "mm-f4",
     "day": 5,
     "subject": "\"But isn't this just wishful thinking?\"",
-    "body": "Hi {{first_name}},\n\nFair question. Here's the honest answer.\n\nPsychologists have found that daydreaming about a happy outcome on its own can leave people relaxed rather than ready. What helps is pairing the dream with a plan for what usually gets in the way.\n\nThat's why DAWN isn't only feeling. The W is a small daily step plus a one-sentence if-then plan for the moments doubt hits, one of the best-tested tools in goal research.\n\nSo it's not wishful thinking. It's wishing, plus walking. Nobody can promise you a result, but you'll start each day clearer and calmer.\n\n{{sales_link}}\n\nThe DAWN Method team"
+    "body": "Hi {{first_name}},\n\nFair question. Here's the honest answer.\n\nPsychologists have found that daydreaming about a happy outcome on its own can leave people relaxed rather than ready. What helps is pairing the dream with a plan for what usually gets in the way.\n\nThat's why DAWN isn't only feeling. The W is a small daily step plus a one-sentence if-then plan for the moments doubt hits, one of the best-tested tools in goal research.\n\nSo it's not wishful thinking. It's wishing, plus walking. Nobody can promise you a result. What you get is a clear, five-minute way to start each day.\n\n{{sales_link}}\n\nThe DAWN Method team"
    },
    {
     "id": "mm-f5",
     "day": 7,
     "subject": "Last note about DAWN",
-    "body": "Hi {{first_name}},\n\nThis is my last email about it, promise.\n\nIf you liked the thank-you letter, The DAWN Method is the next step: the whole Law of Attraction in one simple shape, and a five-minute morning you can start tomorrow.\n\nIt's {{front_price}} and comes with a 60-day money-back guarantee, so if it isn't for you, you've lost nothing.\n\n{{sales_link}}\n\nEither way, keep writing those letters.\n\nThe DAWN Method team"
+    "body": "Hi {{first_name}},\n\nThis is our last email about it.\n\nIf you liked the thank-you letter, The DAWN Method is the next step: the whole Law of Attraction in one simple shape, and a five-minute morning you can start tomorrow.\n\nIt's {{front_price}} and comes with a 60-day money-back guarantee, so if it isn't for you, you've lost nothing.\n\n{{sales_link}}\n\nEither way, keep writing those letters.\n\nThe DAWN Method team"
    }
   ],
   "buyer": [
@@ -38,13 +38,13 @@
     "id": "mm-b1",
     "day": 0,
     "subject": "Your DAWN Method is here (download inside)",
-    "body": "Hi {{first_name}},\n\nThank you! Here's your book: {{download_link}}\n\nTo get the most from it:\n1. Read it in one sitting. It takes about 30 minutes.\n2. Tonight, write four things: your wish sentence, your heaviest \"but\", its new line, and one if-then.\n3. Print the DAWN card from Chapter 10 and put it by the kettle.\n4. Tomorrow morning, do your first DAWN. Five minutes.\n\nResults vary, and the practice is yours to shape. Enjoy it.\n\nThe DAWN Method team"
+    "body": "Hi {{first_name}},\n\nThank you! Here's your book: {{download_link}}\n\nTo get the most from it:\n1. Read it in one sitting. It takes about 30 minutes.\n2. Tonight, write four things: your wish sentence, your heaviest \"but\", its new line, and one if-then.\n3. Print the DAWN card from Chapter 10 and put it by the coffee maker.\n4. Tomorrow morning, do your first DAWN. Five minutes.\n\nResults vary, and the practice is yours to shape. Enjoy it.\n\nThe DAWN Method team"
    },
    {
     "id": "mm-b2",
     "day": 1,
     "subject": "How was your first DAWN?",
-    "body": "Hi {{first_name}},\n\nThree small tips that make the biggest difference:\n\n· See your scene through your own eyes, not like a film of yourself. Add one sense at a time.\n· If the wish feels heavy, don't force joy. Climb one rung: find a thought that feels just a little better.\n· Make your step tiny. Two to fifteen minutes. Done beats perfect.\n\nHit reply and tell me how your first morning went. I'd love to know.\n\nThe DAWN Method team"
+    "body": "Hi {{first_name}},\n\nThree small tips that make the biggest difference:\n\n· See your scene through your own eyes, not like a film of yourself. Add one sense at a time.\n· If the wish feels heavy, don't force joy. Climb one rung: find a thought that feels just a little better.\n· Make your step tiny. Two to fifteen minutes. Done beats perfect.\n\nHit reply and tell us how your first morning went. We'd love to know.\n\nThe DAWN Method team"
    },
    {
     "id": "mm-b3",
@@ -56,13 +56,14 @@
     "id": "mm-b4",
     "day": 6,
     "subject": "Want a page for every morning?",
-    "body": "Hi {{first_name}},\n\nA notebook and the DAWN card are all you truly need. But some people love having a page ready every morning, so I made one.\n\n30 Dawns: The Law of Attraction Workbook is a printable page for each of the next 30 mornings, each with its own prompt, plus set-up worksheets (your wish, your old and new story, a dream-life list of 50, scripts and if-then plans), weekly reviews and three fun Bonus Rituals.\n\nIt's {{upsell_price}}: {{upsell_link}}\n\nThat's the only time I'll mention it.\n\nThe DAWN Method team"
+    "body": "Hi {{first_name}},\n\nA notebook and the DAWN card are all you truly need. But some people love having a page ready every morning, so we made one.\n\n30 Dawns: The Law of Attraction Workbook is a printable page for each of the next 30 mornings, each with its own prompt, plus set-up worksheets (your wish, your old and new story, a dream-life list of 50, scripts and if-then plans), weekly reviews and three fun Bonus Rituals.\n\nIt's {{upsell_price}}: {{upsell_link}}\n\nThat's the only time we'll mention it.\n\nThe DAWN Method team",
+    "skipIf": "bought-upsell"
    },
    {
     "id": "mm-b5",
     "day": 14,
     "subject": "Quick question (one-line reply is perfect)",
-    "body": "Hi {{first_name}},\n\nTwo weeks in. What's one piece of evidence you've noticed, however small?\n\nA conversation, an idea, a coincidence, a feeling that's shifted. Just hit reply with one line. I read every one, and they help me make DAWN better.\n\nThank you for being here.\n\nThe DAWN Method team"
+    "body": "Hi {{first_name}},\n\nTwo weeks in. What's one piece of evidence you've noticed, however small?\n\nA conversation, an idea, a coincidence, a feeling that's shifted. Just hit reply with one line. We read every one, and they help us make DAWN better.\n\nThank you for being here.\n\nThe DAWN Method team"
    }
   ]
  },

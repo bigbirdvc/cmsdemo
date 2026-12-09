@@ -19,7 +19,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:64px;backgrou
 .frame::before,.frame::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--accent2);border-radius:50%;background:var(--bg)}
 .frame::before{top:-14px;left:50%;transform:translateX(-50%)}
 .frame::after{bottom:-14px;left:50%;transform:translateX(-50%)}
-.brandbar{position:fixed;top:calc(var(--frame) + 10px);left:0;right:0;text-align:center;z-index:51;font:600 11px/1 var(--text);letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.brandbar{position:fixed;top:calc(var(--frame) + 10px);left:0;right:0;text-align:center;z-index:51;padding:9px 0;background:color-mix(in srgb,var(--bg,#1a1240) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:600 11px/1 var(--text);letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
 main{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:110px 28px 180px}
 /* 2. HEADLINE */
 .eyebrow{text-align:center;color:var(--accent2);font-size:.85rem;letter-spacing:.06em;margin:0 0 14px}
@@ -56,3 +56,8 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:13px;width:18px;heig
 .dl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border:1px solid var(--accent);border-radius:12px;margin:12px 0;text-decoration:none;color:var(--ink)}
 .dl b{color:var(--accent2)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* buy bar: one-line label on every screen; pages with a fixed bar keep their last lines clear of it */
+.buybar .btn{white-space:nowrap;font-size:clamp(.82rem,3.6vw,1rem);padding-left:clamp(16px,4vw,28px);padding-right:clamp(16px,4vw,28px)}
+body[data-page=upsell] main,body[data-page=thanks] main{padding-bottom:120px}
+html,body{overflow-x:clip}

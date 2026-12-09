@@ -7,7 +7,7 @@
 
 # The New Law of Attraction Method That Takes Five Minutes a Morning
 
-*Decide. Assume. Walk. Notice. Four steps that every Law of Attraction teacher agrees on, in one short book.*
+*A century of Law of Attraction teaching in one short book, and four simple steps you can do before breakfast.*
 
 Look, I'll be straight with you. The Law of Attraction works best when it's simple, and most of what's out there isn't. Scripting, 369, moon rituals, fifty different methods, and still no clear idea what to do tomorrow morning.
 
@@ -18,7 +18,7 @@ Decide what you want. Assume it's already yours. Walk toward it with one small s
 - Why your old story says "but" every time you make a wish, and how to rewrite it in one sitting
 - The two-minute scene that lets you feel it as done, and the best time of day to replay it
 - The one-sentence if-then plan for the moment doubt hits, from one of the best-tested tools in goal psychology
-- A printable DAWN card for the kettle, plus three worked examples: money, love and work
+- A printable DAWN card for your fridge door, plus three worked examples: money, love and work
 
 **Close:** It's $2.97. Less than the coffee you'll drink while you do it.
 
@@ -203,7 +203,7 @@ The result is a book you can read in about thirty minutes, and a routine you can
  "dropcap": true,
  "paras": [
   "Most people drawn to the Law of Attraction have met the idea many times, in books, films and countless videos. What's usually missing is a clear routine for practicing it.",
-  "The DAWN Method is that routine: a 32-page guide in eleven short chapters, with a printable card for your morning.",
+  "The DAWN Method is that routine: eleven short chapters, with a printable card for your morning.",
   "It is a personal development practice. It doesn't promise outcomes, and results depend on what you do with it.",
   "Here's why most intentions fade."
  ]
@@ -252,47 +252,47 @@ The result is a book you can read in about thirty minutes, and a routine you can
 {
  "items": [
   {
-   "title": "1 · How It Works",
+   "title": "How It Works",
    "text": "Origins of the idea, two ways to interpret it, and what research adds."
   },
   {
-   "title": "2 · What You Want",
+   "title": "What You Want",
    "text": "Choosing one specific wish and testing whether it's genuinely yours."
   },
   {
-   "title": "3 · Your Old Story",
+   "title": "Your Old Story",
    "text": "Identifying inherited beliefs with three simple questions."
   },
   {
-   "title": "4 · Lack or Plenty",
+   "title": "Lack or Plenty",
    "text": "Using feelings as a guide, and moving to a better one gradually."
   },
   {
-   "title": "5 · Your New Story",
+   "title": "Your New Story",
    "text": "Belief rewrites, a two-minute scene, scripting and affirmations."
   },
   {
-   "title": "6 · One Step a Day",
+   "title": "One Step a Day",
    "text": "Small daily actions, and acting as if."
   },
   {
-   "title": "7 · When Doubt Hits",
+   "title": "When Doubt Hits",
    "text": "If-then plans, based on one of the best-tested tools in goal research."
   },
   {
-   "title": "8 · Already Here",
+   "title": "Already Here",
    "text": "Gratitude, the Good Things Page and an evidence log."
   },
   {
-   "title": "9 · Let Go",
+   "title": "Let Go",
    "text": "Detaching from timing without giving up."
   },
   {
-   "title": "10 · Your DAWN Morning",
+   "title": "Your DAWN Morning",
    "text": "The five-minute routine and a printable card."
   },
   {
-   "title": "11 · Worked Examples",
+   "title": "Worked Examples",
    "text": "Money, love and work, step by step."
   }
  ]
