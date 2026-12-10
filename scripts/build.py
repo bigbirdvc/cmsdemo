@@ -53,7 +53,8 @@ def share_image(p, out):
     for line in tl: d.text((W/2, y), line, font=bf, fill=acc, anchor="ma"); y += 104*scale
     y += 20
     for line in hls: d.text((W/2, y), line, font=sf, fill=ink, anchor="ma"); y += 82*scale
-    price = "Download Now: $" + format(config["flow"]["frontPrice"], ".2f")
+    fp = float((p.get("prices") or {}).get("front") or config["flow"]["frontPrice"])
+    price = "Download Now: $" + (str(int(fp)) if fp == int(fp) else format(fp, ".2f"))
     d.rounded_rectangle([W/2-200, H-110, W/2+200, H-50], radius=30, fill=acc)
     d.text((W/2, H-80), price, font=sans, fill=hexrgb(col.get("btnInk", "#000000")), anchor="mm")
     img.save(out, optimize=True)

@@ -84,8 +84,10 @@ const {products, config, stats, emails} = DATA;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let ov = store.get('cms_overrides',{}); ov.products=ov.products||{};
 let state = {view:'overview', product:null, tab:'stats', range:30, seg:'free', edit:null, draft:null};
-const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString(), money=n=>'$'+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), pct=n=>(n*100).toFixed(1)+'%';
+const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString(), money=n=>'$'+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), price=n=>'$'+(n%1===0?String(n):n.toFixed(2)), pct=n=>(n*100).toFixed(1)+'%';
 const flow=()=>({...config.flow,...(ov.flow||{})});
+// a product's own prices (CMS override, then products.json `prices`) beat the shared defaults
+const pprice=p=>{const o=(ov.products||{})[p.slug]?.prices||{}, d=p.prices||{}, f=flow(); return {front:+(o.front||d.front||f.frontPrice), upsell:+(o.upsell||d.upsell||f.upsellPrice)}};
 const P=s=>products.find(p=>p.slug===s);
 const theme=p=>({palette:{...p.theme.palette,...(ov.products[p.slug]?.palette||{})},scroller:ov.products[p.slug]?.scroller||p.theme.scroller,motifs:ov.products[p.slug]?.motifs||p.theme.motifs});
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
@@ -93,7 +95,7 @@ function save(){store.set('cms_overrides',ov);toast('Saved — product pages pic
 
 /* ---------- stats maths ---------- */
 function agg(slug, range, variant){
-  const days=stats.products[slug].days.slice(-range), fp=stats.prices.front, up=stats.prices.upsell;
+  const days=stats.products[slug].days.slice(-range), pp=stats.products[slug].prices||stats.prices, fp=pp.front, up=pp.upsell;
   const tot={visits:0,sales:0,upsells:0,popup_views:0,email_signups:0}, src={}, vars={}, series=[];
   for(const d of days){let dv=0,dr=0;
     for(const [v,rows] of Object.entries(d.variants)){ if(variant&&v!==variant) continue;
@@ -163,7 +165,7 @@ function pStats(p,t){const a=agg(p.slug,state.range), e=stats.products[p.slug].e
   ${flowCard(p)}
   <div class="card"><h3>Email (${config.integrations.email.provider} · demo)</h3><div class="kpis" style="margin:0">
    ${[['List size',fmt(e.list_size)],['Open rate',pct(e.open_rate)],['Click rate',pct(e.click_rate)],['Unsubscribe',pct(e.unsub_rate)],['Popup → signup',pct(a.tot.email_signups/a.tot.popup_views)]].map(([x,y])=>`<div class="kpi"><small>${x}</small><b>${y}</b></div>`).join('')}</div></div>`}
-function flowCard(p){const F=stats.products[p.slug].flows; if(!F) return ''; const fp=stats.prices.front, up=stats.prices.upsell;
+function flowCard(p){const F=stats.products[p.slug].flows; if(!F) return ''; const pp=stats.products[p.slug].prices||stats.prices, fp=pp.front, up=pp.upsell;
   const rows=Object.entries(F).map(([k,o])=>{const sales=o.sales_now+o.sales_email, rev=sales*fp+o.upsells*up; return {k,o,sales,rev,epc:rev/o.visits}}), best=rows.slice().sort((a,b)=>b.epc-a.epc)[0];
   return `<div class="card"><h3>Flow test — sales page first vs free gift first</h3><table><tr><th>Flow</th><th>Visitors</th><th>Opt-in rate</th><th>Sales (on the page)</th><th>Sales (later, by email)</th><th>Revenue</th><th>EPC</th></tr>
   ${rows.map(r=>`<tr><td>${r.k==='gift-first'?'Free gift first':'Sales page first'}${r===best?' <span class="pill">leader</span>':''}</td><td>${fmt(r.o.visits)}</td><td>${pct(r.o.optins/r.o.visits)}</td><td>${fmt(r.o.sales_now)}</td><td>${fmt(r.o.sales_email)}</td><td>${money(r.rev)}</td><td>${money(r.epc)}</td></tr>`).join('')}</table>
@@ -260,7 +262,7 @@ function pEmails(p){
   const audience=state.seg==='free'?Math.round(es.list_size*.7):Math.round(es.list_size*.3);
   let prev=null;
   return `<div class="seg">${['free','buyer'].map(s=>`<button class="${state.seg===s?'on':''}" onclick="state.seg='${s}';state.edit=null;render()">${segName[s]}</button>`).join('')}</div>
-  <p class="muted" style="margin-top:0">${state.seg==='free'?'Starts when someone joins through the exit popup. Goal: deliver the free page, build trust, then offer the '+money(flow().frontPrice)+' guide. Leaves this sequence when they buy.':'Starts at purchase. Goal: deliver the PDF, get them using it, offer the '+money(flow().upsellPrice)+' add-on once, ask for feedback.'} · ${fmt(audience)} subscribers in this segment (demo).</p>
+  <p class="muted" style="margin-top:0">${state.seg==='free'?'Starts when someone joins through the exit popup. Goal: deliver the free page, build trust, then offer the '+price(pprice(p).front)+' guide. Leaves this sequence when they buy.':'Starts at purchase. Goal: deliver the PDF, get them using it, offer the '+price(pprice(p).upsell)+' add-on once, ask for feedback.'} · ${fmt(audience)} subscribers in this segment (demo).</p>
   ${list.map((e,i)=>{const st=emailStats(e.id), sent=sentLog().filter(x=>x.id===e.id).at(-1);
     const gap=prev===null?'':`<div class="gap">↓ ${e.day-prev} day${e.day-prev===1?'':'s'} later</div>`; prev=e.day;
     return gap+`<div class="em"><div class="day">DAY<b>${e.day}</b></div><div><b>${esc(e.subject)}</b><div class="meta">Email ${i+1} · open ${pct(st.open)} · click ${pct(st.click)}${e.custom?' · added by you':''}</div>${sent?`<div class="sent">✓ Sent now to ${fmt(sent.n)} at ${new Date(sent.t).toLocaleString()}${sent.demo?' (demo)':''}</div>`:''}</div>
@@ -311,23 +313,27 @@ function pDesign(p,t){
   <div class="card"><h3>Motifs</h3><div class="sw">${DATA.design.motifs.map(m=>`<label><input type="checkbox" style="width:18px;height:18px" data-motif="${m}" ${t.motifs.includes(m)?'checked':''}>${m}</label>`).join('')}</div></div>
   <button class="btn" id="savedesign">Save design</button> <button class="btn sec" id="resetdesign">Reset to default</button>
   </div><div><iframe id="prev" src="products/${p.slug}/index.html"></iframe></div></div>`}
-function pFlow(p){const f=flow(), ft=ov.products[p.slug]?.flowType||f.type;
+function pFlow(p){const f=flow(), pp=pprice(p), ft=ov.products[p.slug]?.flowType||f.type;
   const step=(b,m)=>`<div class="step"><b>${b}</b><span class="muted">${m}</span></div>`, ar='<span class="arrow">→</span>';
-  const sales=[step('Sales page','Buy bar, bottom centre'),step('Exit popup','Free 1-page PDF for an email'),step('Checkout',config.integrations.payments.provider+' (demo)'),step('Upsell',money(f.upsellPrice)+' 2-page add-on'),step('Downloads','PDFs + buyer emails')].join(ar);
-  const gift=[step('Opt-in page','Free 1-page PDF for an email'),step('Thank-you + offer','Free download + '+money(f.frontPrice)+' guide'),step('Checkout',config.integrations.payments.provider+' (demo)'),step('Upsell',money(f.upsellPrice)+' 2-page add-on'),step('Downloads','PDFs + buyer emails')].join(ar);
+  const sales=[step('Sales page','Buy bar, bottom centre'),step('Exit popup','Free 1-page PDF for an email'),step('Checkout',config.integrations.payments.provider+' (demo)'),step('Upsell',price(pp.upsell)+' add-on'),step('Downloads','PDFs + buyer emails')].join(ar);
+  const gift=[step('Opt-in page','Free 1-page PDF for an email'),step('Thank-you + offer','Free download + '+price(pp.front)+' guide'),step('Checkout',config.integrations.payments.provider+' (demo)'),step('Upsell',price(pp.upsell)+' add-on'),step('Downloads','PDFs + buyer emails')].join(ar);
   return `<div class="card"><h3>Flow type for ${p.name}</h3>
    ${Object.entries(config.flow.types).map(([k,d])=>`<label class="cw"><input type="radio" name="ft" value="${k}" ${ft===k?'checked':''} onchange="setFlowType('${p.slug}',this.value)"><span><b>${{'sales-first':'Sales page first','gift-first':'Free gift first','split':'Split test 50/50'}[k]}</b><br><span class="muted">${d}</span></span></label>`).join('')}
    <p class="muted" style="margin-bottom:0">Ads link to <code>products/${p.slug}/</code> — the page sends each visitor down the right flow. Free-gift signups get the free email sequence; buyers get the buyer sequence.</p></div>
   <div class="card"><h3>Sales page first</h3><div class="flow">${sales}</div><p style="margin:12px 0 0"><a class="lnk" target="_blank" href="products/${p.slug}/index.html?flow=sales-first">Try this flow ↗</a></p></div>
   <div class="card"><h3>Free gift first</h3><div class="flow">${gift}</div><p style="margin:12px 0 0"><a class="lnk" target="_blank" href="products/${p.slug}/index.html?flow=gift-first">Try this flow ↗</a></p></div>
-  <div class="card"><h3>Prices & button (all products)</h3><p><label>Front-end price $ <input type="number" step="0.01" id="fp" value="${f.frontPrice}"></label></p>
+  <div class="card"><h3>Prices for ${p.name}</h3><p class="muted" style="margin-top:0">Leave blank to use the default prices below.</p>
+   <p><label>Front-end price $ <input type="number" step="0.01" id="pfp" value="${(ov.products?.[p.slug]?.prices||p.prices||{}).front??''}"></label></p>
+   <p><label>Upsell price $ <input type="number" step="0.01" id="pup" value="${(ov.products?.[p.slug]?.prices||p.prices||{}).upsell??''}"></label></p>
+   <button class="btn" id="savepprice">Save product prices</button></div>
+  <div class="card"><h3>Default prices & button (all products)</h3><p><label>Front-end price $ <input type="number" step="0.01" id="fp" value="${f.frontPrice}"></label></p>
    <p><label>Upsell price $ <input type="number" step="0.01" id="upp" value="${f.upsellPrice}"></label></p>
    <p><label>Buy button text <input type="text" id="bl" value="${f.buyLabel}" size="26"></label> <span class="muted">— <code>\${price}</code> is replaced with the price</span></p>
    <button class="btn" id="saveflow">Save prices</button></div>`}
 function setFlowType(slug,v){(ov.products[slug]=ov.products[slug]||{}).flowType=v; save()}
 function pFiles(p){const gh=`https://github.com/bigbirdvc/cmsdemo/blob/main/products/${p.slug}/`;
   return `<div class="card"><h3>Product PDFs</h3><table><tr><th>File</th><th>Role</th><th>Pages</th><th></th></tr>
-  ${Object.entries(p.pdfs).map(([k,f])=>`<tr><td>${f.title}</td><td>${{free:'Free lead magnet',main:'Front-end '+money(flow().frontPrice),upsell:'Upsell '+money(flow().upsellPrice)}[k]}</td><td>${f.pages}</td><td><a class="lnk" href="products/${p.slug}/${f.file}" download>Download</a></td></tr>`).join('')}</table></div>
+  ${Object.entries(p.pdfs).map(([k,f])=>`<tr><td>${f.title}</td><td>${{free:'Free lead magnet',main:'Front-end '+price(pprice(p).front),upsell:'Upsell '+price(pprice(p).upsell)}[k]}</td><td>${f.pages}</td><td><a class="lnk" href="products/${p.slug}/${f.file}" download>Download</a></td></tr>`).join('')}</table></div>
   <div class="card"><h3>Source files (GitHub)</h3><p><a class="lnk" target="_blank" href="${gh}research.md">research.md</a> · <a class="lnk" target="_blank" href="${gh}copy.md">copy.md</a> · <a class="lnk" target="_blank" href="https://github.com/bigbirdvc/cmsdemo/blob/main/data/products.json">products.json</a></p>
   <p class="muted" style="margin:0">Videos: host on YouTube, Vimeo or Bunny and add the link to products.json. Don't commit video files to the repo.</p></div>`}
 function coreDesign(){return `<header><h2>Core design frame</h2></header><p class="muted">Every product page is built on these rules (<code>design/frame.css</code> + <code>design/frame.js</code>). Products only change colours, motifs and scroller.</p>
@@ -385,6 +391,8 @@ function bind(){
     sd.onclick=()=>{collect();save();$('#prev').contentWindow.location.reload()};
     $('#resetdesign').onclick=()=>{const o=ov.products[state.product]||{};delete o.palette;delete o.scroller;delete o.motifs;save();render()};
   }
+  const spp=$('#savepprice'); if(spp) spp.onclick=()=>{const o=ov.products[state.product]=ov.products[state.product]||{}, fv=+$('#pfp').value, uv=+$('#pup').value;
+    if(fv||uv) o.prices={...(fv?{front:fv}:{}),...(uv?{upsell:uv}:{})}; else delete o.prices; save();render()};
   const sf=$('#saveflow'); if(sf) sf.onclick=()=>{ov.flow={...(ov.flow||{}),frontPrice:+$('#fp').value,upsellPrice:+$('#upp').value,buyLabel:$('#bl').value};save()};
 }
 function open(slug){state.revDraft=null;state.faqDraft=null;state.secEdit=null;state.secDraft=null;state.view='product';state.product=slug;state.tab='stats';render()}

@@ -46,7 +46,8 @@ def main():
             rr = seeded(p["slug"], f); v = rr.randint(9000, 11000)
             s1 = int(v * cr * rr.uniform(.9, 1.1)); s2 = int(v * optin * later * 10 * rr.uniform(.9, 1.1))
             flows[f] = {"visits": v, "optins": int(v * optin * rr.uniform(.9, 1.1)), "sales_now": s1, "sales_email": s2, "upsells": int((s1 + s2) * .27)}
-        out["products"][p["slug"]] = {"days": days, "email": email, "flows": flows}
+        pr = p.get("prices") or {}
+        out["products"][p["slug"]] = {"days": days, "email": email, "flows": flows, "prices": {"front": pr.get("front", fp), "upsell": pr.get("upsell", up)}}
     (ROOT/"data/stats.json").write_text(json.dumps(out))
     print("stats pulled (demo) ->", out["pulled_at"])
 

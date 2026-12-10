@@ -33,7 +33,7 @@ Repo: `bigbirdvc/cmsdemo`. This repo is the single source of truth. Chats don't 
 
 ## Core design rules (never break per product)
 1. Frame border around the whole viewport. 2. Headline centered top, serif, clamp(2.2rem,5.5vw,3.8rem).
-3. Buy bar fixed bottom center, label from `config.flow.buyLabel` ("Download Now: $2.97"; every buy label on the page uses "Download Now").
+3. Buy bar fixed bottom center, label from `config.flow.buyLabel` ("Download Now: $2.97", or the product's own `prices.front`; every buy label on the page uses "Download Now").
 4. Scroller element in the right gutter that travels with scroll. 5. Exit popup offers the free PDF. 6. Flow type (`config.flow.type` or per product in the CMS): sales-first, gift-first (`gift.html` opt-in -> sales page with free download banner) or split 50/50.
 Products only change: palette, motifs, scroller, copy, PDFs.
 
@@ -57,7 +57,7 @@ Products only change: palette, motifs, scroller, copy, PDFs.
 - The story section ends with a one-line turn into the problem section ("Here's why most wishes quietly fade.").
 - `cta.heading` is a per-product promise; `cta.line` describes the RESULT ("Five minutes each morning to keep your wish alive all day."), never re-lists the method.
 - Section order and length may vary by copywriter (A/B tested); the frame handles any number of sections.
-- Low-price front end, higher-price upsell (tripwire: $2.97 then $9.97); the upsell is not mentioned on the sales page.
+- Low-price front end, higher-price upsell; the upsell is not mentioned on the sales page. Default prices (`config.flow`): $2.97 then $9.97, for the short 1–2 page products. A product with a real multi-page ebook sets its own `prices` {front, upsell} in products.json (whole dollars, upsell about 3–5x the front price; ClickBank keeps 7.5% + $1 a sale, so very low prices lose a third to fees). DAWN Method: $7 then $27. Copy that names a price must match the product's price.
 
 ## Gift page and popup (core frame)
 - `gift.html` for core products is the core frame in gift mode: product title, pre-headline (`gift.eyebrow`), `gift.headline`/`subhead`, one card with the free PDF title, `gift.bullets` and an email form. The right object floats as usual and flies into the "Send me the free page" button on submit, bursts, then goes to the sales page (`?from=gift`). Phones: burst only.

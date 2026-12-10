@@ -11,10 +11,13 @@ const store = { get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch
 const ov = store.get('cms_overrides',{});
 if (ov.flow) Object.assign(C.flow, ov.flow);
 const pov = (ov.products||{})[P.slug]||{};
+// prices: a product's own `prices` {front, upsell} (or a CMS override) beat the shared config.flow defaults
+const FP = +((pov.prices&&pov.prices.front)||(P.prices&&P.prices.front)||C.flow.frontPrice);
+const UP = +((pov.prices&&pov.prices.upsell)||(P.prices&&P.prices.upsell)||C.flow.upsellPrice);
 const theme = {palette:{...P.theme.palette,...(pov.palette||{})}, scroller:pov.scroller||P.theme.scroller, motifs:pov.motifs||P.theme.motifs};
 if (!tpl) for (const [k,v] of Object.entries(theme.palette)) document.documentElement.style.setProperty('--'+k, v);
 const active = (pov.activeVariants||C.abTest.activeVariants).filter(v=>P.variants[v]);
-const money = n => '$'+Number(n).toFixed(2);
+const money = n => '$'+(Number(n)%1===0?String(Number(n)):Number(n).toFixed(2));
 const buyLabel = price => C.flow.buyLabel.replace('${price}', money(price));
 
 /* Tracking (Netlify function stub) */
@@ -50,8 +53,8 @@ if (page==='sales'){
   const c = {...P.variants[v]}; if (pov.sections && pov.sections[v]) c.sections = pov.sections[v];
   const fromGift = qs.get('from')==='gift';
   if (tpl){
-    window.FRAME_SALES = {product:P, variant:v, copy:c, buyLabel:buyLabel(C.flow.frontPrice), price:money(C.flow.frontPrice), ps:(pov.ps&&pov.ps[v]!=null?pov.ps[v]:c.ps), reviews:(pov.reviews||P.reviews||[]), video:(pov.video?{...(P.video||{}),...pov.video}:P.video), track, showPriceLine:(pov.showPriceLine??P.cta?.showPriceLine??true), faq:pov.faq||P.faq||{enabled:false,items:[]},
-      buy:()=>checkout('front', C.flow.frontPrice, ()=>location.href='upsell.html'),
+    window.FRAME_SALES = {product:P, variant:v, copy:c, buyLabel:buyLabel(FP), price:money(FP), ps:(pov.ps&&pov.ps[v]!=null?pov.ps[v]:c.ps), reviews:(pov.reviews||P.reviews||[]), video:(pov.video?{...(P.video||{}),...pov.video}:P.video), track, showPriceLine:(pov.showPriceLine??P.cta?.showPriceLine??true), faq:pov.faq||P.faq||{enabled:false,items:[]},
+      buy:()=>checkout('front', FP, ()=>location.href='upsell.html'),
       banner: fromGift?`<a class="dl" href="${P.pdfs.free.file}" download style="display:block;margin:0 auto 30px;max-width:520px;padding:14px;border:1px solid var(--acc);border-radius:14px;color:var(--ink);text-decoration:none"><b>✓ ${P.gift.bridge}</b><br><small>Download ${P.pdfs.free.title}</small></a>`:''};
     track('view'); if (!fromGift) exitPopup();
   } else {
@@ -65,7 +68,7 @@ if (page==='sales'){
     <div class="motif">${theme.motifs.slice().reverse().map(motif).join('')}</div>
     <section class="block"><p class="close">${c.close}</p><p style="text-align:center;color:var(--muted);margin:0">Instant PDF download. Delivered to your inbox too.</p></section>
     <p class="disclaimer">${P.slug.includes('weight')?'This guide is about mindset and habits. It is not medical advice or a diet plan; talk to a doctor before changing how you eat or exercise. Results vary.':'For personal development and entertainment. Results vary and depend on your own actions.'}<br>Demo build · copy variant: ${v}</p>`;
-  buyBar(buyLabel(C.flow.frontPrice), ()=>checkout('front', C.flow.frontPrice, ()=>location.href='upsell.html'));
+  buyBar(buyLabel(FP), ()=>checkout('front', FP, ()=>location.href='upsell.html'));
   track('view');
   if (!fromGift) exitPopup();
   }
@@ -73,7 +76,7 @@ if (page==='sales'){
 
 /* ---------------- GIFT OPT-IN (gift-first flow) ---------------- */
 if (page==='gift' && tpl){
-  window.FRAME_SALES = {product:P, variant:'gift', copy:P.variants[Object.keys(P.variants)[0]], gift:true, price:money(C.flow.frontPrice), buyLabel:buyLabel(C.flow.frontPrice), faq:{enabled:false}, reviews:[], track,
+  window.FRAME_SALES = {product:P, variant:'gift', copy:P.variants[Object.keys(P.variants)[0]], gift:true, price:money(FP), buyLabel:buyLabel(FP), faq:{enabled:false}, reviews:[], track,
     buy:()=>{track('email_signup',{via:'optin'})}};
   track('view');
 } else if (page==='gift'){
@@ -98,16 +101,16 @@ if (page==='upsell'){
     <p class="eyebrow">Your order is confirmed — one optional add-on</p>
     <h1 class="headline">${u.headline}</h1>
     <p class="subhead">${u.body}</p>
-    <p style="text-align:center;margin:4px 0 6px"><button class="btn yes">Yes, add it — ${buyLabel(C.flow.upsellPrice)}</button></p>
-    <p class="cb-terms" style="text-align:center;color:var(--muted);font-size:.8rem;margin:0 0 10px">One-time payment of ${money(C.flow.upsellPrice)}, no subscription · Secure checkout via ClickBank · ${refundDays()}-day money-back guarantee.</p>
+    <p style="text-align:center;margin:4px 0 6px"><button class="btn yes">Yes, add it — ${buyLabel(UP)}</button></p>
+    <p class="cb-terms" style="text-align:center;color:var(--muted);font-size:.8rem;margin:0 0 10px">One-time payment of ${money(UP)}, no subscription · Secure checkout via ClickBank · ${refundDays()}-day money-back guarantee.</p>
     <div class="motif">${theme.motifs.map(motif).join('')}</div>
     <section class="block"><h2>${P.pdfs.upsell.title}</h2><ul class="ticks">${u.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></section>
-    <p style="text-align:center;margin:8px 0 10px"><button class="btn yes" id="yes">Yes, add it — ${buyLabel(C.flow.upsellPrice)}</button></p>
-    <p class="cb-terms" style="text-align:center;color:var(--muted);font-size:.85rem;margin:0 0 18px">One-time payment of ${money(C.flow.upsellPrice)}, no subscription · Secure checkout via ClickBank · ${refundDays()}-day money-back guarantee.</p>
+    <p style="text-align:center;margin:8px 0 10px"><button class="btn yes" id="yes">Yes, add it — ${buyLabel(UP)}</button></p>
+    <p class="cb-terms" style="text-align:center;color:var(--muted);font-size:.85rem;margin:0 0 18px">One-time payment of ${money(UP)}, no subscription · Secure checkout via ClickBank · ${refundDays()}-day money-back guarantee.</p>
     <p style="text-align:center"><button class="btn ghost" id="no">No thanks, take me to my download</button></p>
     <p class="disclaimer">${P.disclaimer||'Results vary.'}</p>`;
   // the order button sits in the page, right above the payment and refund line (a fixed bar would cover the offer)
-  main.querySelectorAll('.yes').forEach(b=>b.onclick = ()=>checkout('upsell', C.flow.upsellPrice, ()=>location.href='thanks.html?u=1'));
+  main.querySelectorAll('.yes').forEach(b=>b.onclick = ()=>checkout('upsell', UP, ()=>location.href='thanks.html?u=1'));
   main.querySelector('#no').onclick = ()=>{track('upsell_decline'); location.href='thanks.html?u=0'};
   track('view');
 }

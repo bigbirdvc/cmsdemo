@@ -116,7 +116,7 @@
      "The one-sentence if-then plan for the moment doubt hits, from one of the best-tested tools in goal psychology",
      "A printable DAWN card for your fridge door, plus three worked examples: money, love and work"
     ],
-    "close": "It's $2.97. Less than the coffee you'll drink while you do it.",
+    "close": "It's $7. About what you'd spend on a coffee and a muffin.",
     "sections": [
      {
       "type": "prose",
@@ -246,7 +246,7 @@
       "kicker": "The price",
       "heading": "Priced so saying yes is easy.",
       "paras": [
-       "I priced the DAWN Method at $2.97 on purpose. Trying something kind for yourself shouldn't be a big decision."
+       "I priced the DAWN Method at $7 on purpose. Trying something kind for yourself shouldn't be a big decision."
       ],
       "items": [
        "Law of Attraction: The DAWN Method (32-page PDF)",
@@ -273,7 +273,7 @@
      "Walk: one daily step and an if-then plan",
      "Notice: gratitude, evidence and letting go"
     ],
-    "close": "32 pages. Five minutes a day. $2.97.",
+    "close": "32 pages. Five minutes a day. $7.",
     "sections": [
      {
       "type": "prose",
@@ -402,7 +402,7 @@
       "kicker": "Price",
       "heading": "A small price for a daily routine.",
       "paras": [
-       "The DAWN Method costs $2.97."
+       "The DAWN Method costs $7."
       ],
       "items": [
        "Law of Attraction: The DAWN Method (PDF, 32 pages)",
@@ -463,6 +463,10 @@
   "video": {
    "enabled": false,
    "file": "presenter.mp4"
+  },
+  "prices": {
+   "front": 7,
+   "upsell": 27
   }
  },
  {

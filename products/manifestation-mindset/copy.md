@@ -20,7 +20,7 @@ Decide what you want. Assume it's already yours. Walk toward it with one small s
 - The one-sentence if-then plan for the moment doubt hits, from one of the best-tested tools in goal psychology
 - A printable DAWN card for your fridge door, plus three worked examples: money, love and work
 
-**Close:** It's $2.97. Less than the coffee you'll drink while you do it.
+**Close:** It's $7. About what you'd spend on a coffee and a muffin.
 
 
 ### Section 1 · prose — Dear friend, / You've made this wish before.
@@ -163,7 +163,7 @@ Decide what you want. Assume it's already yours. Walk toward it with one small s
 ```json
 {
  "paras": [
-  "I priced the DAWN Method at $2.97 on purpose. Trying something kind for yourself shouldn't be a big decision."
+  "I priced the DAWN Method at $7 on purpose. Trying something kind for yourself shouldn't be a big decision."
  ],
  "items": [
   "Law of Attraction: The DAWN Method (32-page PDF)",
@@ -193,7 +193,7 @@ The result is a book you can read in about thirty minutes, and a routine you can
 - Walk: one daily step and an if-then plan
 - Notice: gratitude, evidence and letting go
 
-**Close:** 32 pages. Five minutes a day. $2.97.
+**Close:** 32 pages. Five minutes a day. $7.
 
 
 ### Section 1 · prose — A short guide / Why a method, not more inspiration.
@@ -335,7 +335,7 @@ The result is a book you can read in about thirty minutes, and a routine you can
 ```json
 {
  "paras": [
-  "The DAWN Method costs $2.97."
+  "The DAWN Method costs $7."
  ],
  "items": [
   "Law of Attraction: The DAWN Method (PDF, 32 pages)",
