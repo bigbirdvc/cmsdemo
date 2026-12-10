@@ -1,5 +1,5 @@
 {
- "_notes": "Two sequences per product. 'free' = joined via the exit popup (goal: deliver freebie, build trust, sell the $2.97 guide). 'buyer' = bought (goal: deliver, get them using it, offer the upsell once, ask for feedback). Merge tags: {{first_name}}, {{product}}, {{free_link}}, {{download_link}}, {{sales_link}}, {{upsell_link}}, {{front_price}}, {{upsell_price}}. Buyers are removed from the free sequence when they purchase.",
+ "_notes": "Two sequences per product. 'free' = joined via the exit popup (goal: deliver freebie, build trust, sell the front-end guide). 'buyer' = bought (goal: deliver, get them using it, offer the upsell once, ask for feedback). Merge tags: {{first_name}}, {{product}}, {{free_link}}, {{download_link}}, {{sales_link}}, {{upsell_link}}, {{front_price}}, {{upsell_price}}. Buyers are removed from the free sequence when they purchase.",
  "manifestation-mindset": {
   "free": [
    {

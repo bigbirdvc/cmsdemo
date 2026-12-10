@@ -463,10 +463,6 @@
   "video": {
    "enabled": false,
    "file": "presenter.mp4"
-  },
-  "prices": {
-   "front": 7,
-   "upsell": 27
   }
  },
  {
@@ -857,6 +853,10 @@
   "video": {
    "enabled": false,
    "file": ""
+  },
+  "prices": {
+   "front": 2.97,
+   "upsell": 9.97
   }
  },
  {
@@ -1242,6 +1242,10 @@
   "video": {
    "enabled": false,
    "file": ""
+  },
+  "prices": {
+   "front": 2.97,
+   "upsell": 9.97
   }
  },
  {
@@ -1615,6 +1619,10 @@
   "video": {
    "enabled": false,
    "file": ""
+  },
+  "prices": {
+   "front": 2.97,
+   "upsell": 9.97
   }
  }
 ]

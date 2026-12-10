@@ -1,7 +1,7 @@
 {
  "flow": {
-  "frontPrice": 2.97,
-  "upsellPrice": 9.97,
+  "frontPrice": 7,
+  "upsellPrice": 27,
   "buyLabel": "Download Now: ${price}",
   "steps": [
    "salespage",
