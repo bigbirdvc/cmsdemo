@@ -346,6 +346,381 @@ The result is a book you can read in about thirty minutes, and a routine you can
 }
 ```
 
+## Variant: schwartz (style of Eugene Schwartz)
+
+**Eyebrow:** For anyone who's read the books, made the boards, and is still waiting
+
+# You Know the Law of Attraction. Here's the Five-Minute Morning That Puts It to Work.
+
+*DAWN pairs the feeling of "already done" with the half most methods leave out: one small step and a plan for doubt.*
+
+You don't need another explanation of the Law of Attraction. You've had plenty. What's usually missing is the part that happens after the feeling: the step, and the plan for the moment doubt shows up.
+
+DAWN is a five-minute morning that puts both halves together. Decide. Assume. Walk. Notice.
+
+- The half of the Law of Attraction most methods leave out, and how DAWN adds it in about a minute
+- How to find the old story that quietly argues with your wish
+- A one-sentence if-then plan for doubt, based on one of the best-tested tools in goal research
+- A printable DAWN card, plus three wishes (money, love and work) worked all the way through
+
+**Close:** It's $7, once. Use it every morning for a month and that's about 23 cents a day.
+
+
+### Section 1 · prose — You already know the idea / You don't need another method.
+
+```json
+{
+ "dropcap": true,
+ "paras": [
+  "You've seen 369, the two cups, the scripting journals and the vision boards. You could probably explain the Law of Attraction to a friend better than most videos do.",
+  "And some mornings it really works. You feel it, it's close, it's yours.",
+  "Then the week happens. The feeling fades, the wish waits, and you go looking for the next technique.",
+  "That isn't a lack of belief. It's a missing half.",
+  "Here's what most methods leave out."
+ ]
+}
+```
+
+### Section 2 · panel — The missing half / Feeling it is only half the work.
+
+```json
+{
+ "items": [
+  {
+   "title": "Belief needs a step",
+   "text": "Research by psychologist Gabriele Oettingen suggests that picturing a dream on its own can lower effort. Pairing the picture with a plan for obstacles helps."
+  },
+  {
+   "title": "Doubt needs a plan",
+   "text": "If-then plans (\"If I start doubting, then I reread my new story\") are one of the most-tested tools in goal research. Few manifesting methods include them."
+  },
+  {
+   "title": "Old stories need rewriting",
+   "text": "A wish you say out loud often comes with a \"but\" attached. Until that old story is rewritten, it argues with you every morning."
+  }
+ ]
+}
+```
+
+### Section 3 · list — The routine / DAWN: both halves, five minutes.
+
+```json
+{
+ "intro": "Each morning:",
+ "items": [
+  "Decide: reread your one wish and why it matters (30 seconds)",
+  "Assume: read your new story and live one moment of it as done (2 minutes)",
+  "Walk: pick today's small step and glance at your if-then (1 minute)",
+  "Notice: three good things already here, and any sign of movement (1½ minutes)"
+ ],
+ "outro": ""
+}
+```
+
+### Section 4 · panel — Already doing some of this? / Keep what works. Add what's missing.
+
+```json
+{
+ "items": [
+  {
+   "title": "If you already visualize",
+   "text": "DAWN adds a small step and an if-then, so the scene turns into something you do today."
+  },
+  {
+   "title": "If you already keep a gratitude list",
+   "text": "DAWN points it at your one wish, so you collect evidence instead of a general list."
+  },
+  {
+   "title": "If you've started and stopped before",
+   "text": "The whole routine fits on one printable card, so it survives busy mornings."
+  }
+ ]
+}
+```
+
+### Section 5 · chapters — What's inside / Eleven short chapters, 32 pages.
+
+```json
+{
+ "items": [
+  {
+   "title": "How It Works",
+   "text": "The Law of Attraction in plain words: where it came from, two ways to see it, and what research adds."
+  },
+  {
+   "title": "D · What You Want",
+   "text": "Turn a cloud of wants into one clear wish, and test whether it's truly yours."
+  },
+  {
+   "title": "D · Your Old Story",
+   "text": "Find the \"but\" that's been saying no, and where you learned it."
+  },
+  {
+   "title": "A · Lack or Plenty",
+   "text": "Why the feeling matters more than the words, and how to climb to a better one, a rung at a time."
+  },
+  {
+   "title": "A · Your New Story",
+   "text": "Four ways to live it before it arrives: rewrites, the two-minute scene, scripting and affirmations."
+  },
+  {
+   "title": "W · One Step a Day",
+   "text": "Meet your wish halfway with one tiny step, and learn to spot the nudges."
+  },
+  {
+   "title": "W · When Doubt Hits",
+   "text": "Your one-sentence plan for the moments that usually knock you off course."
+  },
+  {
+   "title": "N · Already Here",
+   "text": "Gratitude, the Good Things Page, and how to collect evidence."
+  },
+  {
+   "title": "N · Let Go",
+   "text": "Keep the what and the why. Release the when and the how."
+  },
+  {
+   "title": "Your DAWN Morning",
+   "text": "The whole book in five minutes, plus a printable DAWN card."
+  },
+  {
+   "title": "Worked Examples",
+   "text": "Three wishes (money, love and work) taken all the way through DAWN."
+  }
+ ]
+}
+```
+
+### Section 6 · twoCol — Is this for you? / A quick, honest check.
+
+```json
+{
+ "left": {
+  "title": "It's for you if…",
+  "items": [
+   "you know the Law of Attraction and want a daily practice, not more theory",
+   "you're new to it and want it explained plainly, with something to do",
+   "you can spare five minutes in the morning"
+  ]
+ },
+ "right": {
+  "title": "It's not for you if…",
+  "items": [
+   "you want guaranteed money, love or any other outcome",
+   "you need medical, financial or mental health advice",
+   "you'd rather keep collecting methods than practice one"
+  ]
+ }
+}
+```
+
+### Section 7 · reviews — From readers / What readers are noticing.
+
+```json
+{
+ "items": []
+}
+```
+
+### Section 8 · price — The price / $7 once. Five minutes every morning.
+
+```json
+{
+ "paras": [
+  "One payment of $7. No subscription and nothing else to buy."
+ ],
+ "items": [
+  "Law of Attraction: The DAWN Method (32-page PDF)",
+  "The printable DAWN card",
+  "Instant download, emailed to you too",
+  "Read it on any phone, tablet or computer, or print it"
+ ]
+}
+```
+
+## Variant: sugarman (style of Joe Sugarman)
+
+**Eyebrow:** New to the Law of Attraction, or tried it and lost the thread? Start here.
+
+# The Five-Minute Morning Habit That Keeps a Wish From Fading
+
+*It starts with one sentence you say out loud, and one small word you listen for. You can try it tomorrow morning.*
+
+Say your wish out loud. Then listen to the next word that comes. For most people it's "but". That small word is where most wishes stop.
+
+The DAWN Method is a short book and a five-minute morning that deals with the "but", the feeling and the first step, one at a time.
+
+- The small word that quietly cancels a wish, and how to rewrite the story behind it
+- A two-minute scene that lets you feel your wish as done
+- A one-sentence plan for the moment doubt hits
+- A printable DAWN card and three worked examples: money, love and work
+
+**Close:** It's $7. Less than a takeout lunch, and you'll use it every morning.
+
+
+### Section 1 · prose — Try this first / Say your wish out loud.
+
+```json
+{
+ "dropcap": true,
+ "paras": [
+  "Go on. Quietly is fine.",
+  "Now listen to the next word your mind adds.",
+  "For most people it's \"but\". \"I'd love a new job… but nobody's hiring.\" \"I want to feel at home in my life… but it's too late for that.\"",
+  "That one word is a story you picked up years ago. It sounds like common sense, so you never question it.",
+  "And it's only the first of three places a wish goes quiet."
+ ]
+}
+```
+
+### Section 2 · panel — Where wishes go quiet / Three small leaks.
+
+```json
+{
+ "items": [
+  {
+   "title": "The \"but\"",
+   "text": "An old story that argues with your wish every time you say it."
+  },
+  {
+   "title": "The gap",
+   "text": "Wanting something while feeling its absence keeps your attention on what's missing, not on what you want."
+  },
+  {
+   "title": "The missing step",
+   "text": "Psychologists have found that picturing a dream on its own can leave you relaxed rather than ready. A wish needs a small step, and a plan for doubt."
+  }
+ ]
+}
+```
+
+### Section 3 · prose — So what helps? / Four small steps, in order.
+
+```json
+{
+ "paras": [
+  "The Law of Attraction has been taught for more than a hundred years, under many names. Strip away the different words and the same few steps keep showing up.",
+  "DAWN puts them in order and fits them into a morning. The first one takes thirty seconds.",
+  "Here's the whole thing."
+ ]
+}
+```
+
+### Section 4 · list — Your DAWN morning / Decide. Assume. Walk. Notice.
+
+```json
+{
+ "intro": "",
+ "items": [
+  "Decide: reread your one wish, and why you want it (30 seconds)",
+  "Assume: read your new story and picture one moment after it has come true (2 minutes)",
+  "Walk: choose one small step for today, and glance at your plan for doubt (1 minute)",
+  "Notice: three good things already here, and any sign of movement (1½ minutes)"
+ ],
+ "outro": "That's five minutes. The book shows you how to set up each step the first time."
+}
+```
+
+### Section 5 · chapters — What's in the 32 pages / Eleven short chapters.
+
+```json
+{
+ "items": [
+  {
+   "title": "How It Works",
+   "text": "The Law of Attraction in plain words: where it came from, two ways to see it, and what research adds."
+  },
+  {
+   "title": "D · What You Want",
+   "text": "Turn a cloud of wants into one clear wish, and test whether it's truly yours."
+  },
+  {
+   "title": "D · Your Old Story",
+   "text": "Find the \"but\" that's been saying no, and where you learned it."
+  },
+  {
+   "title": "A · Lack or Plenty",
+   "text": "Why the feeling matters more than the words, and how to climb to a better one, a rung at a time."
+  },
+  {
+   "title": "A · Your New Story",
+   "text": "Four ways to live it before it arrives: rewrites, the two-minute scene, scripting and affirmations."
+  },
+  {
+   "title": "W · One Step a Day",
+   "text": "Meet your wish halfway with one tiny step, and learn to spot the nudges."
+  },
+  {
+   "title": "W · When Doubt Hits",
+   "text": "Your one-sentence plan for the moments that usually knock you off course."
+  },
+  {
+   "title": "N · Already Here",
+   "text": "Gratitude, the Good Things Page, and how to collect evidence."
+  },
+  {
+   "title": "N · Let Go",
+   "text": "Keep the what and the why. Release the when and the how."
+  },
+  {
+   "title": "Your DAWN Morning",
+   "text": "The whole book in five minutes, plus a printable DAWN card."
+  },
+  {
+   "title": "Worked Examples",
+   "text": "Three wishes (money, love and work) taken all the way through DAWN."
+  }
+ ]
+}
+```
+
+### Section 6 · twoCol — Is this for you? / Who it's for.
+
+```json
+{
+ "left": {
+  "title": "It's for you if…",
+  "items": [
+   "you're new to the Law of Attraction and want a simple place to start",
+   "you've tried it before and want a routine that sticks",
+   "five quiet minutes in the morning sounds doable"
+  ]
+ },
+ "right": {
+  "title": "It's not for you if…",
+  "items": [
+   "you want a promise of money, love or any guaranteed result",
+   "you need medical, financial or mental health advice",
+   "you'd rather read about it than try it for a week"
+  ]
+ }
+}
+```
+
+### Section 7 · reviews — From readers / What readers are noticing.
+
+```json
+{
+ "items": []
+}
+```
+
+### Section 8 · price — The price / Less than a takeout lunch. Used every morning.
+
+```json
+{
+ "paras": [
+  "It's $7, once. No subscription, no app, no course to finish."
+ ],
+ "items": [
+  "Law of Attraction: The DAWN Method (32-page PDF)",
+  "The printable DAWN card",
+  "Instant download, emailed to you too",
+  "Read it on any phone, tablet or computer, or print it"
+ ]
+}
+```
+
 ## Exit popup
 
 **Wait, take the free Thank-You-in-Advance Letter** — A five-minute Law of Attraction exercise to feel your wish as if it's already here. Free, straight to your inbox.

@@ -230,7 +230,7 @@ const FP = +((pov.prices&&pov.prices.front)||(P.prices&&P.prices.front)||C.flow.
 const UP = +((pov.prices&&pov.prices.upsell)||(P.prices&&P.prices.upsell)||C.flow.upsellPrice);
 const theme = {palette:{...P.theme.palette,...(pov.palette||{})}, scroller:pov.scroller||P.theme.scroller, motifs:pov.motifs||P.theme.motifs};
 if (!tpl) for (const [k,v] of Object.entries(theme.palette)) document.documentElement.style.setProperty('--'+k, v);
-const active = (pov.activeVariants||C.abTest.activeVariants).filter(v=>P.variants[v]);
+const active = (pov.activeVariants||P.activeVariants||C.abTest.activeVariants).filter(v=>P.variants[v]);
 const money = n => '$'+(Number(n)%1===0?String(Number(n)):Number(n).toFixed(2));
 const buyLabel = price => C.flow.buyLabel.replace('${price}', money(price));
 
@@ -467,7 +467,7 @@ if (['sales','upsell','thanks'].includes(page)) trustBadge();
 {
 let S=window.FRAME_SALES;
 if(!S){ // frame.js didn't finish (e.g. a sandboxed preview blocks the gift-first redirect): show the sales page anyway
-  const P0=window.PRODUCT,C0=window.CONFIG,v0=(C0.abTest.activeVariants.find(v=>P0.variants[v])||Object.keys(P0.variants)[0]),fp0=+((((JSON.parse(localStorage.getItem('cms_overrides')||'{}').products||{})[P0.slug]||{}).prices||{}).front||(P0.prices&&P0.prices.front)||C0.flow.frontPrice),pr='$'+(fp0%1===0?String(fp0):fp0.toFixed(2));
+  const P0=window.PRODUCT,C0=window.CONFIG,v0=((P0.activeVariants||C0.abTest.activeVariants).find(v=>P0.variants[v])||Object.keys(P0.variants)[0]),fp0=+((((JSON.parse(localStorage.getItem('cms_overrides')||'{}').products||{})[P0.slug]||{}).prices||{}).front||(P0.prices&&P0.prices.front)||C0.flow.frontPrice),pr='$'+(fp0%1===0?String(fp0):fp0.toFixed(2));
   S={product:P0,variant:v0,copy:P0.variants[v0],price:pr,buyLabel:C0.flow.buyLabel.replace('${price}',pr),faq:P0.faq||{enabled:false,items:[]},banner:'',buy:()=>{location.href='upsell.html'}};}
 const P=S.product, c=S.copy, root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T=Object.assign({sky:{a:['#2a1a6e','#4a2c96','#7a4cb0'],b:['#3a2386','#7a46a8','#b06aa0']},particles:'stars',rightObject:'wish-bottle',burst:'stardust',colors:{}},P.theme.page||{});

@@ -171,7 +171,7 @@ function flowCard(p){const F=stats.products[p.slug].flows; if(!F) return ''; con
   ${rows.map(r=>`<tr><td>${r.k==='gift-first'?'Free gift first':'Sales page first'}${r===best?' <span class="pill">leader</span>':''}</td><td>${fmt(r.o.visits)}</td><td>${pct(r.o.optins/r.o.visits)}</td><td>${fmt(r.o.sales_now)}</td><td>${fmt(r.o.sales_email)}</td><td>${money(r.rev)}</td><td>${money(r.epc)}</td></tr>`).join('')}</table>
   <p class="muted" style="margin-bottom:0">Current setting: <b>${{'sales-first':'Sales page first','gift-first':'Free gift first','split':'Split test 50/50'}[ov.products[p.slug]?.flowType||config.flow.type]}</b> · change it on the Flow tab.</p></div>`}
 function pCopy(p){
-  const act=ov.products[p.slug]?.activeVariants||config.abTest.activeVariants, queued=ov.products[p.slug]?.queued||[];
+  const act=ov.products[p.slug]?.activeVariants||p.activeVariants||config.abTest.activeVariants, queued=ov.products[p.slug]?.queued||[];
   return `<div class="card"><h3>Pick copywriters</h3><p class="muted">Each ticked copywriter gets their own version of the sales page. Visitors are split evenly between them and the results show on the Stats tab.</p>
   ${config.copywriters.map(c=>{const written=!!p.variants[c.id], on=act.includes(c.id)||queued.includes(c.id);
    return `<label class="cw"><input type="checkbox" data-cw="${c.id}" ${on?'checked':''}><span><b>${c.name}</b><br><span class="muted">${c.note}</span></span>
