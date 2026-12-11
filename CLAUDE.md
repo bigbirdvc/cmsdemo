@@ -55,8 +55,9 @@ Products only change: palette, motifs, scroller, copy, PDFs.
 ## Copy rules (every product, every copywriter)
 - Never repeat a line between sections (e.g. the hero subhead must not reappear in the method section).
 - The story section ends with a one-line turn into the problem section ("Here's why most wishes quietly fade.").
-- `cta.heading` is a per-product promise; `cta.line` describes the RESULT ("Five minutes each morning to keep your wish alive all day."), never re-lists the method.
+- `cta.heading` is a per-product promise (a variant may set its own `cta` {heading, line}, which wins for that version); `cta.line` describes the RESULT ("Five minutes each morning to keep your wish alive all day."), never re-lists the method.
 - Section order and length may vary by copywriter (A/B tested); the frame handles any number of sections.
+- A/B: each visitor is kept on one version (saved in their browser). Preview a version with `?v=<id>`; `?reset` forgets the saved version and flow so a tester gets a fresh random pick.
 - Which copywriters run: per product `activeVariants` in products.json (falls back to `config.abTest.activeVariants`), with `activeVariantsAt` (UTC time). A pick ticked in the CMS is saved in that browser and only wins if it's newer than `activeVariantsAt`; to change what visitors see, set it in products.json and push. DAWN (2026-12-11): Schwartz + Sugarman; Kennedy and Hopkins are left out for this niche (urgency breaks the content rules; Hopkins overlaps Ogilvy).
 - Low-price front end, higher-price upsell; the upsell is not mentioned on the sales page. CORE FRAME PRICES: $7 front end, $27 upsell (`config.flow`, agreed with Dan 2026-12-11; whole dollars, round prices suit feelings-driven buys). A product may set its own `prices` {front, upsell} in products.json (the CMS Flow tab edits them); the older one-page products (weight loss, kung fu, forex) are pinned at $2.97 / $9.97. Keep the upsell about 3–5x the front price; ClickBank keeps 7.5% + $1 a sale, so very low prices lose a big share to fees. Copy that names a price must match the product's price.
 

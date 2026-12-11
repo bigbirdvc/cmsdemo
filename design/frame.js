@@ -26,6 +26,7 @@ const buyLabel = price => C.flow.buyLabel.replace('${price}', money(price));
 const qs = new URLSearchParams(location.search);
 /* Flow type: sales-first | gift-first | split (50/50, sticky per visitor) */
 let flowType = (pov.flowType || C.flow.type || 'sales-first');
+if (qs.has('reset')) { try{localStorage.removeItem('variant_'+P.slug);localStorage.removeItem('flow_'+P.slug)}catch(e){} }
 let flow = qs.get('flow') || store.get('flow_'+P.slug, null);
 if (!['sales-first','gift-first'].includes(flow) || (flowType!=='split' && !qs.get('flow'))) flow = flowType==='split' ? (Math.random()<.5?'sales-first':'gift-first') : flowType;
 store.set('flow_'+P.slug, flow);
