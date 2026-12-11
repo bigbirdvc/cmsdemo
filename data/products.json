@@ -806,11 +806,10 @@
    "file": "presenter.mp4"
   },
   "activeVariants": [
-   "halbert",
-   "ogilvy",
    "schwartz",
    "sugarman"
-  ]
+  ],
+  "activeVariantsAt": "2026-12-11T03:30:00Z"
  },
  {
   "slug": "weight-loss-mindset",

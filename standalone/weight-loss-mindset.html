@@ -230,7 +230,9 @@ const FP = +((pov.prices&&pov.prices.front)||(P.prices&&P.prices.front)||C.flow.
 const UP = +((pov.prices&&pov.prices.upsell)||(P.prices&&P.prices.upsell)||C.flow.upsellPrice);
 const theme = {palette:{...P.theme.palette,...(pov.palette||{})}, scroller:pov.scroller||P.theme.scroller, motifs:pov.motifs||P.theme.motifs};
 if (!tpl) for (const [k,v] of Object.entries(theme.palette)) document.documentElement.style.setProperty('--'+k, v);
-const active = (pov.activeVariants||P.activeVariants||C.abTest.activeVariants).filter(v=>P.variants[v]);
+// copywriters: a pick saved in this browser (CMS) wins only if it's newer than the repo's activeVariantsAt
+const localPick = pov.activeVariants && (pov.activeVariantsAt||0) > Date.parse(P.activeVariantsAt||0) ? pov.activeVariants : null;
+const active = (localPick||P.activeVariants||C.abTest.activeVariants).filter(v=>P.variants[v]);
 const money = n => '$'+(Number(n)%1===0?String(Number(n)):Number(n).toFixed(2));
 const buyLabel = price => C.flow.buyLabel.replace('${price}', money(price));
 
