@@ -26,15 +26,20 @@ const buyLabel = price => C.flow.buyLabel.replace('${price}', money(price));
 const qs = new URLSearchParams(location.search);
 /* Flow type: sales-first | gift-first | split (50/50, sticky per visitor) */
 let flowType = (pov.flowType || C.flow.type || 'sales-first');
+// preview a copywriter's version: ?v=<id>, or just ?<last name>, ?<first name> or ?<full name> (e.g. ?sugarman, ?joe, ?joe-sugarman)
+const preview = (()=>{ if (P.variants[qs.get('v')]) return qs.get('v');
+  const keys = [...qs.keys()].map(k=>k.toLowerCase().replace(/[^a-z]/g,''));
+  const cw = (C.copywriters||[]).find(c=>{ const n=c.name.toLowerCase().split(/\s+/); return P.variants[c.id] && keys.some(k=>k===c.id||k===n[0]||k===n.join('')); });
+  return cw ? cw.id : null; })();
 if (qs.has('reset')) { try{localStorage.removeItem('variant_'+P.slug);localStorage.removeItem('flow_'+P.slug)}catch(e){} }
 let flow = qs.get('flow') || store.get('flow_'+P.slug, null);
 if (!['sales-first','gift-first'].includes(flow) || (flowType!=='split' && !qs.get('flow'))) flow = flowType==='split' ? (Math.random()<.5?'sales-first':'gift-first') : flowType;
 store.set('flow_'+P.slug, flow);
-if (page==='sales' && flow==='gift-first' && !qs.get('from') && !qs.get('v') && !qs.get('popup')) { location.replace('gift.html'+location.search); return; }
+if (page==='sales' && flow==='gift-first' && !qs.get('from') && !preview && !qs.get('popup')) { location.replace('gift.html'+location.search); return; }
 if (qs.get('utm_source')) sessionStorage.setItem('src', qs.get('utm_source'));
 const source = sessionStorage.getItem('src') || (document.referrer ? 'referral' : 'direct');
 function track(event, data={}){
-  const e = {t:Date.now(), product:P.slug, page, event, source, flow, variant:store.get('variant_'+P.slug,null), ...data};
+  const e = {t:Date.now(), product:P.slug, page, event, source, flow, variant:preview||store.get('variant_'+P.slug,null), ...data};
   const log = store.get('cms_events',[]); log.push(e); store.set('cms_events', log.slice(-500));
   if (location.hostname.endsWith('netlify.app')) { try{navigator.sendBeacon('/.netlify/functions/track', JSON.stringify(e))}catch(_){} }
   console.log('[track]', e);
@@ -51,8 +56,8 @@ const main = document.querySelector('main');
 
 /* ---------------- SALES PAGE ---------------- */
 if (page==='sales'){
-  let v = qs.get('v'); if(!P.variants[v]){ v = store.get('variant_'+P.slug,null); if(!active.includes(v)){ v = active[Math.floor(Math.random()*active.length)]||Object.keys(P.variants)[0]; } }
-  store.set('variant_'+P.slug, v);
+  let v = preview;
+  if (!v){ v = store.get('variant_'+P.slug,null); if(!active.includes(v)){ v = active[Math.floor(Math.random()*active.length)]||Object.keys(P.variants)[0]; } store.set('variant_'+P.slug, v); }
   const c = {...P.variants[v]}; if (pov.sections && pov.sections[v]) c.sections = pov.sections[v];
   const fromGift = qs.get('from')==='gift';
   if (tpl){

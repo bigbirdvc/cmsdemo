@@ -374,7 +374,7 @@ if(V&&V.enabled&&!(document.body.dataset.page==='gift'||S.gift)){const show=src=
   else if(V.file) show((window.VIDEO_BASE||'')+'video/'+V.file);}
 if(c.eyebrow){$('pre').hidden=false;$('pre').textContent=c.eyebrow}
 $('hl').textContent=c.headline; $('sub').textContent=c.subhead;
-const cta=Object.assign({heading:'One page. Five minutes a day.',line:c.close},P.cta||{},c.cta||{});
+const cta=Object.assign({heading:'One page. Five minutes a day.',line:c.close},P.cta||{});
 $('ctaH').textContent=cta.heading; $('ctaL').textContent=cta.line;
 if(!(document.body.dataset.page==='gift'||S.gift))$('buyBtn').textContent='Download Now: '+S.price; $('mBuy').textContent=S.buyLabel;
 $('foot').innerHTML=esc(P.disclaimer||'For personal development and entertainment. Results vary and depend on your own actions.');
