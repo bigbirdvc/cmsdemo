@@ -290,14 +290,17 @@ function saveEmail(slug,id){const l=seq(slug,state.seg), e=l.find(x=>x.id===id);
 function delEmail(slug,id){setSeq(slug,state.seg,seq(slug,state.seg).filter(x=>x.id!==id)); state.edit=null; toast('Email removed'); render()}
 async function sendNow(slug,id,list){
   const e=(list||seq(slug,state.seg)).find(x=>x.id===id), es=stats.products[slug].email, n=state.seg==='free'?Math.round(es.list_size*.7):Math.round(es.list_size*.3);
-  let demo=true; try{const r=await fetch('/.netlify/functions/send-email',{method:'POST',body:JSON.stringify({product:slug,segment:state.seg,subject:e.subject,body:e.body})}); demo=!r.ok}catch(_){}
+  let demo=true; try{const r=await fetch('/.netlify/functions/send-email',{method:'POST',body:JSON.stringify({product:slug,segment:state.seg,subject:e.subject,body:e.body})});
+    if(r.status===401){toast('Log in to the CMS again to send emails');return}
+    if(!r.ok){const j=await r.json().catch(()=>null); if(j&&j.error){toast('Not sent: '+j.error);return}} // no JSON error = functions not deployed (demo)
+    demo=!r.ok}catch(_){}
   const log=sentLog(); log.push({id,t:Date.now(),n,demo}); store.set('cms_sent',log);
   toast(demo?`Sent to ${fmt(n)} subscribers (demo — ${config.integrations.email.provider} not connected)`:`Sent to ${fmt(n)} subscribers`); render()}
 async function draftEmail(slug){
   const p=P(slug), title=$('#nd-title').value.trim(), desc=$('#nd-desc').value.trim(); if(!desc){toast('Describe the email first');return}
-  const v=Object.values(p.variants)[0], body={product:{name:p.name,slug},segment:state.seg,title,description:desc,context:{subjects:seq(slug,state.seg).map(e=>e.subject),summary:v.headline+' — '+v.bullets.join('; ')}};
+  const body={product:slug,segment:state.seg,title,description:desc}; // the server looks up the product, prices and existing subjects itself
   $('#draftbtn').disabled=true; $('#draftmsg').textContent='Claude is writing…';
-  try{const r=await fetch('/.netlify/functions/draft-email',{method:'POST',body:JSON.stringify(body)}); if(!r.ok) throw 0; const d=await r.json();
+  try{const r=await fetch('/.netlify/functions/draft-email',{method:'POST',body:JSON.stringify(body)}); if(r.status===401){$('#draftbtn').disabled=false;$('#draftmsg').textContent='Log in to the CMS again to use drafting.';return} if(!r.ok) throw 0; const d=await r.json();
     state.draft={subject:d.subject,body:d.body,day:(seq(slug,state.seg).at(-1)?.day||0)+3}; render(); return}catch(_){}
   $('#draftbtn').disabled=false;
   $('#draftmsg').innerHTML=`Live drafting needs the Netlify + Claude API connection, which isn't set up yet. For now: <a class="lnk" href="#" onclick="event.preventDefault();copyText(document.getElementById('reqtxt').value,'Request copied — paste it in a Claude chat')">copy this request</a> and paste it in a Claude chat. I'll write the email and add it here.<textarea id="reqtxt" hidden>New email for ${p.name} (${state.seg==='free'?'free signup':'buyer'} sequence) in bigbirdvc/cmsdemo.\nTitle: ${title||'(none)'}\nWhat it should do: ${desc}</textarea>`}

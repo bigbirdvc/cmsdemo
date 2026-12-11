@@ -1,0 +1,17 @@
+# Netlify settings. Pages are prebuilt by scripts/build.py and committed, so there is no build step.
+# Before going live: make the GitHub repo private (until then, everything in it is public on github.com),
+# then set the environment variables listed in CLAUDE.md > "Going live on Netlify".
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  # Paid PDFs ship inside the download function; as static files they answer 404 (see _redirects).
+  included_files = ["products/*/*.pdf"]
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"

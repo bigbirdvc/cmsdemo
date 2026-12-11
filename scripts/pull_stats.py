@@ -23,7 +23,17 @@ def fake_day(slug, variant, day, base, conv, i):
         rows[s] = dict(visits=visits, sales=sales, upsells=ups, popup_views=popups, email_signups=subs)
     return rows
 
+REAL_KEYS = ("CLICKBANK_API_KEY", "KIT_API_KEY", "KIT_API_SECRET", "POSTHOG_KEY")
+
+def guard_public_repo():
+    """Real stats (sales, revenue, list sizes) are committed to data/stats.json and index.html.
+    Refuse to write them while the repo is public. The workflow sets REPO_PRIVATE from the GitHub API."""
+    import os, sys
+    if any(os.environ.get(k) for k in REAL_KEYS) and os.environ.get("REPO_PRIVATE") != "true":
+        sys.exit("Refusing to pull real stats: the repo is public, so they would be published. Make it private first.")
+
 def main():
+    guard_public_repo()
     products = json.loads((ROOT/"data/products.json").read_text())
     cfg = json.loads((ROOT/"data/config.json").read_text())
     fp, up = cfg["flow"]["frontPrice"], cfg["flow"]["upsellPrice"]

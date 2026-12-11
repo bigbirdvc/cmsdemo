@@ -1,2 +1,7 @@
 __pycache__/
 scripts/ebooks/.tmp-*.html
+# secrets and local tooling: never commit these
+.env
+.env.*
+node_modules/
+.netlify/

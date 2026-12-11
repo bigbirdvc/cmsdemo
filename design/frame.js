@@ -21,6 +21,11 @@ const localPick = pov.activeVariants && (pov.activeVariantsAt||0) > Date.parse(P
 const active = (localPick||P.activeVariants||C.abTest.activeVariants).filter(v=>P.variants[v]);
 const money = n => '$'+(Number(n)%1===0?String(Number(n)):Number(n).toFixed(2));
 const buyLabel = price => C.flow.buyLabel.replace('${price}', money(price));
+/* ClickBank live mode: on once config.clickbank.vendor and the product's clickbank.front item number are set.
+   Checkout then sends only the item number (ClickBank holds the price) and paid downloads go through the
+   download function, which checks the purchase. Until then everything stays in demo mode. */
+const CB = (()=>{ const v=(C.clickbank||{}).vendor, it=P.clickbank||{}; return v&&it.front ? {vendor:v, ...it} : null; })();
+const payLink = params => 'https://'+encodeURIComponent(CB.vendor)+'.pay.clickbank.net/?'+new URLSearchParams(params);
 
 /* Tracking (Netlify function stub) */
 const qs = new URLSearchParams(location.search);
@@ -119,27 +124,43 @@ if (page==='upsell'){
     <p class="disclaimer">${P.disclaimer||'Results vary.'}</p>`;
   // the order button sits in the page, right above the payment and refund line (a fixed bar would cover the offer)
   main.querySelectorAll('.yes').forEach(b=>b.onclick = ()=>checkout('upsell', UP, ()=>location.href='thanks.html?u=1'));
-  main.querySelector('#no').onclick = ()=>{track('upsell_decline'); location.href='thanks.html?u=0'};
+  main.querySelector('#no').onclick = ()=>{track('upsell_decline'); location.href = CB ? payLink({cbur:'d'}) : 'thanks.html?u=0'};
   track('view');
 }
 
 /* ---------------- THANK YOU / DOWNLOADS ---------------- */
 if (page==='thanks'){
   const up = qs.get('u')==='1';
-  const files = [P.pdfs.main].concat(up?[P.pdfs.upsell]:[]);
+  const files = CB ? [] : [P.pdfs.main].concat(up?[P.pdfs.upsell]:[]);   // live: the download function decides
+  const dlLink = f=>`<a class="dl" href="${f.href||f.file}" download><span><b>${f.title}</b><br><small>${f.pages} page PDF</small></span><span class="btn" style="padding:12px 20px">Download</span></a>`;
   main.innerHTML = `
     <p class="eyebrow">Thank you</p>
     <h1 class="headline">Your downloads are ready</h1>
     <p class="subhead">We've also emailed them to you, so you'll always have a copy.</p>
-    ${files.map(f=>`<a class="dl" href="${f.file}" download><span><b>${f.title}</b><br><small>${f.pages} page PDF</small></span><span class="btn" style="padding:12px 20px">Download</span></a>`).join('')}
+    <div id="dls">${CB?'<p class="subhead">Checking your order…</p>':files.map(dlLink).join('')}</div>
     <section class="block thanks-help"><h2>Opening your files</h2>
       <p>Tap <b>Download</b> next to each title. They're PDF files, so they open in any web browser or a free PDF reader (such as Adobe Acrobat Reader) on your phone, tablet or computer, and you can print them.</p>
       <p>Your credit card statement will show a charge from <b>${(C.clickbank||{}).billingName||'CLKBANK*COM'}</b>.</p>
       <p>Need help with your download? Email <a href="${supportMail()}" style="color:inherit;text-decoration:underline">${(C.business||{}).supportEmail||''}</a> and we'll sort it out.</p></section>
     <p class="disclaimer">${P.disclaimer||'Results vary.'}</p>
-    <p class="demo-note">Demo: email sending is simulated (${C.integrations.email.provider} not connected yet).</p>`;
-  track('downloads_view',{upsell:up});
-  track('email_sent',{files:files.map(f=>f.file)});
+    ${CB?'':`<p class="demo-note">Demo: email sending is simulated (${C.integrations.email.provider} not connected yet).</p>`}`;
+  if (CB){
+    // ClickBank sends the buyer here with cbreceipt, time, item and cbpop; the download function checks them
+    const api = '/.netlify/functions/download?'+new URLSearchParams([['p',P.slug],...['cbreceipt','time','item','cbpop'].map(k=>[k,qs.get(k)||''])]);
+    const box = main.querySelector('#dls');
+    const load = async tries=>{
+      let d=null; try{ const r=await fetch(api,{cache:'no-store'}); if(r.ok) d=await r.json(); }catch(_){}
+      if (!d){ box.innerHTML=`<p class="subhead">We couldn't confirm this order yet. Please email <a href="${supportMail()}" style="color:inherit;text-decoration:underline">${(C.business||{}).supportEmail||'support'}</a> with the receipt number from your ClickBank email, and we'll send your files.</p>`; track('downloads_unverified'); return; }
+      box.innerHTML = d.files.map(f=>dlLink({...f, href:api+'&f='+f.kind})).join('');
+      if (tries===0) track('downloads_view',{upsell:d.files.some(f=>f.kind==='upsell')});
+      // an upsell's sale notice can reach the server a few seconds after the buyer lands here
+      if (CB.upsell && !d.files.some(f=>f.kind==='upsell') && tries<3) setTimeout(()=>load(tries+1), 4000);
+    };
+    load(0);
+  } else {
+    track('downloads_view',{upsell:up});
+    track('email_sent',{files:files.map(f=>f.file)});
+  }
 }
 
 /* ---------------- pieces ---------------- */
@@ -149,6 +170,10 @@ function buyBar(label, onClick){
 }
 function checkout(kind, price, done){
   track('checkout_open',{kind,price});
+  if (CB){  // real ClickBank order form: only the item number goes in the link, never the price
+    location.href = kind==='front' ? payLink(CB.flowId?{cbitems:CB.front, cbfid:CB.flowId}:{cbitems:CB.front}) : payLink({cbitems:CB.upsell, cbur:'a'});
+    return;
+  }
   const m = el(`<div class="modal open"><div class="card">
     <button class="x" aria-label="Close">×</button>
     <h3>Secure checkout</h3><p style="color:var(--muted);margin:0">${kind==='front'?P.pdfs.main.title:P.pdfs.upsell.title}</p>

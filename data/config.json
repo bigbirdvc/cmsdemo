@@ -60,7 +60,7 @@
   "payments": {
    "provider": "ClickBank",
    "status": "demo",
-   "note": "Fake checkout. Swap in ClickBank order-form links + IPN webhook later."
+   "note": "Demo checkout until clickbank.vendor + per-product item numbers are set; then real ClickBank order links, a verified INS webhook (netlify/functions/clickbank-ins.js) and checked downloads (netlify/functions/download.js)."
   },
   "email": {
    "provider": "Kit (ConvertKit)",
@@ -93,6 +93,7 @@
  },
  "clickbank": {
   "_note": "ClickBank page requirements. vendor = your ClickBank account nickname (turns on the ClickBank Trust Badge on sales, upsell and thank-you pages). Check the disclaimer against the current text in your ClickBank account.",
+  "_live_note": "Live mode turns on per product once vendor is set here AND the product has clickbank.front (its ClickBank item number) in products.json. Then checkout links send only the item number, and paid PDFs are delivered by the download function after it checks the purchase. Needs Netlify env CLICKBANK_SECRET_KEY and the INS URL set in ClickBank (see CLAUDE.md > Going live on Netlify).",
   "vendor": "",
   "orderSupportUrl": "https://www.clkbank.com",
   "billingName": "CLKBANK*COM",

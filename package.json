@@ -1,0 +1,12 @@
+{
+  "name": "cmsdemo",
+  "private": true,
+  "type": "module",
+  "description": "Salespage CMS. Pages are built by scripts/build.py (Python); this file only lists what the Netlify functions need.",
+  "scripts": {
+    "test": "node --test netlify/tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

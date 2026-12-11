@@ -809,7 +809,12 @@
    "schwartz",
    "sugarman"
   ],
-  "activeVariantsAt": "2026-12-11T03:30:00Z"
+  "activeVariantsAt": "2026-12-11T03:30:00Z",
+  "clickbank": {
+   "front": "",
+   "upsell": "",
+   "flowId": ""
+  }
  },
  {
   "slug": "weight-loss-mindset",
@@ -1203,6 +1208,11 @@
   "prices": {
    "front": 2.97,
    "upsell": 9.97
+  },
+  "clickbank": {
+   "front": "",
+   "upsell": "",
+   "flowId": ""
   }
  },
  {
@@ -1592,6 +1602,11 @@
   "prices": {
    "front": 2.97,
    "upsell": 9.97
+  },
+  "clickbank": {
+   "front": "",
+   "upsell": "",
+   "flowId": ""
   }
  },
  {
@@ -1969,6 +1984,11 @@
   "prices": {
    "front": 2.97,
    "upsell": 9.97
+  },
+  "clickbank": {
+   "front": "",
+   "upsell": "",
+   "flowId": ""
   }
  }
 ]

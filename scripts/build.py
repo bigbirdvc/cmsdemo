@@ -6,6 +6,8 @@ products = json.loads((ROOT/"data/products.json").read_text())
 config = json.loads((ROOT/"data/config.json").read_text())
 stats = json.loads((ROOT/"data/stats.json").read_text())
 emails = json.loads((ROOT/"data/emails.json").read_text())
+def js(obj):  # JSON for inside <script> tags: "</" is escaped so no text in the data can close the tag
+    return json.dumps(obj).replace("</", "<\\/")
 
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -79,18 +81,18 @@ for p in products + [SAMPLE]:
     out = ROOT/"products"/p["slug"]; out.mkdir(parents=True, exist_ok=True)
     if p.get("template") == "core": share_image(p, out/"share.png")
     for page, file in [("sales", "index.html"), ("gift", "gift.html"), ("upsell", "upsell.html"), ("thanks", "thanks.html")]:
-        html = PAGE.format(title=p["name"], page=page, product=json.dumps(p), config=json.dumps(config))
+        html = PAGE.format(title=p["name"], page=page, product=js(p), config=js(config))
         if page == "gift" and p.get("template") == "core":  # core gift page: same frame, minimal opt-in layout
-            html = (ROOT/"design/templates/core.html").read_text().replace("{{TITLE}}", p["name"]+" — free gift").replace("{{PRODUCT}}", json.dumps(p)).replace("{{CONFIG}}", json.dumps(config)).replace('data-page="sales" data-template="core"', 'data-page="gift" data-template="core"', 1)
+            html = (ROOT/"design/templates/core.html").read_text().replace("{{TITLE}}", p["name"]+" — free gift").replace("{{PRODUCT}}", js(p)).replace("{{CONFIG}}", js(config)).replace('data-page="sales" data-template="core"', 'data-page="gift" data-template="core"', 1)
         elif page == "sales" and p.get("template"):  # custom sales-page design: design/templates/<template>.html
-            html = (ROOT/"design/templates"/(p["template"]+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", json.dumps(p)).replace("{{CONFIG}}", json.dumps(config)).replace('<meta name="x-template" content="core">', '<meta name="x-template" content="core">\n' + seo_tags(p), 1)
+            html = (ROOT/"design/templates"/(p["template"]+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", js(p)).replace("{{CONFIG}}", js(config)).replace('<meta name="x-template" content="core">', '<meta name="x-template" content="core">\n' + seo_tags(p), 1)
         elif p.get("template") == "core":
             html = html.replace(f'<body data-page="{page}">', f'<body data-page="{page}">' + core_skin(p), 1)
         elif p.get("template") and (ROOT/"design/templates"/(p["template"]+".skin.html")).exists():  # gift/upsell/thanks: core frame + the template's skin
             html = html.replace(f'<body data-page="{page}">', f'<body data-page="{page}">' + (ROOT/"design/templates"/(p["template"]+".skin.html")).read_text(), 1)
         (out/file).write_text(html.replace("{{REFUND_DAYS}}", REFUND_DAYS))
     for t in p.get("templatePreviews", []):  # extra sales-page designs to compare: products/<slug>/preview-<template>.html
-        (out/f"preview-{t}.html").write_text((ROOT/"design/templates"/(t+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", json.dumps(p)).replace("{{CONFIG}}", json.dumps(config)))
+        (out/f"preview-{t}.html").write_text((ROOT/"design/templates"/(t+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", js(p)).replace("{{CONFIG}}", js(config)))
     if p is SAMPLE: print("built core sample -> products/core-sample/"); continue
     md = [f"# {p['name']} — sales copy\n"]
     for v, c in p["variants"].items():
@@ -161,5 +163,39 @@ for name, title in [("privacy", "Privacy Policy"), ("terms", "Terms of Service &
     (ROOT/"legal"/(name+".html")).write_text(LEGAL.format(title=title, name=fill["NAME"], email=fill["EMAIL"], year=datetime.date.today().year, body=body.strip()))
 print("built legal -> legal/privacy.html, legal/terms.html")
 
-cms = (ROOT/"cms/cms.html").read_text().replace("/*__DATA__*/null", json.dumps({"products": products, "config": config, "stats": stats, "emails": emails, "design": design}))
+cms = (ROOT/"cms/cms.html").read_text().replace("/*__DATA__*/null", js({"products": products, "config": config, "stats": stats, "emails": emails, "design": design}))
 (ROOT/"index.html").write_text(cms); print("built CMS -> index.html")
+
+# ---------------- Netlify: server-side product catalog + blocked paths ----------------
+# netlify/lib/catalog.js: what the functions trust (names, prices, PDF files, ClickBank item numbers, email subjects).
+# Functions never take these from the browser.
+def money(n):
+    n = float(n); return "$" + (str(int(n)) if n == int(n) else format(n, ".2f"))
+catalog = {"vendor": config.get("clickbank", {}).get("vendor", ""), "products": {}}
+for p in products:
+    pr = p.get("prices") or {}
+    active = [v for v in (p.get("activeVariants") or config["abTest"]["activeVariants"]) if v in p["variants"]] or list(p["variants"])
+    v = p["variants"][active[0]]
+    catalog["products"][p["slug"]] = {
+        "slug": p["slug"], "name": p["name"],
+        "prices": {"front": money(pr.get("front", config["flow"]["frontPrice"])), "upsell": money(pr.get("upsell", config["flow"]["upsellPrice"]))},
+        "pdfs": {k: {"file": d["file"], "title": d["title"], "pages": d.get("pages", 1)} for k, d in p["pdfs"].items()},
+        "clickbank": {k: str(x) for k, x in (p.get("clickbank") or {}).items() if x},
+        "summary": v["headline"] + " — " + "; ".join(v.get("bullets", [])),
+        "emails": {seg: [e["subject"] for e in emails.get(p["slug"], {}).get(seg, [])] for seg in ("free", "buyer")},
+    }
+(ROOT/"netlify/lib").mkdir(parents=True, exist_ok=True)
+(ROOT/"netlify/lib/catalog.js").write_text("// Generated by scripts/build.py from data/products.json, data/config.json and data/emails.json. Do not edit.\n"
+                                            "export default " + json.dumps(catalog, indent=1, ensure_ascii=False) + ";\n")
+# _redirects: on Netlify, paid PDFs and source files answer 404 (GitHub Pages ignores this file).
+# Paid PDFs are only served by netlify/functions/download.js after a ClickBank purchase check.
+paid = [f'/products/{p["slug"]}/{p["pdfs"][k]["file"]}' for p in products for k in ("main", "upsell") if k in p.get("pdfs", {})]
+private = ["/data/*", "/scripts/*", "/cms/*", "/netlify/*", "/.github/*", "/node_modules/*",
+           "/netlify.toml", "/package.json", "/package-lock.json", "/.gitignore", "/_redirects"]
+private += sorted("/" + str(f.relative_to(ROOT)) for f in list(ROOT.glob("*.md")) + list(ROOT.glob("products/**/*.md")))
+w = max(len(x) for x in paid + private) + 2
+(ROOT/"_redirects").write_text("# Generated by scripts/build.py. Do not edit. Netlify only: GitHub Pages ignores this file.\n"
+                               "# Paid PDFs (served only by /.netlify/functions/download after a ClickBank purchase check)\n"
+                               + "".join(f"{x.ljust(w)}/404.html  404!\n" for x in paid)
+                               + "# Source and private files\n" + "".join(f"{x.ljust(w)}/404.html  404!\n" for x in private))
+print(f"built netlify/lib/catalog.js and _redirects ({len(paid)} paid PDFs locked on Netlify)")
