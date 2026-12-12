@@ -69,24 +69,25 @@ def seo_tags(p):
             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{url}share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{url}share.png">\n')
 
-def core_skin(p):  # theme.page values -> the core skin for gift/upsell/thanks
+CORE_LIKE = ("core", "cleantech")  # frames that share the core pipeline: core (soft products) and cleantech (survival, water, tech)
+def core_skin(p):  # theme.page values -> the frame's skin for gift/upsell/thanks
     pg = p["theme"].get("page", {}); col = pg.get("colors", {}); a, b = pg["sky"]["a"], pg["sky"]["b"]
     rep = {"A0": a[0], "A1": a[1], "A2": a[2], "B0": b[0], "B1": b[1], "B2": b[2], "INK": col.get("ink", "#fff"), "INK2": col.get("ink2", "#eee"),
            "ACC": col.get("acc", "#FFD66B"), "ACC2": col.get("acc2", "#FF9FD0"), "CARD": col.get("card", "#190E48"), "BTNINK": col.get("btnInk", "#3A1C6B")}
-    s = (ROOT/"design/templates/core.skin.html").read_text()
+    s = (ROOT/"design/templates"/(p["template"]+".skin.html")).read_text()
     for k, v in rep.items(): s = s.replace("{{"+k+"}}", v)
     return s
 SAMPLE = json.loads((ROOT/"data/core_sample.json").read_text())  # lorem-ipsum product: the generic core frame, built to products/core-sample/
 for p in products + [SAMPLE]:
     out = ROOT/"products"/p["slug"]; out.mkdir(parents=True, exist_ok=True)
-    if p.get("template") == "core": share_image(p, out/"share.png")
+    if p.get("template") in CORE_LIKE: share_image(p, out/"share.png")
     for page, file in [("sales", "index.html"), ("gift", "gift.html"), ("upsell", "upsell.html"), ("thanks", "thanks.html")]:
         html = PAGE.format(title=p["name"], page=page, product=js(p), config=js(config))
-        if page == "gift" and p.get("template") == "core":  # core gift page: same frame, minimal opt-in layout
-            html = (ROOT/"design/templates/core.html").read_text().replace("{{TITLE}}", p["name"]+" — free gift").replace("{{PRODUCT}}", js(p)).replace("{{CONFIG}}", js(config)).replace('data-page="sales" data-template="core"', 'data-page="gift" data-template="core"', 1)
+        if page == "gift" and p.get("template") in CORE_LIKE:  # core/cleantech gift page: same frame, minimal opt-in layout
+            t = p["template"]; html = (ROOT/"design/templates"/(t+".html")).read_text().replace("{{TITLE}}", p["name"]+" — free gift").replace("{{PRODUCT}}", js(p)).replace("{{CONFIG}}", js(config)).replace(f'data-page="sales" data-template="{t}"', f'data-page="gift" data-template="{t}"', 1)
         elif page == "sales" and p.get("template"):  # custom sales-page design: design/templates/<template>.html
-            html = (ROOT/"design/templates"/(p["template"]+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", js(p)).replace("{{CONFIG}}", js(config)).replace('<meta name="x-template" content="core">', '<meta name="x-template" content="core">\n' + seo_tags(p), 1)
-        elif p.get("template") == "core":
+            html = (ROOT/"design/templates"/(p["template"]+".html")).read_text().replace("{{TITLE}}", p["name"]).replace("{{PRODUCT}}", js(p)).replace("{{CONFIG}}", js(config)).replace(f'<meta name="x-template" content="{p["template"]}">', f'<meta name="x-template" content="{p["template"]}">\n' + seo_tags(p), 1)
+        elif p.get("template") in CORE_LIKE:
             html = html.replace(f'<body data-page="{page}">', f'<body data-page="{page}">' + core_skin(p), 1)
         elif p.get("template") and (ROOT/"design/templates"/(p["template"]+".skin.html")).exists():  # gift/upsell/thanks: core frame + the template's skin
             html = html.replace(f'<body data-page="{page}">', f'<body data-page="{page}">' + (ROOT/"design/templates"/(p["template"]+".skin.html")).read_text(), 1)
@@ -117,7 +118,7 @@ for p in products:  # every product's own theme must exist in frame.js
 (ROOT/"standalone").mkdir(exist_ok=True)
 fjs = (ROOT/"design/frame.js").read_text()
 for p in products + [SAMPLE]:
-    if p.get("template") == "core":
+    if p.get("template") in CORE_LIKE:
         src = (ROOT/"products"/p["slug"]/"index.html").read_text()
         src = src.replace('<script src="../../design/frame.js"></script>', '<script>\n'+fjs+"\n</script>", 1)
         # links (upsell, thank-you, PDFs, video) resolve from the live product folder, so the file works anywhere

@@ -156,3 +156,75 @@ Re-verified with fresh evidence: all three PDFs re-extracted (text with page num
 BLOCKER 0, MAJOR 0, MINOR 6 (R2-1 to R2-6).
 
 Report path: /home/claude/cmsdemo/products/water-from-air/review-b.md
+
+---
+
+# Round 3 (Reviewer B, 13 Dec 2026): Military Water Method, clean tech frame, Grid-Down Water
+
+**Verdict: FAIL (1 MAJOR, 0 BLOCKER, 8 MINOR).** One quick data fix (R3-1) turns this into a PASS. Nothing else blocks.
+
+## Findings
+
+**R3-1 MAJOR: the thank-you page tells buyers Grid-Down Water is a "56 page PDF"; it is 32 pages.**
+- Where: `data/products.json` `pdfs.upsell.pages: 56` (stale from the old workbook); copied to `netlify/lib/catalog.js` line 187 and every generated page. The cause is that `make_ebooks.py` was not re-run for the upsell, or its write-back missed it.
+- Evidence: `thanks.html?u=1` at 1440 and 390 px reads "Grid-Down Water | 56 page PDF". `pdfinfo grid-down-water.pdf` gives 32 pages.
+- Fixed looks like: `pages` is 32 in products.json and catalog.js, and the rebuilt thanks page reads "32 page PDF". Re-run `make_ebooks.py` and `build.py`.
+
+**R3-2 MINOR: the video script still points to the old slug.** `products/military-water-method/video/script.md` line 3 says the clip goes in `products/water-from-air/video/presenter.mp4`. Fixed looks like: the path uses `military-water-method`.
+
+**R3-3 MINOR: the upsell promises "six no-power purification methods", but method 6 (certified UV) "needs a little power".** The guide's own heading says so (p23). Where: the `upsell.bullets[2]` text. Fixed looks like: "six ways to make water safe without the grid", or "five no-power methods plus UV".
+
+**R3-4 MINOR (advisory): the cost was removed as Dan asked, but a buyer now sees no hint of the total cost before paying.**
+- Evidence: the guide (p14 and p15) says "Most builds land around $350–$600". The FAQ "Do I need to buy anything else?" says "Yes ... a dehumidifier and a few hardware-store parts" without a range.
+- Risk: refund requests, and ClickBank reviewers like plain disclosure. Suggested fix: keep the number off the page, but keep the plain FAQ line and add "the dehumidifier is the main cost". This is Dan's call.
+
+**R3-5 MINOR: the Halbert price section is unchanged from round 2 (see R2-3).** The heading "About what you'd pay for two cases of bottled water." sits above a "$7, once" line and repeats the close. Fixed looks like: one price statement.
+
+**R3-6 MINOR: the draft "Object" switch also shows on phones (390 px, bottom-left), where no right object is drawn.** It does nothing visible there. It is also draft-only (status "draft", or `?pick`), so confirm that it disappears when the status changes at launch. Fixed looks like: hide it below the phone breakpoint.
+
+**R3-7 MINOR: Grid-Down Water layout.** Several pages are sparse: p6 (about 8 lines), p11 (two paragraphs and a box), p13 (fuel box only). The "What to store it in" good/avoid lists split across p19 and p20 (the right-hand "Avoid" column lands beside the continued left list). Fixed looks like: tighten the flow, or accept. The contents numbers are all correct (checked all 12 against the page footers).
+
+**R3-8 MINOR: housekeeping.** There is an untracked stray `gift.png` in the repo root. `config.json` `abTest.activeVariants` still lists `ogilvy` (the product overrides it, so it is harmless, but the pages embed the old list). Fixed looks like: remove `gift.png`; update the default list to halbert and sugarman.
+
+**R3-9 MINOR (advisory): title and one comparison.** "Military Water Method" suggests a military origin. The mitigation is good (the disclaimer "Not made or endorsed by any military", the FAQ "Is this a military product? No"), so keep both. Sugarman says "Some water guides charge close to forty dollars". It is true of the competitor ($39 on the letters I fetched), but it is unsourced. Soften it to "Many guides charge several times more", or keep it.
+
+## Verified fine (fresh evidence)
+
+**Brief items**
+- Build cost is gone from both variants' visible text (copy and FAQ). The only dollar figures in the copy are $7. The cost still appears in the guide, which is outside the sales-page brief.
+- No "air" word in the title, `<title>`, eyebrow, headline or subhead of either variant. The method stays untold until the middle: Halbert reveals it at "The water was in the air around you all along" (section 5 of 17). Sugarman reveals it at "So what is it?" (section 3). The title is "Military Water Method" everywhere (index, gift, upsell, thanks, share).
+- The colors and ebook theme are unchanged. Only the frame changed.
+- The Halbert variant is long, story-led, with a specific opening scene, a "where do soldiers get water" curiosity bridge, a reveal and a P.S. with a task. The Sugarman variant has the "bad news first" candor, a hook that opens a gap, the "I looked at the DIY versions first" voice, and a "tonight, a two-minute experiment" P.S. Both match their named styles.
+- Both variants keep the honest corrections ("can't make 60 gallons", "not safe straight from the machine", "needs electricity"). The absorbent-material note (new military designs) is accurate.
+- No religious content anywhere (scanned copy, FAQ, emails, PDFs for scripture, faith, prayer and apocalypse terms: none).
+
+**Clean tech frame**
+- Index at 1440 and 390 px: no scroll overflow, no console errors, no 4xx/5xx for both variants and both objects (`?obj=jerrycan`, `?obj=valve-tank`).
+- Hard-edged, rigid look (steel gradient jerrycan with level window; valve tank with gauge and valve wheel). A grid overlay, a mono label font and square corner brackets, with nothing soft or glowing. The "Object / Jerrycan / Valve tank" switch sits bottom-left on desktop.
+- Landing and burst frames captured for both objects: the jerrycan drops in, brackets lock on the button, the button fills against a tick scale (`gauge-fill`). The valve tank lands, a gauge snaps into the green, then fills (`pressure`). Both are readable at a glance. The checkout modal opens.
+- Gift page, `?from=gift` banner, `?popup=1`, `?preview`: no errors at either width.
+- Demo flow: buy, then upsell ($27 button, 60-day refund and one-time-payment line), then thanks (`?u=1`). Both PDF links return 200, and the thank-you page has the how-to-open text, the CLKBANK*COM statement line and the support email.
+- `core.html`, `frame.js` and `frame.css` have no diff. `build.py` has `CORE_LIKE = ("core","cleantech")`. CLAUDE.md has the clean tech section (art spec, objects, bursts, switch).
+- Regression: manifestation-mindset, weight-loss-mindset, shaolin-kung-fu-30-days, forex-trading-basics and core-sample, each at index, gift, upsell and thanks, at 1440 and 390 px: no console errors, no overflow. `npm test`: 12 of 12 pass. `_redirects` returns 404 for the main and Grid-Down PDFs, `/scripts/*`, `copy.md`, `research.md`, the review files and the video script. `standalone/military-water-method.html` exists.
+
+**Grid-Down Water PDF (32 pp): every page rendered and read**
+- Every upsell bullet maps to the guide: power math (p10 to p11); generators, fuel and CO (p12 to p13); battery and solar sizing (p14); power plan (p15); timeline (p5 to p6); hidden water (p7); streams, ponds and springs (p8); linked barrels and the 275-gallon tote (p17 to p18); a month of storage (p19 to p20); six methods including pool shock (p22 to p24); plan, logs and card (p25 to p31).
+- Numbers checked: 500 W x 24 h = 12 kWh; battery 2,000 Wh with 10 to 15% loss gives about 3.5 h; the solar table (panel W x 4 to 5 h x 0.75); EU2200i about 8 h on under a gallon at a quarter load; 0.62 gal per sq ft per inch gives 560 gal on 1,000 sq ft at 0.9; 55 gal is about 460 lb; 275 gal is about 2,290 lb; a month for four is 120 gal; a year is 1,460 gal (27 drums). Colorado's 110-gallon limit matches.
+- Disinfection matches EPA and CDC: the bleach table (6% = 8 drops per gallon, 8.25% = 6), 30 minutes, the double dose for cloudy water, boiling 1 minute (3 above 6,500 ft), SODIS 6 hours (2 days if cloudy). The pool-shock method is EPA's two-step (1 heaping tsp per 2 gal for the stock, 1:100, about 1 pint per 12.5 gal), with safe-storage and oxidizer warnings.
+- Safety content is strong: generators 20+ ft out and never in a garage, a CO alarm and 911 action, a no-backfeed warning plus an electrician-installed transfer switch, fuel storage, a private-well pump warning, "never drink" lists, no chemical or floodwater use, and an "old ways" box debunking rum and silver "cures". The 6-gram scan found no copying.
+- Contents page numbers all match, and the plan, log and card pages are usable.
+
+**Main and free PDFs after the rework**
+- The diff against round 2: the title and the parts table only (the raw-tank spigot and a labels line were added). The guide still says "Water Out of Thin Air" for chapter 1 and still lists costs. Both are fine, since the brief covers the sales page, and the guide is where the method is told.
+- The free story now reads "a full jug shared" (R2-5 is fixed).
+- The four sales-page chapter promises (Ch2, 3, 4, 6, 7, 8, 10, 12) still map to pages.
+
+**Originality and compliance**
+- N-gram scan (6 and 8 words) of the copy, emails, FAQ, upsell and three PDFs against the four source PDFs: zero 8-word hits and one generic 6-gram ("a 60 day money back guarantee"). Compared with the two competitor letters I fetched: no shared phrasing. The structure is also different (they rely on fear, scripture, a pen-name founder, unsourced threats, shipped hard copies and fake-scarcity lines; this copy has none of those). The only shared idea is the generic "water from air, military device" angle.
+- Emails: 5 free (days 0, 1, 3, 5, 7) and 5 buyer (days 0, 1, 3, 6, 14). The day-6 power-outage email carries `skipIf: bought-upsell`. No workbook mentions remain.
+- US spelling and dollars, no guarantees or income or health claims, "results vary", the 60-day refund and the ClickBank footer are present.
+
+## Notes for the builder
+- Fix R3-1, re-run `make_ebooks.py` and `build.py`, then re-check `thanks.html?u=1`.
+- Everything else is optional polish.
+- I changed no product file. Screenshots are in `/home/claude/work/review-b/r3/`.

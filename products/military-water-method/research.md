@@ -54,3 +54,14 @@ The product spec and the research brief are also in the Claude project ("Affilia
 
 ## Compliance choices
 No guaranteed gallons (ranges, "up to", "results vary", measure your own). No health claims beyond following CDC/EPA guidance. Electrical and water safety warnings throughout; the build never opens the refrigerant circuit. Story families are fictional and labeled; real events are cited with sources. No fake scarcity, no fake reviews. All text is original.
+
+## Grid-Down Water ($27 upsell, added 2026-12-13)
+Replaces the 30-day workbook (Dan: the workbook read like personal development, not water survival). Facts used:
+- EPA, Emergency Disinfection of Drinking Water (epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water): bleach table (6% / 8.25%); granular calcium hypochlorite: one heaping teaspoon (about 1/4 oz) in 2 gallons of water makes a stock solution of about 500 mg/L; add 1 part stock to 100 parts water (about 1 pint per 12.5 gallons); ventilated area, eye protection.
+- CDC, How to Find Clean Water in an Emergency: water heater tank, ice, toilet tank (not bowl, no chemical cleaners), canned liquids; outside sources need treatment. Ready.gov / FEMA (archived "Managing Water"): drain pipes from the lowest faucet after letting air in at the highest; water heater: power/gas off first, close the intake, open a hot tap; refill before turning on. Shut the main valve if contamination is reported.
+- Honda EU2200i specifications (powerequipment.honda.com): 1,800 W rated, 0.95 gal tank, 3.2 h at rated load, 8.1 h at 1/4 load. Used as a published example only.
+- Compressor starting surge: power-station makers (Jackery, ECOflow) and solar forums: compressors draw 2.5-3x running watts (sometimes more) at start; pure sine wave recommended. We state "at least 1,500 W surge for a 500 W machine; check the label".
+- Peak sun hours: most of the continental US 4.2-5.5 (Palmetto, from NREL PVWatts); daily kWh = kW x PSH x derate 0.75-0.85 (Unbound Solar / NREL method).
+- Generator backfeed: CDC worker-safety page and utility guides (Wisconsin DATCP, CMP): never connect to home wiring without a transfer switch/interlock by a licensed electrician. Well pumps: 1,400-2,100 starting watts (Snohomish PUD generator guide); many are 240 V.
+- IBC totes: 275 gal; translucent bottles grow algae, use UV covers or black UV-stabilized totes (NTO Tank listing); water alone ~2,290 lb (275 x 8.34). Food-grade only.
+- Asheville after Helene: nearly two months without drinkable tap water (already in Part 1 sources).

@@ -163,9 +163,9 @@ export default {
     "buyer": []
    }
   },
-  "water-from-air": {
-   "slug": "water-from-air",
-   "name": "Water From Air: The Home Water Station",
+  "military-water-method": {
+   "slug": "military-water-method",
+   "name": "Military Water Method",
    "prices": {
     "front": "$7",
     "upsell": "$27"
@@ -177,18 +177,18 @@ export default {
      "pages": 10
     },
     "main": {
-     "file": "water-from-air-home-water-station.pdf",
-     "title": "Water From Air: The Home Water Station",
+     "file": "military-water-method.pdf",
+     "title": "Military Water Method",
      "pages": 29
     },
     "upsell": {
-     "file": "never-dry-home-workbook.pdf",
-     "title": "The Never-Dry Home: 30-Day Water Independence Workbook",
-     "pages": 56
+     "file": "grid-down-water.pdf",
+     "title": "Grid-Down Water",
+     "pages": 32
     }
    },
    "clickbank": {},
-   "summary": "Your Family Doesn't Need 60 Gallons of Water a Day. It Needs About Four. — The two-minute climate check that tells you if water from air will work where you live; The buyer's checklist for the right machine, and the cheap kind to avoid; An eight-step build with a diagram and parts list; The treatment chain that makes the water safe to drink",
+   "summary": "Your Family Doesn't Need 60 Gallons of Water a Day. It Needs About Four. — The two-minute check, using any weather app, that tells you which months of the year your home can make water, before you buy a thing (Chapter 3); Why the famous \"60 gallons a day\" promise can't work, and the number that's real for your zone (Chapter 2); The one line on the box that tells you whether a machine was rated the old way or the new way, and why it changes how much water you'll get (Chapter 4); The cheap, quiet kind of machine that looks like a bargain and barely makes any water at all (Chapter 4)",
    "emails": {
     "free": [
      "Your free story: The First 72 Hours",
@@ -198,10 +198,10 @@ export default {
      "Last note about the water station"
     ],
     "buyer": [
-     "Your Home Water Station guide is here (download inside)",
+     "Your Military Water Method guide is here (download inside)",
      "Before you buy a dehumidifier, check these 3 things",
      "The habit that makes it drinking water",
-     "Want the whole water plan, one day at a time?",
+     "What happens to your station when the power goes out?",
      "Quick question (one-line reply is perfect)"
     ]
    }

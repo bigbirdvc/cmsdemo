@@ -7,6 +7,8 @@ Scope: everything listed in the brief: the 3 PDFs, product data, emails, copy.md
 
 **Round 2 verdict: PASS** (0 BLOCKER, 0 MAJOR, 1 MINOR). All 18 round-1 findings are fixed and verified; one new minor item. See section 6.
 
+**Round 3 verdict: FAIL** (0 BLOCKER, 1 MAJOR, 5 MINOR). The product was reworked to Dan's new brief (renamed "Military Water Method", new clean tech frame, new Grid-Down Water upsell). One sales claim overstates what the upsell guide delivers. See section 7.
+
 ---
 
 ## 1. Plan (written before checking)
@@ -254,3 +256,118 @@ Scope: everything listed in the brief: the 3 PDFs, product data, emails, copy.md
 - **Repo hygiene:** `git status` shows only the expected new and changed files. The stray `gift.png` and `landed.png` that appeared in the repo root during the fixes have since been removed.
 
 Round-2 scripts: `/home/claude/work/review-a/scripts/r2_*.py`. Round-2 text and renders: `/home/claude/work/review-a/r2/` and `/home/claude/work/review-a/r2b/`.
+
+---
+
+## 7. Round 3 (13 Dec 2026): new brief, re-review
+
+**Verdict: FAIL.** 0 BLOCKER, 1 MAJOR (A20), 5 MINOR (A21–A25).
+
+**Scope.** Dan's 13 Dec brief:
+- rename to "Military Water Method", with no "air" words in the title or the copy's opening;
+- no build cost on the sales page;
+- a forked "clean tech" frame with a jerrycan and a valve tank, plus a switch to compare them;
+- a new $27 upsell, Grid-Down Water;
+- Halbert and Sugarman copy versions, with structure ideas from two competitor letters;
+- regressions on every other product.
+
+**Files changed mid-review.** `data/products.json`, `data/emails.json` and the built pages were rewritten again at 01:43 while I was checking. I waited until nothing had changed for 90 seconds, compared against my earlier dumps, and re-ran every browser check on the final files. Two problems I had already logged were fixed in that edit, so they are not findings:
+- the thank-you page had shown "Grid-Down Water · 56 page PDF" (the PDF has 32 pages);
+- the upsell bullet "six no-power purification methods" now reads "(five need no power at all)".
+
+**How I checked.**
+- Read both copy versions in full, the Grid-Down Water PDF in full (32 pages), and every changed page of the free and main PDFs.
+- Rendered and viewed every Grid-Down page and the changed covers (`/home/claude/work/review-a/r3/sheet-*.png`).
+- In headless Chromium with real mouse clicks: both copy versions and both objects at 1440, 1280, 1024 and 390px, and the full flow.
+- Built a temp copy (`/tmp/cmscopy3`) and ran `npm test` there.
+- Originality checks against the four uploads, plus a phrase and religion scan against summaries of the two competitor letters.
+- Regressions against my round-2 snapshot (`/tmp/cmscopy2`).
+
+### Brief items, verified
+
+| Brief item | Result | Evidence |
+|---|---|---|
+| Remove the build cost from the sales page | **Done** | Rendered text of both versions at both widths: the only dollar amount is $7 (and $20–$55 lab tests appear nowhere). Cost is still disclosed honestly without a number: the FAQ answers "Do I need to buy anything else? Yes…", and both "not for you" lists mention buying a dehumidifier and parts. The main guide still lists costs (p14–15), which is fine. |
+| No "air" in the title or opening; reveal later | **Done** | Title "Military Water Method"; seo description has no "air". Halbert reveals at "The water was in the air around you all along." (about 700 words in); Sugarman at "It's a dehumidifier. And it's pulling water out of the air." (about 330 words in). Before those points the only hint is "on humid days" in the Halbert subhead. Gift and popup copy have no "air". Free and main PDF covers now say "Military Water Method", and the free PDF p10 points to "the Military Water Method guide". |
+| Keep colors and ebook design; only titles change | **Done** | Same sky and palette, same cream inside pages. The covers keep the glowing jar art, which matches "keep the design". |
+| Keep core.html; fork a clean tech frame | **Done** | `core.html` is byte-identical to round 2. New `cleantech.html` and `cleantech.skin.html`; `build.py` uses `CORE_LIKE = ("core","cleantech")`; CLAUDE.md documents the frame, its art spec and the switch. Rendered: 4px button radius, square bullets, corner brackets, numbered chapters (01…), technical grid, pipeline divider. Barlow and JetBrains Mono are named in the CSS; Google Fonts are blocked in this sandbox, so screenshots show fallback fonts. |
+| A solid, firm right object; jerrycan and valve tank with a switch | **Done** | Both are steel-gradient silhouettes with a dark outline and a stencil "H2O" plate, with a level window or gauge and a valve wheel. They ride a straight rail with an LVL % readout, with no float or tilt (`A-r3-objects.png`, next to the wish bottle for contrast). The switch (bottom-left, "OBJECT · JERRYCAN · VALVE TANK") swaps the object, adds `?obj=valve-tank`, and the choice survives a reload. It shows only while `status` is `draft` (it should disappear at launch). Phones hide the object, as specified. At 1440 the object stays 64px clear of the copy. |
+| Landing and burst readable at a glance | **Done** | Jerrycan: straight drop, corner brackets lock on, the button fills against a tick scale to "FULL". Valve tank: pressure pulses, a gauge snaps to "FLOW OK", then the fill (`A-r3-land-jerrycan.png`, `A-r3-land-valve-tank.png`). Real-click test: the whole button is clickable under both objects at 1440, 1024 and 390. |
+| New $27 upsell, Grid-Down Water | **Done** (see A20) | 32 pages, covering everything in the brief. Power without the grid: Ch 4–7. Bigger rain system: Ch 8, linked barrels and 275-gallon IBC totes. Finding and cleaning water with no power: Ch 2, 3 and 10. A month or more of storage: Ch 9. Contents page numbers are all correct. The old workbook PDF and its source were removed. |
+| Halbert and Sugarman versions (Ogilvy removed) | **Done** | `activeVariants: ["halbert","sugarman"]`; `?halbert` and `?sugarman` render. Halbert's story section ends with the turn line "Here's why most family water plans quietly fall short." |
+| Competitor letters: structure only, no wording, no religion | **Done, with a limit** | Neither letter's text appears in the deliverables, but I could only check against summaries. This session's network blocks both hosts, and WebFetch returns summaries, not verbatim text, so a full 8-word comparison against these two letters wasn't possible. A scan of every deliverable for their distinctive hooks (e.g. "Fight… or fade", "Not on my watch", "David's Shield", "The Horsemen ride", "well in the wilderness", "Israeli military tech", "under $150") found 0 hits. A scan for religious terms (God, Bible, scripture, prayer, faith, Noah, Joseph, manna and so on) found 0 hits. The borrowed structure is visible and allowed: a story hook, a "soldiers get water" curiosity bridge, a late reveal, "the bad news first", "why so cheap?", an imagine-it close and a FAQ. Claims are kept honest: 6–12 gallons with ranges, no 50- or 60-gallon promises, no fake price anchor, no testimonials, and "results vary" on every page. |
+
+### Findings
+
+**A20 · MAJOR · The upsell sales copy, the guide itself and one email promise to make "any water safe with no power at all", which the guide says it can't**
+- **Where:**
+  - `upsell.html` body (from `products.json` `upsell.body`): "…and making any water safe with no power at all."
+  - Grid-Down PDF p2: "knows how to make any water safe with no power at all".
+  - Grid-Down PDF p21 part opener: "Make any water safe without power".
+  - Buyer email wa-b4: "six ways to make water safe with no power at all".
+- **Evidence:** the same guide says the opposite:
+  - p8: "Boiling, bleach and ordinary filters don't remove fuel or chemicals" and "Never drink floodwater, whatever you treat it with".
+  - p24: "No home method removes fuel, chemicals or radioactive material".
+  - p23: method 6 is "Certified UV (needs a little power)".
+
+  At the point of sale, telling a buyer that any water can be made safe could lead them to drink floodwater or chemically contaminated water. It also breaks "sales copy must only promise what the PDFs contain". (The upsell bullet was already corrected to "five need no power at all" during this round, but the body and the email weren't.)
+- **Fixed looks like:** "…and making most water safe to drink without power (and knowing which water to walk away from)". Change p2, p21 and wa-b4 to match, e.g. "five ways to treat water with no power, plus one that needs only a small battery".
+
+**A21 · MINOR · The military framing overstates how armies get their water**
+- **Where:**
+  - Sugarman section 2: "That's the Military Water Method: the same principle the military relies on…".
+  - Halbert subhead: "built on the same principle armies use to make drinking water in the field".
+- **Evidence:** the main guide (p5) supports "armed forces have used and funded water-from-air machines" and DARPA's program. It doesn't support "relies on" or "use to make drinking water in the field": armies mainly purify field water, and water-from-air is a funded and tested niche. With a product name that already implies a military link, this pushes toward an implied affiliation. The disclaimer ("Not made or endorsed by any military") and the FAQ answer do help.
+- **Fixed looks like:** "the principle behind the water-from-air machines armies have funded and tested". Dan should also know that the name itself carries some ClickBank and FTC review risk (implied military connection). The disclaimer and FAQ are the right mitigation; keep them.
+
+**A22 · MINOR · Email slips after the rename**
+- Free email wa-f3: a new paragraph starts with a lowercase "the Military Water Method guide shows you how…".
+- Buyer email wa-b1: the subject is still "Your Home Water Station guide is here (download inside)".
+- **Fixed looks like:** capitalize "The"; subject "Your Military Water Method guide is here".
+
+**A23 · MINOR · An unsupported number in the Halbert bullets**
+- **Where:** Halbert "Inside the guide": "The room that can halve your output, and the spot that gives you the most (Chapter 6)".
+- **Evidence:** Chapter 6 says to avoid air-conditioned rooms, and Chapter 1 explains closed rooms. Neither gives a "halve" figure.
+- **Fixed looks like:** "The room that quietly cuts your output…".
+
+**A24 · MINOR · Grid-Down solar table: the 1,200 W row ignores the guide's own inverter losses**
+- **Where:** Grid-Down p14.
+- **Evidence:** 3.6–4.5 kWh ÷ 0.5 kW gives 7.2–9 hours before losses. After the 10–15% inverter loss the same chapter applies to the battery (and that the 400 W and 800 W rows roughly apply), it's about 6–8 hours, but the table says "About 7–9 hours". The water column (2–4½ gallons) is still within range.
+- **Fixed looks like:** "About 6–8 hours" and "About 1½–4 gallons".
+
+**A25 · MINOR · The FAQ is turned on, against the CLAUDE.md default**
+- **Where:** `products.json` `faq.enabled: true`. CLAUDE.md says new products ship with the FAQ off, and the round-1 spec said "FAQ written, off".
+- **Evidence:** the FAQ renders on both versions. Its content is accurate and useful (including "Is this a military product? No"). It may be a deliberate choice for this product.
+- **Fixed looks like:** confirm with Dan. If it stays on, note the exception in the spec.
+
+### Grid-Down Water: facts and safety checked
+- **Pool shock:** matches EPA's emergency-disinfection method (1 heaping tsp, about ¼ oz, of calcium hypochlorite per 2 gallons for stock; 1 part stock to 100 parts water). 12.5 gal ÷ 100 ≈ 1 pint ✓. It includes the oxidizer storage warning and a "CHLORINE STOCK · DO NOT DRINK" label.
+- **Bleach table:** identical to EPA's (2/8/16 drops, ⅓ and ⅔ tsp; 8.25% column). Boil 1 minute, 3 above 6,500 ft, done outdoors with no power ✓. SODIS in PET bottles of 2 L or less, 6 h, or 2 days if cloudy ✓.
+- **Generators:** outdoors, 20+ ft, never in a garage, porch or shed; CO alarms on every level; backfeeding banned; transfer switch or interlock; cool before refueling ✓.
+- **Power numbers:**
+  - Honda EU2200i about 8 h on 0.95 gal at ¼ load, which is about the station's 500 W ✓.
+  - Run-hours table: green 0.25–0.5 gal/h → 1–2, 2–4 and 3–6 gal ✓.
+  - 2,000 Wh at 10–15% loss ≈ 3.5 h ✓.
+  - Solar = panel W × 4–5 sun hours × 0.75 ✓ (but see A24).
+  - Surge at least 1,500 W, pure sine wave ✓.
+- **Storage:** a month for four ≈ 120 gal (two drums plus jugs) ✓; a year 1,460 gal ≈ 27 drums ✓; full 275-gal tote ≈ 2,290 lb of water ✓; food-grade or rebottled totes only, made opaque ✓.
+- **Outside water:** upstream, clear and moving; settle, strain, filter, disinfect; never floodwater; pool water for flushing only ✓. "Don't ration drinking water" matches FEMA ✓.
+- **Layout:** no split or overflowing blocks. The one weak spot is p6, which holds only Stage 4 plus a box and leaves most of the page empty (cosmetic, not counted).
+
+### Promises checked against the PDFs
+- **Halbert "Inside the guide" (12 bullets) and Sugarman "What's inside" (10 bullets):** every chapter reference matches the main guide. Ch 3 dew point and the 24-hour bucket test (p9–10); Ch 4 rating and thermoelectric (p12–13); Ch 6 build and the machine left unmodified (p16–17); Ch 7 treatment (p19–20); Ch 8 tests plus the lead/copper box (p21); Ch 10 cost per gallon and outages (p25); Ch 11 frost, slime and plastic taste (p26); Ch 12 card (p27). The only exception is A23's "halve".
+- **Copy and FAQ claims:** "72 milliliters per kilowatt-hour" (p6); 6–12 / 2–6 / under 2 gallons (p8); "about 470 pounds" for 56 gal ✓; "close to forty dollars" (competitor $37–$39.69 per research.md) ✓; FAQ "29-page PDF … printable station card" ✓.
+- **Upsell bullets:** power math, generators, battery and solar (Ch 4–6); timeline, hidden water, streams, ponds and springs (Ch 1–3); linked barrels and 275-gal totes, a month stored, six methods with pool shock, plan and logs (Ch 8–11 plus logs) ✓.
+- **Gift and popup:** story, hidden water and the 2-minute check (free p3–9); free PDF 10 pages ✓.
+
+### Flow and regressions (final 01:43 files)
+- **Purchase flow, 1440 and 390, real clicks:** sales → checkout $7 → upsell → $27 → `thanks.html?u=1` showing "Military Water Method · 29 page PDF" and "Grid-Down Water · 32 page PDF"; both return HTTP 200 PDFs (1,164,730 and 1,119,572 bytes). "No thanks" gives the main PDF only.
+- **Opt-ins:** popup (clean tech styling, jerrycan mini) → "Sent!" → free PDF 200. Gift page shows the "Your free story" card, "The First 72 Hours" and "Send me the free story"; submit lands on `index.html?from=gift` with the banner.
+- **Errors and layout:** 0 console errors and 0 failed requests; no horizontal overflow; the upsell isn't mentioned on the sales page ("Grid-Down" and "$27" count 0); "Results vary" on every page; ClickBank footer, thank-you and upsell lines present.
+- **Real-click buy test:** 32 of 32 pass across all 8 core and clean tech sales pages and the standalone at 1024, 1280, 1440 and 390.
+- **Other products:** every other product's sales and gift pages are byte-identical to round 2. Gift cards still show each free PDF title.
+- **Build and tests:** a rebuild in a temp copy reproduces every page, `catalog.js` (Grid-Down pages: 32), `_redirects` (both paid PDFs and all `.md` files for the new slug locked) and the CMS dashboard. `npm test` 12/12.
+- **Originality:** 0 overlapping 8-word and 6-word runs against the four uploads, except the stock phrase "a 60-day money-back guarantee". No British spellings or £.
+- **Repo hygiene:** `gift.png` and `landed.png` appeared in the repo root again during this round and were gone by the end. Keep them out of the commit.
+
+Round-3 scripts: `/home/claude/work/review-a/scripts/r3_*.py`. Renders and text: `/home/claude/work/review-a/r3/`. Evidence: `/home/claude/work/review-a/A-r3-*.png`.

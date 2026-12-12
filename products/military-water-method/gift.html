@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Military Water Method — free gift</title>
+<meta name="x-template" content="cleantech">
+<!--
+  CLEAN TECH FRAME (forked from the core frame, 2026-12-13) for survival, water and tech products: same layout, flow and data as core.html,
+  with hard edges, condensed type, mono labels, a faint technical grid, no glows, and a solid right object that runs on a straight rail
+  in firm steps (never floats or swings). Soft products (law of attraction, weight loss) stay on core.html.
+  Extra per product (theme.page): objectChoices [ids] = objects a draft page can switch between with a button (also ?obj=<id>, ?pick).
+  Every product looks "made by the same hand"; per product only these change (products.json → theme.page):
+    sky          two 3-stop gradients (a, b) the background breathes between. Keep both mid-tone: never so dark or so light that text suffers.
+    particles    soft animation behind the copy: "stars" | "bubbles" | "sparks" | "mist" | "ticks" | "embers" | "drizzle" | "none"
+    rightObject  the RIGHT ANIMATION OBJECT that floats down the right gutter and flies into the buy button: see OBJECTS below
+    burst        the RIGHT ANIMATION that fires when it lands on the button: see BURSTS below
+    colors       ink, ink2 (body text), acc (gold-like highlight), acc2 (second highlight), card (panel tint), btnInk
+  Add a new object/burst/particles by adding one entry to OBJECTS / BURSTS / PARTICLES. Everything else is shared.
+  Layout: product title top-centre above everything · hero (headline + subhead) · sections · optional FAQ · #buy (always last).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#FFF8EC;--ink2:#EDE3FF;--acc:#FFD66B;--acc2:#FF9FD0;--card:25,14,72;--btnInk:#3A1C6B;--glow:255,214,107;
+  --sky-top:#2a1a6e;--sky-mid:#4a2c96;--sky-low:#7a4cb0;
+  --fh:"Fondamento",Georgia,serif;--fb:"Nunito",system-ui,sans-serif;--fw:"Kalam",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 1.125rem/1.75 var(--fb);background:var(--sky-mid);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:#000;padding:12px 16px;z-index:100}.skip:focus{left:8px}
+
+/* sky + soft particles */
+.sky{position:fixed;inset:0;z-index:-3;
+  /* the sky blends in ALL directions: four soft colour pools drift slowly over the base gradient, each at its own stage of the a ↔ b breathing */
+  background:radial-gradient(55vmax 55vmax at var(--p0x,20%) var(--p0y,20%),var(--p0c,transparent),transparent 70%),
+    radial-gradient(60vmax 60vmax at var(--p1x,80%) var(--p1y,30%),var(--p1c,transparent),transparent 70%),
+    radial-gradient(50vmax 50vmax at var(--p2x,30%) var(--p2y,80%),var(--p2c,transparent),transparent 70%),
+    radial-gradient(65vmax 65vmax at var(--p3x,75%) var(--p3y,85%),var(--p3c,transparent),transparent 70%),
+    linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 50%,var(--sky-low) 100%)}
+.sky::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.18)} /* contrast floor for text */
+.sky.light::after{background:rgba(255,255,255,.28)}
+.parts{position:absolute;inset:0;overflow:hidden}
+.parts i{position:absolute;border-radius:50%}
+.p-stars i{background:#fff;animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+.p-bubbles i{border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-110vh)}}
+.p-mist i{animation:mist ease-in-out infinite alternate}@keyframes mist{to{transform:translateX(30vw) scaleY(1.3);opacity:.5}}
+.p-embers i{animation:rise linear infinite}
+.p-ticks i{animation:rise linear infinite}
+.p-sparks i{background:var(--acc);box-shadow:0 0 8px var(--acc);animation:drift ease-in-out infinite alternate}
+.p-drizzle i{animation:fall linear infinite;opacity:.5}@keyframes fall{from{transform:translateY(0) rotate(10deg)}to{transform:translateY(125vh) rotate(10deg)}}
+@keyframes drift{to{transform:translate(20px,-30px);opacity:.2}}
+.moon{position:absolute;left:7vw;top:12vh;width:clamp(60px,8vw,110px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFFBE8,#FFE6A8 60%,#F5C77A);box-shadow:0 0 60px 20px rgba(255,230,168,.25)}
+@media (max-width:760px){.moon{display:none}}
+#fx{position:fixed;inset:0;z-index:5;pointer-events:none;width:100%;height:100%}
+
+/* right animation object */
+.robj{position:fixed;top:0;left:0;z-index:4;width:clamp(84px,12vw,160px);will-change:transform;transition:opacity .4s;pointer-events:none} /* decorative only: never blocks clicks (e.g. on the buy button after it lands) */
+.robj.gone{opacity:0}
+.robj svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 0 18px rgba(var(--glow),.45))}
+.objform{display:flex;gap:6px;transition:opacity .4s,transform .4s}
+[hidden]{display:none!important} /* anything hidden stays hidden, whatever its display style */
+.objform.done{opacity:0;transform:translateY(-8px);pointer-events:none}
+.deskform{position:fixed;z-index:6;right:1.5vw;top:5vh;width:17vw;min-width:200px;flex-wrap:wrap;justify-content:center}
+.deskform .objin{flex-basis:100%}
+.objbtn{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--acc);color:var(--btnInk);font:800 .95rem var(--fb);cursor:pointer}
+.objin{flex:1;min-height:44px;padding:4px 6px;border:0;border-bottom:1.5px dashed var(--acc);background:transparent;color:var(--ink);font:700 clamp(1.1rem,1.6vw,1.45rem)/1.2 var(--fw);text-align:center;outline:none}
+.heroform{display:none}
+@media (max-width:760px){.robj,.objform,.hint{display:none!important}.deskform{display:none}
+  .heroform{display:flex;width:100%;margin:22px 0 0;padding:6px;border-radius:999px;background:rgba(var(--card),.6);border:1px solid var(--acc)}.heroform .objin{border-bottom:0}.hint{display:none}}
+
+/* letter layout: 1/5 · 3/5 · 1/5 */
+.letter{width:60vw;margin:0 auto;position:relative;z-index:3}
+@media (max-width:760px){.letter{width:auto;margin:0 6vw}} /* phones: no right object, copy uses the full width */
+.divider{height:70px;position:relative;margin:0;pointer-events:none}@media (min-width:900px){.divider{margin:0 -10vw}}html,body{overflow-x:clip}.divider canvas{width:100%;height:100%;display:block}
+body.has-divider .page{border-bottom:0}
+.page{padding:clamp(56px,9vh,110px) 0;border-bottom:1px dashed rgba(var(--glow),.18)}
+.kicker{font:800 .9375rem/1.3 var(--fb);color:var(--acc);margin:0 0 12px}
+.page h2{font-size:clamp(1.9rem,1.2rem + 2.6vw,3rem);margin:0 0 22px;text-shadow:0 2px 16px rgba(0,0,0,.3)}
+.page h3{font-size:clamp(1.35rem,1.1rem + 1vw,1.7rem);color:var(--acc);margin:28px 0 8px}
+.page p{margin:0 0 18px;color:var(--ink2);text-wrap:pretty}
+.drop::first-letter{float:left;font:400 4.2em/.8 var(--fh);color:var(--acc);margin:6px 10px 0 0}
+.glass{background:rgba(var(--card),.45);backdrop-filter:blur(8px);border:1px solid rgba(var(--glow),.22);border-radius:26px;padding:clamp(20px,3vw,32px)}
+.glass h3:first-child{margin-top:0}
+.sparkle-list{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
+.sparkle-list li{position:relative;padding-left:32px;color:var(--ink2)}
+.sparkle-list li::before{content:"✦";position:absolute;left:4px;top:0;color:var(--acc)}
+.chapters{counter-reset:c;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.chapters li{counter-increment:c;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline}
+.chapters li::before{content:counter(c);grid-row:span 2;font:400 2.2rem/1 var(--fh);color:var(--acc);width:1.4em;text-align:center}
+.chapters b{font:400 1.3rem var(--fh);color:var(--ink)}.chapters span{color:var(--ink2);font-size:1rem}
+.two{display:grid;gap:18px}@media (min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.slots{display:grid;gap:14px}@media (min-width:900px){.slots{grid-template-columns:repeat(3,1fr)}}
+.slot{border:1.5px dashed rgba(var(--glow),.45);border-radius:20px;padding:20px;color:var(--ink2);opacity:.7;font-style:italic;text-align:center}
+details{border-bottom:1px solid rgba(var(--glow),.22);padding:4px 0}
+summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:400 1.25rem/1.3 var(--fh)}
+summary::after{content:"✦";color:var(--acc);transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
+.inline-cta{display:inline-flex;margin-top:6px;color:var(--acc);font-weight:800;text-decoration:none;min-height:44px;align-items:center}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}.reveal.in{opacity:1;transform:none}
+
+/* title + hero */
+.ptitle{position:relative;z-index:3;text-align:center;padding:clamp(28px,6vh,56px) 5vw 0;font:400 clamp(2.2rem,1.2rem + 4vw,4.2rem)/1.05 var(--fh);color:var(--acc);text-shadow:0 0 30px rgba(var(--glow),.35)}
+@media (min-width:900px){.ptitle{padding-left:max(5vw,300px);padding-right:max(5vw,300px);text-wrap:balance}} /* long titles wrap inside the center column, clear of the right object */
+.vid{margin:30px auto 6px;display:flex;justify-content:center}
+.vid video{display:block;max-width:min(100%,720px);max-height:72vh;border-radius:22px;border:1.5px solid rgba(var(--glow),.45);box-shadow:0 0 40px rgba(var(--glow),.3);background:#000}
+.hero{min-height:calc(100svh - 120px);display:grid;align-content:start;text-align:center;padding-top:clamp(28px,5vh,56px)} /* content sits right under the title; the hero still fills the first screen, so the first divider stays below the fold */
+.hero .hl{font-size:clamp(2rem,1.1rem + 3.4vw,3.6rem);text-shadow:0 3px 24px rgba(0,0,0,.3)}
+.hero .lead{font-size:clamp(1.125rem,1rem + .5vw,1.375rem);max-width:36ch;margin:20px auto 0;color:var(--ink2)}
+.hero .hint{margin-top:30px;font:700 1.15rem/1.3 var(--fw);color:var(--acc2)}
+.scene{margin-top:34px;height:clamp(160px,26vh,240px);position:relative}.scene svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* buy section */
+.final{text-align:center;min-height:100svh;display:grid;align-content:center;justify-items:center;border:0}
+.final h2{font-size:clamp(2.2rem,1.3rem + 3.6vw,3.8rem)}
+.final .lead{max-width:36ch;margin:0 auto 26px;color:var(--ink2);font-size:1.25rem}
+.ctaitems{display:inline-grid;text-align:left;margin:0 auto 8px}
+.ctaitems:empty{display:none}
+.flying .ctaitems,.flying .priceline{opacity:.15;transition:opacity .3s}
+.priceline{font:400 clamp(1.3rem,1.1rem + .8vw,1.7rem)/1.3 var(--fh);color:var(--acc2);margin:18px auto 4px;max-width:28ch}
+.buywrap{padding:22px 30px 30px}
+.buy{min-height:72px;padding:0 clamp(26px,4vw,46px);border:0;border-radius:999px;cursor:pointer;font:800 clamp(1.05rem,.9rem + .7vw,1.4rem)/1 var(--fb);color:var(--btnInk);
+  background:linear-gradient(135deg,#fff,var(--acc) 45%,var(--acc2));box-shadow:0 0 30px rgba(var(--glow),.45),0 10px 0 rgba(0,0,0,.35);transition:transform .25s,box-shadow .4s}
+.buy:hover{transform:translateY(-3px)}.buy:active{transform:translateY(4px)}
+.buy:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.buy.gongshake{animation:gongshake .55s ease-out}@keyframes gongshake{20%{transform:translate(-5px,1px) rotate(-1deg)}40%{transform:translate(4px,-1px) rotate(1deg)}60%{transform:translate(-3px,0)}80%{transform:translate(2px,0)}}
+.buy.charged{box-shadow:0 0 70px 18px rgba(var(--glow),.75),0 10px 0 rgba(0,0,0,.35);animation:breathe 2.4s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.04)}}
+.hero .pre{margin:0 auto 18px}
+.pre{font:800 clamp(.95rem,.85rem + .4vw,1.15rem)/1.4 var(--fb);color:var(--acc2);max-width:46ch;margin:0 auto 18px;letter-spacing:.01em}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px auto 0;max-width:640px}
+@media (min-width:761px){.trust{flex-wrap:nowrap}}
+.tb{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;white-space:nowrap;border-radius:8px;border:1px solid rgba(var(--glow),.35);background:rgba(var(--card),.55);font:800 .72rem/1 var(--fb);letter-spacing:.04em;color:var(--ink2)}
+.tb svg{width:12px;height:12px;color:var(--acc)}.tb.lock{color:var(--ink)}
+.guar{display:flex;gap:16px;align-items:center;text-align:left;max-width:460px;margin:26px auto 0;padding:16px 20px;border-radius:20px;border:1px solid rgba(var(--glow),.35);background:rgba(var(--card),.45)}
+.guar svg{flex:none;width:58px;height:58px;color:var(--acc)}.guar b{font:400 1.2rem/1.2 var(--fh);color:var(--acc)}.guar p{margin:4px 0 0;font-size:.95rem;color:var(--ink2)}
+/* GIFT PAGE (gift-first flow): same frame, one short screen: title, headline, one card with the free page + email form */
+body.gift .hero{min-height:auto}body.gift .final{min-height:auto;padding-top:10px}
+body.gift .trust,body.gift .guar,body.gift .ps,body.gift .priceline,body.gift .mbar,body.gift .divider{display:none!important}
+.giftcard{max-width:520px;margin:6px auto 0;text-align:left}.giftcard h3{margin:0 0 10px!important;text-align:center}
+.optin{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.optin input{flex:1;min-width:200px;min-height:56px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(var(--glow),.5);background:rgba(0,0,0,.2);color:var(--ink);font:600 1rem var(--fb)}
+.optin input::placeholder{color:var(--ink2);opacity:.6}.optin .buy{min-height:56px;font-size:1.05rem}
+.fine{font-size:.85rem;color:var(--ink2);opacity:.8;text-align:center;margin:12px 0 0}
+/* exit popup in the product's look: small, with the right object as a mini illustration */
+.modal .card.styled{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--sky-top),var(--sky-mid) 60%,var(--sky-low));border:1.5px solid rgba(var(--glow),.55);box-shadow:0 0 50px rgba(var(--glow),.35);max-width:400px;padding:26px 26px 22px}
+.modal .card.styled .popobj{width:84px;margin:-4px auto 4px}.modal .card.styled .popobj svg{width:100%;display:block;filter:drop-shadow(0 0 14px rgba(var(--glow),.5))}
+.modal .card.styled .popkick{font:800 .8rem/1 var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--acc2);margin:0 0 8px}
+.modal .card.styled h3{font-size:1.45rem}.modal .card.styled form{display:flex;flex-direction:column;gap:10px}.modal .card.styled input{margin:6px 0 0;border-radius:999px;text-align:center}
+.ps{max-width:42ch;margin:40px auto 0;text-align:left;font:700 1.15rem/1.5 var(--fw);color:var(--ink2)}.ps b{color:var(--acc)}
+.midcta{text-align:center;padding:6px 0 0}.midcta a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--acc);color:var(--acc);font:800 1rem var(--fb);text-decoration:none;background:rgba(var(--card),.4)}
+.midcta a:hover{background:var(--acc);color:var(--btnInk)}
+.review{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;text-align:left;font-style:normal;opacity:1}
+.review img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--acc)}.review b{display:block;color:var(--acc);font-style:normal;margin-top:6px}
+.secure{margin:14px 0 0;font-size:.95rem;font-style:italic;color:var(--ink2);opacity:.95}
+.foot{font-size:.8125rem;color:var(--ink2);opacity:.65;max-width:46ch;margin:60px auto 0}
+.mbar{display:none}
+@media (max-width:760px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(var(--card),.9);backdrop-filter:blur(10px);border:1px solid var(--acc);transform:translateY(140%);transition:transform .45s}
+  .mbar.show{transform:none}.mbar span{font:700 1rem var(--fw);color:var(--ink2)}
+  .mbar a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:linear-gradient(135deg,#fff,var(--acc) 45%,var(--acc2));color:var(--btnInk);font:800 .95rem var(--fb);text-decoration:none}}
+
+/* shared modals (exit popup + checkout from frame.js) */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}.modal.open{display:flex}
+.modal .card{background:rgb(var(--card));border:1.5px solid var(--acc);border-radius:24px;max-width:440px;width:100%;padding:30px;text-align:center;color:var(--ink)}
+.modal h3{font:400 1.6rem/1.2 var(--fh);margin:0 0 10px;color:var(--acc)}.modal p{color:var(--ink2)}
+.modal input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--acc);background:rgba(0,0,0,.25);color:var(--ink);font-size:1rem;margin:14px 0}
+.modal .btn{border:0;cursor:pointer;min-height:48px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,#fff,var(--acc) 45%,var(--acc2));color:var(--btnInk);font:800 1rem var(--fb)}
+.modal .btn.ghost{background:none;color:var(--ink2);text-decoration:underline}
+.modal .x{float:right;background:none;border:0;color:var(--ink2);font-size:1.4rem;cursor:pointer;margin:-14px -10px 0 0}
+.modal .demo-note{font-size:.75rem;opacity:.7}.modal .dl{display:block;padding:14px;border:1px solid var(--acc);border-radius:12px;margin:12px 0;color:var(--ink);text-decoration:none}.modal .dl b{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+/* ================= CLEAN TECH overrides (sharper, firmer, structured) ================= */
+:root{--fh:"Barlow Condensed","Arial Narrow",sans-serif;--fb:"Barlow",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;--fw:"JetBrains Mono",ui-monospace,monospace;--r:4px}
+body{font:400 1.125rem/1.7 var(--fb)}
+h1,h2,h3{font-weight:700;letter-spacing:.005em}
+.sky::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 100%)}
+.p-drizzle i{animation-name:fallct}@keyframes fallct{from{transform:translateY(0)}to{transform:translateY(125vh)}}
+.robj svg{filter:drop-shadow(0 8px 0 rgba(0,0,0,.28))}
+.ptitle{font:700 clamp(2rem,1.1rem + 3.4vw,3.8rem)/1 var(--fh);text-transform:uppercase;letter-spacing:.05em;text-shadow:none}
+.hero .hl{text-shadow:none;line-height:1.02;font-size:clamp(2.1rem,1.2rem + 3.4vw,3.8rem)}
+.pre{font:700 clamp(.8rem,.75rem + .25vw,.95rem)/1.5 var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.kicker{font:700 .78rem/1.3 var(--fm);letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:9px;height:9px;background:var(--acc);flex:none}
+.final .kicker{justify-content:center}
+.page{border-bottom:1px solid rgba(var(--glow),.14)}
+.page h2{text-shadow:none;line-height:1.04}
+.page h3{font:700 clamp(1.3rem,1.1rem + .8vw,1.6rem)/1.15 var(--fh);letter-spacing:.01em}
+.drop::first-letter{font:700 3.6em/.8 var(--fh)}
+.glass{border-radius:var(--r);backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(var(--card),.74);border:1px solid rgba(var(--glow),.26);position:relative}
+.glass::before,.glass::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--acc);pointer-events:none}
+.glass::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.glass::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.sparkle-list li{padding-left:28px}.sparkle-list li::before{content:"";width:8px;height:8px;background:var(--acc);top:.66em;left:4px}
+.chapters li::before{content:counter(c,decimal-leading-zero);font:700 1.5rem/1 var(--fm);width:2em}
+.chapters b{font:700 1.3rem/1.2 var(--fh)}
+.slot{border-radius:var(--r)}
+summary{font:700 1.25rem/1.3 var(--fh)}summary::after{content:"+";font:700 1.3rem var(--fm)}details[open] summary::after{transform:none;content:"−"}
+.reveal{transform:translateY(14px);transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1)}
+.vid video{border-radius:var(--r);box-shadow:none}
+.hero .hint{font:700 .95rem/1.3 var(--fm)}
+.buy{border-radius:var(--r);font:700 clamp(1rem,.9rem + .6vw,1.3rem)/1 var(--fm);letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(180deg,#fff 0%,var(--acc) 55%,color-mix(in srgb,var(--acc) 78%,#000) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 8px 0 rgba(0,0,0,.42);transition:transform .12s,box-shadow .12s}
+.buy:hover{transform:translateY(-2px)}.buy:active{transform:translateY(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.42)}
+.buy.charged{animation:none;box-shadow:0 0 0 3px var(--acc2),0 8px 0 rgba(0,0,0,.42)}
+.priceline{font:700 clamp(1.3rem,1.1rem + .8vw,1.7rem)/1.25 var(--fh)}
+.tb{border-radius:2px;font-family:var(--fm);font-weight:700}
+.guar{border-radius:var(--r)}.guar b{font:700 1.2rem/1.2 var(--fh)}
+.ps{font:500 1.05rem/1.6 var(--fb);margin-top:34px}.ps b{font-family:var(--fm)}
+.midcta a{border-radius:var(--r);font:700 .85rem var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.optin input{border-radius:var(--r)}
+.modal .card{border-radius:6px}.modal .btn,.modal input,.modal .dl{border-radius:var(--r)}.modal h3{font:700 1.6rem/1.15 var(--fh)}
+.modal .card.styled .popkick{font-family:var(--fm)}.modal .card.styled input{border-radius:var(--r)}.modal .card.styled .popobj svg{filter:none}
+.buy.clunk{animation:clunk .32s steps(4,end)}@keyframes clunk{25%{transform:translateY(4px)}50%{transform:translateY(-2px)}75%{transform:translateY(1px)}}
+.mbar{border-radius:6px}.mbar a{border-radius:var(--r);font-family:var(--fm);text-transform:uppercase}.mbar span{font:700 .85rem var(--fm)}
+/* the rail the object runs on, with a level readout */
+.rail{position:fixed;top:14vh;bottom:14vh;width:10px;z-index:3;pointer-events:none;border-left:1px solid rgba(var(--glow),.32);
+  background:repeating-linear-gradient(180deg,rgba(var(--glow),.38) 0 1px,transparent 1px 24px) left/6px 100% no-repeat}
+.rail b{position:absolute;left:0;transform:translateX(-50%);padding:4px 7px;border:1px solid rgba(var(--glow),.45);border-radius:2px;background:rgba(var(--card),.88);font:700 .68rem/1 var(--fm);letter-spacing:.1em;color:var(--acc);white-space:nowrap}
+body.gift .rail{display:none}
+/* draft-only switch between right objects */
+.objswitch{position:fixed;left:14px;bottom:14px;z-index:9;display:flex;align-items:center;gap:0;border:1px solid var(--acc);background:rgba(var(--card),.92);border-radius:var(--r);font:700 .72rem/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.objswitch span{padding:0 10px}.objswitch button{min-height:38px;padding:0 12px;border:0;border-left:1px solid rgba(var(--glow),.4);background:none;color:var(--ink);font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.objswitch button[aria-pressed="true"]{background:var(--acc);color:var(--btnInk)}
+@media (max-width:760px){.rail,.objswitch{display:none}} /* phones show no right object, so no switch either */
+</style>
+</head>
+<body data-page="gift" data-template="cleantech">
+<a class="skip" href="#buy">Skip to buy</a>
+<div class="sky" aria-hidden="true"><div class="parts" id="parts"></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<form class="objform deskform" id="oF" hidden><input class="objin" id="oI" maxlength="16"><button class="objbtn" type="submit"></button></form>
+<div class="robj" id="robj" aria-hidden="true"></div>
+<div class="rail" id="rail" aria-hidden="true"><b id="railv"></b></div>
+
+<h1 class="ptitle" id="ptitle"></h1>
+<main class="letter" id="main">
+  <section class="page hero" id="p1">
+    <p class="pre" id="pre" hidden></p>
+    <h2 class="hl" id="hl"></h2>
+    <div class="vid" id="vid" hidden><video id="vidEl" controls playsinline preload="metadata"></video></div>
+    <p class="lead" id="sub"></p>
+    <p class="hint" id="hint" hidden></p>
+    <form class="objform heroform" id="oF2" hidden><input class="objin" id="oI2" maxlength="16"><button class="objbtn" type="submit"></button></form>
+  </section>
+  <!-- sections render here -->
+  <section class="page final" id="buy">
+    <p class="kicker">Ready when you are!</p>
+    <h2 id="ctaH"></h2>
+    <p class="lead" id="ctaL"></p>
+    <ul class="sparkle-list ctaitems" id="ctaItems"></ul>
+    <p class="priceline" id="ctaPrice" hidden></p>
+    <div class="buywrap"><button class="buy" id="buyBtn" type="button"></button></div>
+    <p class="secure">Secure checkout · Instant access · 60-day money-back guarantee.</p>
+    <div class="trust" aria-label="Payment and security">
+      <span class="tb lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z" fill="currentColor"/></svg>Sold securely via ClickBank</span>
+      <span class="tb">Visa</span><span class="tb">Mastercard</span><span class="tb">Amex</span><span class="tb">Discover</span><span class="tb">PayPal</span>
+    </div>
+    <div class="guar" id="guar"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/><text x="32" y="30" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="currentColor">60</text><text x="32" y="42" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="7" fill="currentColor" letter-spacing=".5">DAY</text></svg>
+      <div><b>60-day money-back guarantee</b><p>Try it for 60 days. If it's not for you, ask for a refund within 60 days of purchase and you'll get every cent back.</p></div></div>
+    <p class="ps" id="ps" hidden></p>
+    <p class="foot" id="foot"></p>
+  </section>
+</main>
+<div class="mbar" id="mbar"><span id="mName"></span><a href="#buy" id="mBuy"></a></div>
+<p id="sr" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+<script>window.PRODUCT={"slug": "military-water-method", "name": "Military Water Method", "status": "draft", "theme": {"palette": {"bg": "#0b2233", "surface": "#123448", "ink": "#eefaff", "muted": "#a9cfdc", "accent": "#7fe3f0", "accent2": "#ffd58a"}, "motifs": ["dewjar", "raindrop", "tank"], "scroller": "water-level", "page": {"sky": {"a": ["#123d57", "#1f607c", "#3b8ca3"], "b": ["#1a4870", "#2e7397", "#5ba6b6"]}, "particles": "drizzle", "rightObject": "jerrycan", "burst": "gauge-fill", "divider": "pipeline", "colors": {"ink": "#F4FBFF", "ink2": "#DCEFF5", "acc": "#FFD58A", "acc2": "#9BEAF5", "card": "#0B2A3E", "glow": "#9BEAF5", "btnInk": "#0B2A3E"}, "objectChoices": ["jerrycan", "valve-tank"]}, "ebook": {"sky": ["#081B2A", "#0F3A52", "#1D5F7A", "#3A8BA0", "#86BFC4", "#F2CB8E"], "gold": "#FFD58A", "rose": "#9BEAF5", "cream": "#F4FBFF", "card": "#0B2A3E", "line": "#7CC9D8", "texture": "rain", "rule": "drops", "inside": {"head": "#0E4766", "kick": "#C2563A", "amber": "#B7791F", "ink": "#16324A", "ink2": "#4A6A80", "line": "#D3E6EC", "paper": "#FDFBF5"}}}, "pdfs": {"free": {"file": "free-first-72-hours.pdf", "title": "The First 72 Hours", "source": ["military-water-method/style.html", "military-water-method/free.html"], "runhead": "The First 72 Hours", "pages": 10}, "main": {"file": "military-water-method.pdf", "title": "Military Water Method", "source": ["military-water-method/style.html", "military-water-method/main-1.html", "military-water-method/main-2.html"], "runhead": "Military Water Method \u00b7 The Home Water Station", "pages": 29}, "upsell": {"file": "grid-down-water.pdf", "title": "Grid-Down Water", "source": ["military-water-method/style.html", "military-water-method/grid-down.html"], "runhead": "Grid-Down Water \u00b7 Military Water Method", "pages": 32}}, "template": "cleantech", "variants": {"halbert": {"eyebrow": "For anyone who's ever wondered what their family would drink if the tap stopped tomorrow", "headline": "Your Family Doesn't Need 60 Gallons of Water a Day. It Needs About Four.", "subhead": "Here's a simple home method, built on the same idea as the water machines armies have funded and tested, that can make that much clean water on humid days with a machine you can buy this weekend.", "body": ["A case of bottled water is about three gallons. For a family of four, that's less than a day.", "The Military Water Method shows you how to make your own clean drinking water at home, safely, with honest numbers for your climate."], "bullets": ["The two-minute check, using any weather app, that tells you which months of the year your home can make water, before you buy a thing (Chapter 3)", "Why the famous \"60 gallons a day\" promise can't work, and the number that's real for your zone (Chapter 2)", "The one line on the box that tells you whether a machine was rated the old way or the new way, and why it changes how much water you'll get (Chapter 4)", "The cheap, quiet kind of machine that looks like a bargain and barely makes any water at all (Chapter 4)"], "close": "It's $7, about what you'd pay for two cases of bottled water.", "ps": "Tonight, open your weather app and look for one number: the dew point. If it reads 65\u00b0F or higher, your home is surrounded by water you could be collecting. Chapter 3 shows you what to do with that number. 60-day money-back guarantee. Results vary.", "sections": [{"type": "prose", "kicker": "Dear friend,", "heading": "It's 6:40 on a Tuesday evening.", "dropcap": true, "paras": ["You're rinsing a pan at the kitchen sink when the faucet coughs, spits, and goes quiet.", "You try the bathroom. Nothing. Your phone buzzes: a water main has failed across town, and when service comes back, everyone must boil their water until further notice.", "You drive to the store. The water aisle is bare metal shelves and a torn bit of shrink-wrap. A man in the next aisle is loading his cart with sparkling water, because it's all that's left.", "This isn't a movie. It's ordinary, and it keeps happening.", "In February 2021, a winter storm disrupted water service for about 14.6 million people in Texas. A week later, more than 8.7 million were still being told to boil their tap water. In 2024, after Hurricane Helene, Asheville, North Carolina, went almost two months before its tap water was safe to drink again.", "Nobody in those places was careless. Pipes break, plants flood, power fails, and then the lab tests take days.", "Maybe there's a case of bottled water in your garage, and you've told yourself that's handled. A case is about three gallons. For a family of four, that's less than a day.", "Here's why most family water plans quietly fall short."]}, {"type": "panel", "kicker": "Why most water plans fall short", "heading": "Three gaps nobody mentions.", "items": [{"title": "Not enough stored", "text": "The official emergency minimum is a gallon per person per day, for at least three days, and two weeks is better. Most homes have a fraction of that, and it's heavy, bulky and goes stale if nobody rotates it."}, {"title": "Nothing to refill it", "text": "Stored water runs out. Then you're back in line at the store, along with everyone else in town, hoping the truck came."}, {"title": "Gadgets that overpromise", "text": "Some survival guides promise up to 60 gallons a day from a backyard build. The physics says otherwise, and the letdown sends people right back to square one, with less money and no water."}]}, {"type": "prose", "kicker": "So why not just store more?", "heading": "Because water is heavy, and filters don't make it.", "paras": ["Two weeks of water for a family of four is 56 gallons. That's about 470 pounds, a stack of jugs as tall as your fridge, and every one of them needs emptying and refilling every six months.", "Most people start, get to a few cases, and stop. Life gets busy. The jugs get pushed behind the paint cans.", "And those clever survival straws and pump filters? They're worth having, but they don't make a single drop. They clean water you've already got. When there's nothing in the jug and nothing in the tap, a filter is just a tube.", "What a household really needs is something that refills itself: a source that keeps making clean water between emergencies, so the jugs are full when the next one hits.", "Which brings me to a question I couldn't stop thinking about."]}, {"type": "prose", "kicker": "A better question", "heading": "Where do soldiers get water when there's no tap?", "paras": ["Water is the heaviest thing an army carries. Every gallon weighs more than eight pounds, and moving it to troops is slow, expensive and dangerous.", "So for decades, armed forces have looked for ways to make drinking water right where they stand. They've used and funded machines that do exactly that, and in 2019 the US military's research agency, DARPA, launched a whole program to make them smaller and lighter.", "These machines don't drill wells. They don't need a river. They don't need a truck to arrive.", "And the simplest version of the idea has been sitting in American hardware stores for years, doing the job quietly, while its owners pour the results down the drain.", "Here's what it is."]}, {"type": "prose", "kicker": "The method", "heading": "The water was in the air around you all along.", "paras": ["Pour a glass of iced tea on a muggy afternoon. Within a minute the outside of the glass is wet.", "That water didn't leak through the glass. It came out of the air. Warm, humid air always carries water as invisible vapor, and when it touches something cold enough, some of that vapor turns back into liquid.", "Most water-from-air machines, from the big commercial units to the ones armies have used, work exactly that way: pull air over a cold coil, collect the drips, and send the drier air back out. (The newest military designs also soak water out of the air with absorbent materials.)", "Now here's the part most people never notice. An ordinary home dehumidifier does the same thing. It pulls water out of the air all day, then sends it into a bucket or down a drain.", "The Military Water Method is the home version of that principle: a store-bought dehumidifier, set up the right way, plus a simple treatment routine that makes its water safe to drink. No welding, no wiring and no taking anything apart.", "It isn't magic, and it isn't unlimited. But on a humid day, it can make enough clean drinking water for a family."]}, {"type": "list", "kicker": "The honest numbers", "heading": "What one machine really makes.", "intro": "Fed fresh, humid air and run all day, one modern 50-pint machine can make roughly:", "items": ["Hot and sticky days (dew point 65\u00b0F or higher): about 6\u201312 gallons", "Mild, somewhat humid days (dew point 50\u201364\u00b0F): about 2\u20136 gallons", "Cool or dry days: under 2 gallons, so store and catch water instead"], "outro": "These are our estimates, worked out from official test conditions and published ratings, and the guide shows you how to measure your own. The official emergency rule is one gallon per person per day, so on a humid day one machine can cover a family of four. Results vary."}, {"type": "prose", "kicker": "Why buy, not build", "heading": "The homemade versions look clever. They barely make water.", "paras": ["You'll find plenty of plans online for building your own water maker: copper coils in ice chests, little thermoelectric chips, computer fans and duct tape.", "They're lovely science projects. But when a team of engineering students built and measured one, it made about 72 milliliters of water per kilowatt-hour, which is a few tablespoons for the same electricity a decent dehumidifier turns into well over a quart.", "A modern dehumidifier is mass-produced, efficient, safety-tested and sealed at the factory, with a compressor designed to do exactly this job all day. You can buy one in most towns. That's why this method starts at the store, not in the garage, and why the machine is never taken apart."]}, {"type": "panel", "kicker": "What other guides skip", "heading": "Three questions, answered honestly.", "items": [{"title": "Will it work where I live?", "text": "Your local weather decides almost everything. A two-minute check with any weather app tells you your zone, and which months are worth it, before you spend a cent."}, {"title": "Is the water actually safe?", "text": "Not straight from the machine. The guide walks you through filtering and disinfecting every drop, and a lab test that proves your setup works."}, {"title": "What happens when the power goes out?", "text": "The machine needs electricity, so the guide pairs it with stored water and gives you an honest plan for outages: generators used safely, batteries, and what to expect from each."}]}, {"type": "list", "kicker": "How it works", "heading": "Pull. Purify. Protect.", "intro": "", "items": ["Pull: set up the machine so it collects water from fresh, humid air into a covered, food-grade raw tank", "Purify: filter and disinfect every drop the way the CDC recommends, and have it lab-tested before everyday drinking, then once a season", "Protect: store it clean and dated, keep the station clean, and know what you'll do when the grid goes down"], "outro": "One afternoon to set up. About ten minutes a day to treat the water. The machine is never opened or modified."}, {"type": "prose", "kicker": "A morning with your station", "heading": "Ten minutes, with your coffee.", "paras": ["Here's what it looks like once it's running. You walk out to the porch or garage with a clean jug. The raw tank has filled overnight.", "You pour that water through your certified filter, add the right number of drops of plain bleach (or boil it), and wait half an hour. Then it goes into a clean jug with today's date on the tape, and onto the shelf.", "Once a week you wash the raw tank. Once a month you sanitize the hose and tank. Every couple of weeks you rinse the machine's air filter. That's it. The guide gives you the exact amounts, a printable card to tape by the machine, and a short troubleshooting table for the day something looks off."]}, {"type": "list", "kicker": "Inside the guide", "heading": "Here's some of what you'll discover.", "intro": "", "items": ["The two-minute check, using any weather app, that tells you which months of the year your home can make water, before you buy a thing (Chapter 3)", "Why the famous \"60 gallons a day\" promise can't work, and the number that's real for your zone (Chapter 2)", "The one line on the box that tells you whether a machine was rated the old way or the new way, and why it changes how much water you'll get (Chapter 4)", "The cheap, quiet kind of machine that looks like a bargain and barely makes any water at all (Chapter 4)", "The room that quietly cuts your output, and the spot that gives you the most (Chapter 6)", "Why you never open the machine up, and the build that leaves it exactly as it came from the store (Chapter 6)", "The two-tank rule that keeps raw water and drinking water from ever touching (Chapters 6 and 9)", "The four-step treatment chain, based on CDC guidance, that turns raw water into drinking water every morning (Chapter 7)", "The lab test that proves your setup works, and exactly what to do if lead or copper ever shows up (Chapter 8)", "What each gallon costs to make at average US electricity prices, worked out for you (Chapter 10)", "What to do the minute the power goes out, so your water plan doesn't go out with it (Chapter 10)", "The printable station card: the whole guide on one page, taped by the machine (Chapter 12)"]}, {"type": "chapters", "kicker": "Contents", "heading": "Twelve chapters, 29 pages.", "items": [{"title": "Water Out of Thin Air", "text": "How it works in plain words, and why a store-bought machine beats a home-made coil."}, {"title": "The 60-Gallon Myth", "text": "The energy math behind the big promises, and the 4-gallon truth."}, {"title": "Will It Work Where You Live?", "text": "The two-minute climate check, region by region, plus a 24-hour bucket test."}, {"title": "Choose Your Machine", "text": "The buyer's checklist, and the cheap kind to avoid."}, {"title": "Your Parts List", "text": "Every part and what to look for on the label."}, {"title": "Build It in an Afternoon", "text": "Eight steps and one clear diagram, with the machine left exactly as it came."}, {"title": "Make It Safe to Drink", "text": "The treatment chain: filter, then boil, bleach or certified UV."}, {"title": "Test It, Then Keep It Clean", "text": "Which lab tests to get, when to repeat them, and a simple cleaning schedule."}, {"title": "Store It Right", "text": "The two-tank rule, labels, dates and how much to keep."}, {"title": "Power, Costs and Blackouts", "text": "What each gallon costs to make, and your options when the grid goes down."}, {"title": "Troubleshooting", "text": "Quick fixes for the common problems."}, {"title": "Your Station Card", "text": "The whole guide on one printable page, plus your three-layer water plan."}]}, {"type": "twoCol", "kicker": "Is this for you?", "heading": "Honest answers, before you buy.", "left": {"title": "It's a good fit if\u2026", "items": ["You live somewhere humid for at least part of the year", "You want a water plan that refills itself", "You'd rather know the real numbers than hear a sales pitch", "You're happy to spend ten minutes a day treating water"]}, "right": {"title": "It's not for you if\u2026", "items": ["You want unlimited water from nothing", "You live in a desert and want water all year from this alone", "You won't treat the water before drinking it", "You'd rather not buy a dehumidifier and a few hardware-store parts"]}}, {"type": "list", "kicker": "What you won't find", "heading": "No tricks, no hacks, no miracle numbers.", "intro": "Some guides in this space lean on scare tactics and big claims. This one doesn't:", "items": ["No opening the machine or touching its sealed cooling system (that's dangerous, and in the US it's work for certified technicians)", "No wiring hacks, and no running a generator anywhere near an open door", "No promises of unlimited water, and no outputs you can't check yourself", "No made-up reviews: you'll only see real ones here, once readers send them in"]}, {"type": "prose", "kicker": "What it's worth", "heading": "Compare it to the alternatives.", "paras": ["Commercial water-from-air units can cost thousands of dollars. Hauling bottled water for a family adds up every week, and it's the first thing to vanish from the shelves when trouble hits.", "This guide shows you how to set up a home station with a machine you can buy at an ordinary hardware or appliance store, and how to make its water safe. The guide itself costs $7, once."]}, {"type": "prose", "kicker": "Picture this", "heading": "Next time the tap goes quiet.", "paras": ["Your phone buzzes with the boil-water notice, and this time you just nod.", "There's a row of dated jugs on the shelf. Out on the porch the station is humming, and the raw tank is already filling. You know your zone, your numbers and your routine. Tomorrow morning you'll filter, disinfect and top up the jugs, the way you always do.", "Nobody in your house is driving around looking for water. That's the whole point."]}, {"type": "reviews", "kicker": "Readers", "heading": "From people who built their station.", "items": []}, {"type": "price", "kicker": "The price", "heading": "One guide. Seven dollars.", "paras": ["It's $7, once. No subscription."], "items": ["Military Water Method: The Home Water Station (29-page PDF)", "The two-minute climate check, the buyer's checklist and the eight-step build with a diagram", "The treatment chain, the lab-test guide and the printable station card", "Instant download; read it on any phone, tablet or computer, or print it"]}]}, "sugarman": {"eyebrow": "What armies figured out, and what your hardware store already sells", "headline": "The Water Machine Hiding in Plain Sight", "subhead": "Armies have spent years on the idea behind it. You can buy one at the hardware store this weekend. Here's what it really does, what it can't do, and how to make what it makes safe to drink.", "body": ["It's sitting in hardware stores right now, and most of the people who own one pour its most valuable product down the drain.", "The Military Water Method shows you how to keep it, make it safe and put it to work for your family."], "bullets": ["The room that quietly cuts your output, and the spot that gives you the most (Chapter 6)", "Why you never open the machine up, and the build that leaves it exactly as it came from the store (Chapter 6)", "The two-tank rule that keeps raw water and drinking water from ever touching (Chapters 6 and 9)", "The four-step treatment chain, based on CDC guidance, that turns raw water into drinking water every morning (Chapter 7)"], "close": "It's $7. If it isn't for you, you get every cent back.", "ps": "Here's a two-minute experiment for tonight. Open your weather app and find the dew point. If it's 65\u00b0F or higher, the machine in this guide could be making drinking water at your house right now. 60-day money-back guarantee. Results vary.", "sections": [{"type": "prose", "kicker": "Let me tell you about a machine.", "heading": "Most people who own one throw away its best work.", "dropcap": true, "paras": ["It's ordinary. It's boxy. It sits in the corner of a basement or a laundry room, and it hums.", "You can buy one at most hardware and appliance stores. Millions of American homes already have one.", "And every day it runs, it produces something that armies have spent years and serious money trying to produce in the field. Something that disappears from store shelves within hours of a storm warning.", "Then its owner carries the bucket to the sink and pours it away.", "I'll tell you exactly what the machine is in a moment. But first, you deserve the bad news. Most guides like this one hide it until after you've paid."]}, {"type": "prose", "kicker": "First, the bad news", "heading": "Four things this machine can't do.", "paras": ["It can't make 60 gallons a day. Some guides promise that from a single home build. The energy math says no, and Chapter 2 shows you why in plain numbers.", "It can't do much in dry or cold weather. In the desert in July, or in a chilly basement in January, the output drops to a trickle.", "It can't run without electricity. When the power goes out, it stops too, unless you give it power from a generator or a battery.", "And its water isn't safe to drink straight from the machine. It has to be filtered and disinfected first.", "Still here? Good. Because once you know those four limits, what's left is genuinely useful."]}, {"type": "prose", "kicker": "So what is it?", "heading": "It's a dehumidifier. And it's pulling water out of the air.", "paras": ["Think about a glass of iced tea on a muggy afternoon. Within a minute, the outside of the glass is wet.", "That water came out of the air. Warm, humid air carries water as invisible vapor. When it touches something cold, some of that vapor turns back into liquid. That's dew. That's a sweating glass. And that's a dehumidifier: a fan pulls air over a cold coil, water drips into a bucket, and drier air blows back out.", "Most water-from-air machines, from commercial units costing thousands of dollars to the ones armies have used, work the same way. (Some of the newest military designs soak water out of the air with absorbent materials instead.)", "A dehumidifier isn't sold as a water maker. Nobody at the store will tell you it can be one. But the water it collects is real, and with the right setup and a simple treatment routine, it can become drinking water.", "That's the Military Water Method: the principle behind the machines armies have funded and tested, scaled down to a machine you can carry out of the store yourself."]}, {"type": "prose", "kicker": "Why not build your own?", "heading": "I looked at the do-it-yourself versions first.", "paras": ["The internet is full of plans for homemade water makers. Copper coils in coolers. Tiny thermoelectric chips with a fan stuck on top.", "They're fun to build. They're also terrible at making water. One college engineering team measured theirs at about 72 milliliters per kilowatt-hour. That's a few tablespoons, for the same electricity a decent dehumidifier turns into well over a quart.", "There's a reason. Moving the heat out of water vapor takes real work, and a compressor does that work far better than anything you can wire up on a workbench. So the method uses a factory-sealed, safety-tested machine, exactly as it comes out of the box."]}, {"type": "list", "kicker": "How much?", "heading": "The numbers, honestly.", "intro": "Fed fresh, humid air and run all day, one modern 50-pint machine can make roughly:", "items": ["About 6\u201312 gallons on hot, sticky days (dew point 65\u00b0F or higher)", "About 2\u20136 gallons on mild, somewhat humid days (dew point 50\u201364\u00b0F)", "Under 2 gallons when it's cool or dry"], "outro": "Those are our estimates, from official test conditions and published ratings, and the guide shows you how to measure your own. Now compare them with what you actually need. The official emergency rule is one gallon per person per day. A family of four needs about four. On a humid day, one machine can cover that. Results vary."}, {"type": "prose", "kicker": "Where's the water?", "heading": "One number on your weather app tells you.", "paras": ["Forget the humidity percentage. It rises and falls all day with the temperature and doesn't tell you much on its own.", "The number that matters is the dew point. It tells you how much water the air around your house is actually carrying. At 65\u00b0F or above, the air feels sticky, and a machine fills fast. Between 50 and 64, it's slower. Below that, there's little to collect.", "That's why location matters so much. The Gulf Coast and the Southeast are humid for much of the year. Much of the Midwest and East is humid in summer. The desert Southwest is dry most of the time. Chapter 3 walks you through your own numbers month by month, so you know exactly when your station will earn its keep."]}, {"type": "prose", "kicker": "Why this matters", "heading": "The tap is more fragile than it looks.", "paras": ["In February 2021, a winter storm disrupted water service for about 14.6 million people in Texas. A week later, more than 8.7 million were still under boil-water notices.", "In 2024, after Hurricane Helene, Asheville, North Carolina, waited almost two months for its tap water to be safe to drink again.", "Stored water carries you through the first days. But stored water runs out. A station that refills it whenever the weather is humid changes the math."]}, {"type": "list", "kicker": "The method", "heading": "Three steps. Pull, Purify, Protect.", "intro": "", "items": ["Pull: set up the machine, unmodified, so it fills a covered, food-grade raw tank from fresh, humid air", "Purify: filter and disinfect every drop following CDC guidance, and get a certified lab test before everyday drinking, then once a season", "Protect: store it in clean, dated jugs, keep the station clean, and plan for power outages"], "outro": "It takes an afternoon to set up and about ten minutes a day to run. You never open the machine or touch its sealed cooling system."}, {"type": "prose", "kicker": "The safety part", "heading": "Why the water needs ten minutes of care.", "paras": ["Water that condenses on a cold coil starts out very clean, almost like distilled water. The trouble starts a second later.", "On its way to you, the water runs over the coil and drip pan, through a hose and into a tank. Dust and mold spores settle on those surfaces, a slimy film of bacteria can grow wherever water sits, and metal parts can add traces of metals.", "None of that is a reason to give up. It's a reason to treat every drop: a certified filter, then boiling, plain bleach or certified UV, the way the CDC describes for emergency water. Then one lab test proves your setup works, and a seasonal retest keeps it honest.", "It's ten minutes a day. The guide gives you the routine, the bleach drops, the cleaning schedule and what to do if a test ever comes back wrong."]}, {"type": "list", "kicker": "What's inside", "heading": "Twenty-nine pages. No filler.", "intro": "A few of the things you'll find:", "items": ["How to read your weather app like an engineer: the one number that predicts your output (Chapter 3)", "The 24-hour bucket test that tells you what your machine makes, in your home, before you build anything (Chapter 3)", "The buyer's checklist, including the capacity rating trick that fools a lot of shoppers (Chapter 4)", "Why the small, cheap, quiet machines are the worst choice for making water (Chapter 4)", "The eight-step build, with a diagram, and not one screw removed from the machine (Chapter 6)", "How to keep raw water and drinking water apart for good (Chapters 6 and 9)", "The daily treatment routine, with exact bleach drops and boiling times (Chapter 7)", "Which lab tests to order, what they cost, and what the results mean (Chapter 8)", "The real cost per gallon at average US electricity prices (Chapter 10)", "Troubleshooting: frost on the coil, slime in the hose, a plastic taste and more (Chapter 11)"]}, {"type": "chapters", "kicker": "Contents", "heading": "Twelve short chapters.", "items": [{"title": "Water Out of Thin Air", "text": "How it works in plain words, and why a store-bought machine beats a home-made coil."}, {"title": "The 60-Gallon Myth", "text": "The energy math behind the big promises, and the 4-gallon truth."}, {"title": "Will It Work Where You Live?", "text": "The two-minute climate check, region by region, plus a 24-hour bucket test."}, {"title": "Choose Your Machine", "text": "The buyer's checklist, and the cheap kind to avoid."}, {"title": "Your Parts List", "text": "Every part and what to look for on the label."}, {"title": "Build It in an Afternoon", "text": "Eight steps and one clear diagram, with the machine left exactly as it came."}, {"title": "Make It Safe to Drink", "text": "The treatment chain: filter, then boil, bleach or certified UV."}, {"title": "Test It, Then Keep It Clean", "text": "Which lab tests to get, when to repeat them, and a simple cleaning schedule."}, {"title": "Store It Right", "text": "The two-tank rule, labels, dates and how much to keep."}, {"title": "Power, Costs and Blackouts", "text": "What each gallon costs to make, and your options when the grid goes down."}, {"title": "Troubleshooting", "text": "Quick fixes for the common problems."}, {"title": "Your Station Card", "text": "The whole guide on one printable page, plus your three-layer water plan."}]}, {"type": "twoCol", "kicker": "Honestly", "heading": "Who should, and shouldn't, buy this.", "left": {"title": "Buy it if\u2026", "items": ["Your summers are humid, or you have a humid season", "You want water that refills itself between emergencies", "You like knowing how things work", "You'll treat the water every day"]}, "right": {"title": "Skip it if\u2026", "items": ["You were hoping for 60 gallons a day", "You live somewhere dry all year", "You want to drink water straight from a machine", "You don't want to buy a dehumidifier and a few hardware-store parts"]}}, {"type": "prose", "kicker": "Imagine it's August", "heading": "A hot, sticky week, and a full shelf.", "paras": ["The air outside feels like a wet towel. Your neighbors are running their air conditioners and complaining about the humidity.", "You're quietly pleased about it. Every muggy night, the machine on your porch fills its tank. Every morning, ten minutes of treatment turns that into dated jugs of drinking water. The shelf in the garage is full, and the oldest jugs are going to the garden.", "Then a storm warning comes through. Other people head to the store. You check your shelf, top up a couple of jugs, and charge the batteries. That's the difference a refilling source makes."]}, {"type": "prose", "kicker": "Why so cheap?", "heading": "Seven dollars. Here's why.", "paras": ["A guide like this could be priced much higher. Some water guides charge close to forty dollars.", "We'd rather this be in as many homes as possible, so it costs about the same as two cases of bottled water. If it isn't for you, ask for a refund within 60 days and you'll get every cent back."]}, {"type": "reviews", "kicker": "Readers", "heading": "From people who built their station.", "items": []}, {"type": "price", "kicker": "The price", "heading": "Seven dollars, once.", "paras": ["It's $7, once. No subscription."], "items": ["Military Water Method: The Home Water Station (29-page PDF)", "The two-minute climate check, the buyer's checklist and the eight-step build with a diagram", "The treatment chain, the lab-test guide and the printable station card", "Instant download; read it on any phone, tablet or computer, or print it"]}]}}, "activeVariants": ["halbert", "sugarman"], "activeVariantsAt": "2026-12-13T08:00:00Z", "reviews": [], "video": {"enabled": false, "file": "presenter.mp4"}, "clickbank": {"front": "", "upsell": "", "flowId": ""}, "popup": {"headline": "Wait, take the free story: The First 72 Hours", "body": "Two families, one storm, one street, and what a simple water plan changes. A free 10-page PDF with a 2-minute water check, straight to your inbox."}, "upsell": {"headline": "One more thing: when the grid goes down, too.", "body": "Your station needs electricity. Grid-Down Water shows you how to keep clean water coming through a long outage: powering the station without the grid, catching and storing far more, and making most water safe to drink without power (and knowing which water to walk away from).", "bullets": ["The power math, plus generators used safely and battery-and-solar setups sized honestly: what each gallon of fuel or each panel really gives you", "The grid-down timeline, the hidden water in your house, and how to treat water from streams, ponds and springs", "Bigger rain systems (linked barrels and 275-gallon totes), a month of stored water, six purification methods (five need no power at all), including the long-storage pool-shock method, and a household plan with logs"]}, "gift": {"eyebrow": "Free \u00b7 a 10-minute read", "headline": "Two Families. One Storm. Who Still Has Clean Water at Hour 72?", "subhead": "A free short story about the first three days of a boil-water notice, and the simple three-layer water plan that changed everything for one family.", "bullets": ["An hour-by-hour story of two families of four on the same street", "The hidden water already in your house, and how to reach it safely", "Your 2-minute water check: what you need, what you have, and how to make more at home"], "bridge": "Your free story is on its way. Before you go\u2026", "kicker": "Your free story", "button": "Send me the free story"}, "cta": {"heading": "Set it up this weekend.", "line": "Your own clean drinking water, made at home on humid days.", "showPriceLine": true}, "disclaimer": "For general information and emergency preparedness. Not engineering, electrical, medical or public-health advice. Not made or endorsed by any military. Water you make must be treated, and tested before regular drinking. Output depends on your climate, equipment and care. Results vary.", "faq": {"enabled": true, "heading": "A few things people ask.", "items": [{"q": "Does this really work?", "a": "Yes. It's the same thing that makes a cold glass sweat, and it's exactly what a dehumidifier does. How much water you get depends mostly on how humid your weather is, which is why the guide starts with a two-minute climate check."}, {"q": "How much water will I get?", "a": "Our estimate for one 50-pint machine fed fresh air: about 6\u201312 gallons a day in hot, sticky weather, 2\u20136 in mild weather and under 2 when it's cool or dry. Results vary, and the guide shows you how to measure your own."}, {"q": "Is the water safe to drink?", "a": "Not straight from the machine. The guide's treatment chain (filter, then boil, bleach or certified UV, following CDC guidance) makes it drinkable, and we recommend a certified lab test before everyday drinking, then once a season."}, {"q": "Do I need to buy anything else?", "a": "Yes. This is a guide, not a kit. You'll need an ordinary dehumidifier and a few hardware-store parts (a drinking-water-safe hose, a food-grade tank, a certified filter and clean jugs). The guide tells you exactly what to look for."}, {"q": "Is this a military product?", "a": "No. It isn't made or endorsed by any military. It uses the same principle that military water-from-air machines rely on, scaled down to a store-bought home machine."}, {"q": "Will it work in a blackout?", "a": "Only with power, from a generator used safely outdoors or a large battery. That's why the guide pairs the station with stored water, which needs no power at all."}, {"q": "Do I need to be handy?", "a": "No. You connect a hose, cut a hole in a lid and follow eight steps. The machine is never opened or modified."}, {"q": "What do I get?", "a": "A 29-page PDF with twelve short chapters, a build diagram, a parts checklist, a troubleshooting table and a printable station card. Read it on any device or print it."}]}, "seo": {"description": "The Military Water Method: make about four gallons of clean drinking water a day at home in humid weather, with honest numbers for your climate and CDC-based water treatment."}};window.CONFIG={"flow": {"frontPrice": 7, "upsellPrice": 27, "buyLabel": "Download Now: ${price}", "steps": ["salespage", "exit-popup (free 1-page)", "checkout", "upsell", "thank-you + downloads + email"], "type": "split", "types": {"sales-first": "Sales page first (popup gift as fallback) \u2014 best for affiliate / email / warm traffic", "gift-first": "Free gift first, then the $ offer on the thank-you step \u2014 best for cold paid traffic", "split": "Split test 50/50 \u2014 the Stats tab shows which earns more per visitor"}}, "copywriters": [{"id": "halbert", "name": "Gary Halbert", "note": "Conversational, story-led, direct"}, {"id": "ogilvy", "name": "David Ogilvy", "note": "Factual, calm, research-first"}, {"id": "schwartz", "name": "Eugene Schwartz", "note": "Awareness-level, mass desire"}, {"id": "sugarman", "name": "Joe Sugarman", "note": "Slippery slide, curiosity"}, {"id": "kennedy", "name": "Dan Kennedy", "note": "No-BS, urgency, offers"}, {"id": "hopkins", "name": "Claude Hopkins", "note": "Scientific advertising, specifics"}], "abTest": {"activeVariants": ["halbert", "ogilvy"], "split": "even"}, "integrations": {"payments": {"provider": "ClickBank", "status": "demo", "note": "Demo checkout until clickbank.vendor + per-product item numbers are set; then real ClickBank order links, a verified INS webhook (netlify/functions/clickbank-ins.js) and checked downloads (netlify/functions/download.js)."}, "email": {"provider": "Kit (ConvertKit)", "status": "demo", "note": "Placeholder. Connect with an API key later; MailerLite also fits."}, "hosting": {"provider": "Netlify", "status": "demo", "note": "Tracking calls go to a stub; pages work on GitHub Pages or any static host for now."}, "statsPull": {"schedule": "every 24h", "status": "demo (fake data)", "script": "scripts/pull_stats.py"}}, "business": {"_note": "Shown on every page footer, the thank-you page, emails and the legal pages. Replace the placeholders with your real details.", "name": "[Your Business Name]", "supportEmail": "support@yourdomain.com", "address": "[Street, City, State ZIP, Country]", "jurisdiction": "[State, Country]", "refundDays": 60, "legalUpdated": "December 9, 2026"}, "site": {"url": "https://bigbirdvc.github.io/cmsdemo", "_note": "Live site address: used for canonical/share links and the legal page links. Change when moving to your own domain."}, "clickbank": {"_note": "ClickBank page requirements. vendor = your ClickBank account nickname (turns on the ClickBank Trust Badge on sales, upsell and thank-you pages). Check the disclaimer against the current text in your ClickBank account.", "_live_note": "Live mode turns on per product once vendor is set here AND the product has clickbank.front (its ClickBank item number) in products.json. Then checkout links send only the item number, and paid PDFs are delivered by the download function after it checks the purchase. Needs Netlify env CLICKBANK_SECRET_KEY and the INS URL set in ClickBank (see CLAUDE.md > Going live on Netlify).", "vendor": "", "orderSupportUrl": "https://www.clkbank.com", "billingName": "CLKBANK*COM", "disclaimer": "ClickBank is the retailer of products on this site. CLICKBANK\u00ae is a registered trademark of Click Sales Inc., a Delaware corporation located at 1444 S. Entertainment Ave., Suite 410 Boise, ID 83709, USA and used by permission. ClickBank's role as retailer does not constitute an endorsement, approval or review of these products or any claim, statement or opinion used in promotion of these products."}};</script>
+<script src="../../design/frame.js"></script>
+<script>
+{
+let S=window.FRAME_SALES;
+if(!S){ // frame.js didn't finish (e.g. a sandboxed preview blocks the gift-first redirect): show the sales page anyway
+  const P0=window.PRODUCT,C0=window.CONFIG,v0=((P0.activeVariants||C0.abTest.activeVariants).find(v=>P0.variants[v])||Object.keys(P0.variants)[0]),fp0=+((((JSON.parse(localStorage.getItem('cms_overrides')||'{}').products||{})[P0.slug]||{}).prices||{}).front||(P0.prices&&P0.prices.front)||C0.flow.frontPrice),pr='$'+(fp0%1===0?String(fp0):fp0.toFixed(2));
+  S={product:P0,variant:v0,copy:P0.variants[v0],price:pr,buyLabel:C0.flow.buyLabel.replace('${price}',pr),faq:P0.faq||{enabled:false,items:[]},banner:'',buy:()=>{location.href='upsell.html'}};}
+const P=S.product, c=S.copy, root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=Object.assign({sky:{a:['#2a1a6e','#4a2c96','#7a4cb0'],b:['#3a2386','#7a46a8','#b06aa0']},particles:'stars',rightObject:'jerrycan',burst:'gauge-fill',colors:{}},P.theme.page||{});
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+for(const [k,v] of Object.entries(T.colors)) root.style.setProperty('--'+k, /^#/.test(v)&&['card','glow'].includes(k)?hex(v).join(','):v);
+
+/* ---------- PARTICLES (soft background animation) ---------- */
+const PARTICLES={
+  stars:()=>Array.from({length:150},()=>{const s=Math.random()<.15?3:2;return `<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${s}px;height:${s}px;animation-delay:${(Math.random()*3).toFixed(2)}s;opacity:${(.4+Math.random()*.6).toFixed(2)}"></i>`}).join(''),
+  bubbles:()=>Array.from({length:40},()=>{const s=6+Math.random()*22;return `<i style="left:${Math.random()*100}%;top:${100+Math.random()*20}%;width:${s}px;height:${s}px;animation-duration:${(14+Math.random()*18).toFixed(1)}s;animation-delay:-${(Math.random()*30).toFixed(1)}s"></i>`}).join(''),
+  sparks:()=>Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:3px;height:3px;animation-duration:${(3+Math.random()*4).toFixed(1)}s"></i>`).join(''),
+  ticks:()=>Array.from({length:70},()=>{const up=Math.random()<.55;return `<i style="left:${Math.random()*100}%;top:${100+Math.random()*20}%;width:2px;height:${6+Math.random()*14}px;border-radius:1px;background:${up?'#4FE3A5':'#FF7A8A'};opacity:.35;animation-duration:${(16+Math.random()*20).toFixed(1)}s;animation-delay:-${(Math.random()*36).toFixed(1)}s"></i>`}).join(''),
+  mist:()=>Array.from({length:7},(_,i)=>`<i style="left:${-20+Math.random()*80}%;top:${10+i*13}%;width:${50+Math.random()*40}vw;height:${10+Math.random()*10}vh;border-radius:50%;background:radial-gradient(ellipse,rgba(255,236,210,.10),transparent 70%);animation-duration:${(40+Math.random()*30).toFixed(0)}s;animation-delay:-${(Math.random()*60).toFixed(0)}s"></i>`).join(''),
+  embers:()=>Array.from({length:45},()=>{const s=2+Math.random()*3;return `<i style="left:${Math.random()*100}%;top:${100+Math.random()*20}%;width:${s}px;height:${s}px;background:${Math.random()<.5?'#FFB347':'#FF6A3D'};box-shadow:0 0 8px #FF9A3D;opacity:.7;animation-duration:${(12+Math.random()*16).toFixed(1)}s;animation-delay:-${(Math.random()*28).toFixed(1)}s"></i>`}).join(''),
+  drizzle:()=>Array.from({length:45},()=>{const h=10+Math.random()*16;return `<i style="left:${Math.random()*100}%;top:-12%;width:1.4px;height:${h.toFixed(0)}px;border-radius:1px;background:linear-gradient(rgba(235,250,255,0),rgba(235,250,255,.6));animation-duration:${(5+Math.random()*6).toFixed(1)}s;animation-delay:-${(Math.random()*11).toFixed(1)}s"></i>`}).join(''), // water: a faint, slow drizzle
+  none:()=>''};
+$('parts').className='parts p-'+T.particles; $('parts').innerHTML=(PARTICLES[T.particles]||PARTICLES.none)();
+if(T.scheme==='light'){root.style.colorScheme='light';document.querySelector('.sky').classList.add('light')}
+if(T.moon) $('parts').insertAdjacentHTML('afterend','<div class="moon"></div>');
+
+/* ---------- RIGHT ANIMATION OBJECTS (same glow, size and float path; different object) ---------- */
+const OBJECTS={
+  /* CLEAN TECH objects: ONE solid silhouette, dark outline (#0B1A24, ~2px), brushed-steel linear gradients (never soft glows),
+     one hard highlight stripe, a stencil plate (Saira Stencil + mono) as the personality detail, and one live mechanical part. */
+  jerrycan:{name:'Jerrycan',arrive:'rail',burst:'gauge-fill', // WATER (clean tech): a steel water can; its sight window fills as you scroll and the status LED blinks
+    svg:()=>`<svg viewBox="0 0 120 170"><defs>
+      <linearGradient id="jc-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#536B7B"/><stop offset=".2" stop-color="#B9CAD4"/><stop offset=".48" stop-color="#8EA3B1"/><stop offset="1" stop-color="#465C6B"/></linearGradient>
+      <linearGradient id="jc-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CCD9E1"/><stop offset="1" stop-color="#7B91A0"/></linearGradient>
+      <linearGradient id="jc-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6F8FC"/><stop offset="1" stop-color="#2B8FB8"/></linearGradient>
+      <clipPath id="jc-win"><rect x="85" y="52" width="10" height="92" rx="1.5"/></clipPath></defs>
+      <rect x="32" y="12" width="62" height="24" rx="3" fill="url(#jc-top)" stroke="#0B1A24" stroke-width="2"/>
+      <rect x="37" y="17" width="14" height="10" rx="1.5" fill="#0B1A24"/><rect x="56" y="17" width="14" height="10" rx="1.5" fill="#0B1A24"/><rect x="75" y="17" width="14" height="10" rx="1.5" fill="#0B1A24"/>
+      <path d="M20 36L22 22h12l2 14z" fill="url(#jc-top)" stroke="#0B1A24" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="19" y="13" width="18" height="9" rx="2" fill="#FFD58A" stroke="#0B1A24" stroke-width="2"/>
+      <rect x="16" y="34" width="88" height="124" rx="7" fill="url(#jc-steel)" stroke="#0B1A24" stroke-width="2.2"/>
+      <path d="M26 46L74 146M74 46L26 146" stroke="#0B1A24" stroke-opacity=".3" stroke-width="7"/><path d="M27.5 44L75.5 144M75.5 44L27.5 144" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/>
+      <path d="M16 50h88M16 142h88" stroke="#0B1A24" stroke-opacity=".35" stroke-width="1.5"/>
+      <rect x="84" y="51" width="12" height="94" rx="2" fill="#0B1A24" fill-opacity=".75" stroke="#0B1A24" stroke-width="1.5"/>
+      <g clip-path="url(#jc-win)"><rect class="lvl" x="85" y="100" width="10" height="44" fill="url(#jc-w)"/><rect class="lvlTop" x="85" y="100" width="10" height="1.6" fill="#fff"/></g>
+      <path d="M79 60h4M79 78h4M79 96h4M79 114h4M79 132h4" stroke="#0B1A24" stroke-width="1.6"/>
+      <rect x="30" y="80" width="44" height="30" rx="2" fill="#E6EEF2" stroke="#0B1A24" stroke-width="1.8"/>
+      <text x="52" y="98" text-anchor="middle" font-family="'Saira Stencil One',Impact,sans-serif" font-size="15" fill="#0B1A24">H2O</text>
+      <text x="52" y="106.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="5.6" letter-spacing=".2" fill="#0B1A24">20L · READY</text>
+      <rect x="21" y="40" width="3.5" height="112" fill="#fff" opacity=".42"/>
+      <circle class="led" cx="98" cy="42" r="2.8" fill="#4FE3A5" stroke="#0B1A24" stroke-width="1"/></svg>`,
+    update:(el,p,t)=>{const h=6+p*86,y=145-h,l=el.querySelector('.lvl'),tp=el.querySelector('.lvlTop'),led=el.querySelector('.led');if(!l)return;
+      l.setAttribute('y',y.toFixed(1));l.setAttribute('height',h.toFixed(1));tp.setAttribute('y',(y-.8).toFixed(1));led.setAttribute('opacity',Math.floor(t/650)%2?1:.25)}},
+  'valve-tank':{name:'Valve tank',arrive:'rail',burst:'pressure', // WATER (clean tech): a bolted steel tank; the sight glass fills, the valve wheel turns and the gauge needle climbs as you scroll; the outlet drips
+    svg:()=>{const tk=[-120,-90,-60,-30,0,30,60,90,120].map(a=>{const r=a*Math.PI/180;return `M${(60+Math.sin(r)*8.5).toFixed(2)} ${(16-Math.cos(r)*8.5).toFixed(2)}L${(60+Math.sin(r)*11).toFixed(2)} ${(16-Math.cos(r)*11).toFixed(2)}`}).join('');
+      return `<svg viewBox="0 0 120 170"><defs>
+      <linearGradient id="vt-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#536B7B"/><stop offset=".2" stop-color="#B9CAD4"/><stop offset=".48" stop-color="#8EA3B1"/><stop offset="1" stop-color="#465C6B"/></linearGradient>
+      <linearGradient id="vt-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6F8FC"/><stop offset="1" stop-color="#2B8FB8"/></linearGradient>
+      <clipPath id="vt-glass"><rect x="29" y="49" width="8" height="76" rx="4"/></clipPath></defs>
+      <path d="M30 140v18M90 140v18" stroke="#0B1A24" stroke-width="4.5"/><rect x="22" y="156" width="16" height="5" rx="1" fill="#0B1A24"/><rect x="82" y="156" width="16" height="5" rx="1" fill="#0B1A24"/>
+      <rect x="57" y="24" width="6" height="11" fill="#7B91A0" stroke="#0B1A24" stroke-width="1.6"/>
+      <circle cx="60" cy="16" r="13" fill="#F4F8FA" stroke="#0B1A24" stroke-width="2.2"/>
+      <path d="${tk}" stroke="#0B1A24" stroke-width="1.3"/><path d="M66.4 8.3A10 10 0 0 1 69.8 14" stroke="#2FBF71" stroke-width="2.6" fill="none"/>
+      <g class="ndl"><path d="M60 16V6.5" stroke="#C2563A" stroke-width="2" stroke-linecap="round"/></g><circle cx="60" cy="16" r="2.1" fill="#0B1A24"/>
+      <rect x="22" y="40" width="76" height="92" rx="3" fill="url(#vt-steel)" stroke="#0B1A24" stroke-width="2.2"/>
+      <rect x="17" y="32" width="86" height="10" rx="2" fill="url(#vt-steel)" stroke="#0B1A24" stroke-width="2"/>
+      <rect x="17" y="130" width="86" height="10" rx="2" fill="url(#vt-steel)" stroke="#0B1A24" stroke-width="2"/>
+      <g fill="#0B1A24" opacity=".7">${[24,36,48,60,72,84,96].map(x=>`<circle cx="${x}" cy="37" r="1.5"/><circle cx="${x}" cy="135" r="1.5"/>`).join('')}</g>
+      <path d="M22 70h76M22 102h76" stroke="#0B1A24" stroke-opacity=".32" stroke-width="1.5"/>
+      <rect x="28" y="48" width="10" height="78" rx="5" fill="#0B1A24" fill-opacity=".75" stroke="#0B1A24" stroke-width="1.5"/>
+      <g clip-path="url(#vt-glass)"><rect class="lvl" x="29" y="90" width="8" height="35" fill="url(#vt-w)"/><rect class="lvlTop" x="29" y="90" width="8" height="1.5" fill="#fff"/></g>
+      <path d="M40 56h4M40 74h4M40 92h4M40 110h4" stroke="#0B1A24" stroke-width="1.5"/>
+      <rect x="50" y="62" width="40" height="30" rx="2" fill="#E6EEF2" stroke="#0B1A24" stroke-width="1.8"/>
+      <text x="70" y="80" text-anchor="middle" font-family="'Saira Stencil One',Impact,sans-serif" font-size="15" fill="#0B1A24">H2O</text>
+      <text x="70" y="88.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="6" letter-spacing=".6" fill="#0B1A24">POTABLE</text>
+      <rect x="88" y="45" width="3.5" height="82" fill="#fff" opacity=".4"/>
+      <rect x="96" y="113" width="18" height="8" fill="url(#vt-steel)" stroke="#0B1A24" stroke-width="1.6"/><rect x="108" y="119" width="6" height="7" fill="#7B91A0" stroke="#0B1A24" stroke-width="1.6"/>
+      <rect x="102" y="102" width="4" height="12" fill="#7B91A0" stroke="#0B1A24" stroke-width="1.2"/>
+      <g class="whl"><circle cx="104" cy="100" r="10" fill="none" stroke="#0B1A24" stroke-width="5.5"/><circle cx="104" cy="100" r="10" fill="none" stroke="#FFD58A" stroke-width="3"/>
+        <path d="M104 90v20M94 100h20" stroke="#0B1A24" stroke-width="3.6"/><path d="M104 90.5v19M94.5 100h19" stroke="#FFD58A" stroke-width="1.8"/><circle cx="104" cy="100" r="3" fill="#0B1A24"/></g>
+      <path class="drip" d="M111 128q2.6 3.6 0 5.6q-2.6-2 0-5.6z" fill="#BFEFF7" stroke="#0B1A24" stroke-width=".8"/></svg>`},
+    update:(el,p,t)=>{const h=5+p*70,y=125-h,l=el.querySelector('.lvl');if(!l)return;l.setAttribute('y',y.toFixed(1));l.setAttribute('height',h.toFixed(1));el.querySelector('.lvlTop').setAttribute('y',(y-.7).toFixed(1));
+      el.querySelector('.ndl').setAttribute('transform',`rotate(${(-120+p*225).toFixed(1)} 60 16)`);el.querySelector('.whl').setAttribute('transform',`rotate(${(p*540).toFixed(1)} 104 100)`);
+      const c=(t%2600)/2600,d=el.querySelector('.drip');d.setAttribute('transform',`translate(0 ${(c<.55?0:(c-.55)/.45*30).toFixed(1)})`);d.setAttribute('opacity',c<.55?Math.min(1,c/.3):1-(c-.55)/.45)}},
+  'wish-bottle':{arrive:'pour',label:'love',input:{placeholder:'love',aria:'What do you want to manifest?',button:'Wish',hint:'Write your wish by the bottle, then press Wish →',done:w=>'Your wish, '+w+', is in the bottle.'},
+    svg:w=>`<svg viewBox="0 0 120 170"><defs><radialGradient id="bg" cx="50%" cy="62%" r="55%"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".55" stop-color="#FFD66B" stop-opacity=".85"/><stop offset="1" stop-color="#FF9FD0" stop-opacity=".35"/></radialGradient><radialGradient id="halo"><stop offset="0" stop-color="#FFE9A0" stop-opacity=".6"/><stop offset="1" stop-color="#FFE9A0" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="60" cy="108" r="74" fill="url(#halo)"/><path d="M46 34h28v14q0 6 6 10q26 16 26 50q0 52-46 52q-46 0-46-52q0-34 26-50q6-4 6-10z" fill="url(#bg)" stroke="#FFF3D0" stroke-width="2.5"/>
+      <rect x="42" y="18" width="36" height="20" rx="5" fill="#B9773F"/><path d="M44 38q16 6 32 0" stroke="#E25C8E" stroke-width="4" fill="none"/><ellipse cx="42" cy="84" rx="6" ry="15" fill="#fff" opacity=".55" transform="rotate(20 42 84)"/>
+      <g transform="translate(96 58) rotate(14)"><rect x="-26" y="0" width="52" height="18" rx="3" fill="#FFF3D6" stroke="#D9B878"/><text x="0" y="13" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="11" fill="#7B3FE4">Manifest?</text></g>
+      <text class="lbl" x="60" y="118" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="16" fill="#6A2E7A">${esc(w)}</text></svg>`},
+  'tape-reel':{arrive:'drop',
+    svg:()=>`<svg viewBox="0 0 120 170"><defs>
+      <radialGradient id="t-halo"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#FFE3EA" stop-opacity="0"/></radialGradient>
+      <linearGradient id="t-case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F2DDE3"/></linearGradient>
+      <radialGradient id="t-face" cx="40%" cy="36%"><stop offset="0" stop-color="#FBD0DC"/><stop offset=".6" stop-color="#E58AA3"/><stop offset="1" stop-color="#C55A78"/></radialGradient>
+      <pattern id="t-ticks" width="8" height="12" patternUnits="userSpaceOnUse"><rect width="8" height="12" fill="#FFFDF5"/><path d="M0 0h6M0 6h3.5" stroke="#B8A99A" stroke-width=".9"/></pattern></defs>
+      <circle cx="60" cy="62" r="72" fill="url(#t-halo)"/>
+      <rect class="tape" x="51" y="92" width="18" height="10" fill="url(#t-ticks)" stroke="#E7DCCB" stroke-width="1"/>
+      <rect class="tapeEnd" x="46" y="98" width="28" height="8" rx="2.5" fill="#D9708C" stroke="#FFF3D0" stroke-width="2.5"/>
+      <rect x="16" y="20" width="88" height="80" rx="26" fill="url(#t-case)" stroke="#FFF3D0" stroke-width="2.5"/>
+      <rect x="44" y="14" width="22" height="9" rx="4" fill="#D9708C" stroke="#FFF3D0" stroke-width="2.5"/>
+      <circle cx="60" cy="58" r="25" fill="url(#t-face)" stroke="#FFF3D0" stroke-width="2.5"/>
+      <g stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"><path d="M60 36v6M60 74v6M38 58h6M76 58h6"/><path d="M44.5 42.5l3 3M72.5 70.5l3 3M44.5 73.5l3-3M72.5 45.5l3-3" stroke-width="1.4"/></g>
+      <circle cx="60" cy="58" r="9" fill="#FFFDF8" stroke="#FFF3D0" stroke-width="2.5"/><circle cx="60" cy="58" r="3" fill="#D9708C"/>
+      <ellipse cx="34" cy="38" rx="9" ry="4.5" fill="#fff" opacity=".8" transform="rotate(-35 34 38)"/>
+      <g transform="translate(100 34) rotate(14)"><path d="M-6 -4l4 6" stroke="#E9D6A8" stroke-width="1"/><rect x="-14" y="0" width="30" height="15" rx="3" fill="#FFF3D6" stroke="#D9B878"/><text x="1" y="11.5" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="9" fill="#C55A78">Today?</text></g>
+      <path d="M86 84l1.6 3.2 3.2 1.6-3.2 1.6-1.6 3.2-1.6-3.2-3.2-1.6 3.2-1.6z" fill="#fff"/></svg>`,
+    update:(el,p,t,state)=>{const h=state==='float'?10+p*260:6;const a=el.querySelector('.tape'),b=el.querySelector('.tapeEnd');if(a){a.setAttribute('height',h.toFixed(1));b.setAttribute('y',(92+h-4).toFixed(1))}}},
+  'retro-monitor':{arrive:'crtoff',
+    svg:()=>`<svg viewBox="0 0 120 170"><defs>
+      <radialGradient id="m-halo"><stop offset="0" stop-color="#7DFFC8" stop-opacity=".45"/><stop offset="1" stop-color="#7DFFC8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="m-case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF5E6"/><stop offset=".7" stop-color="#DCD2B8"/><stop offset="1" stop-color="#C4B997"/></linearGradient>
+      <radialGradient id="m-scr" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#0F3A2C"/><stop offset=".7" stop-color="#061710"/><stop offset="1" stop-color="#020604"/></radialGradient>
+      <pattern id="m-scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#4FE3A5" opacity=".07"/></pattern></defs>
+      <circle cx="60" cy="72" r="76" fill="url(#m-halo)"/>
+      <path d="M42 110h36l8 22H34z" fill="url(#m-case)" stroke="#FFF3D0" stroke-width="2.5"/><rect x="24" y="130" width="72" height="11" rx="5" fill="url(#m-case)" stroke="#FFF3D0" stroke-width="2.5"/>
+      <rect x="4" y="16" width="112" height="98" rx="16" fill="url(#m-case)" stroke="#FFF3D0" stroke-width="2.5"/>
+      <rect x="14" y="25" width="92" height="72" rx="12" fill="#9C9276" opacity=".5"/>
+      <rect x="16" y="27" width="88" height="68" rx="11" fill="url(#m-scr)" stroke="#8C8470" stroke-width="1.5"/>
+      <rect x="16" y="27" width="88" height="68" rx="11" fill="url(#m-scan)"/>
+      <text x="24" y="50" font-family="ui-monospace,Menlo,monospace" font-weight="700" font-size="13" fill="#4FE3A5" style="filter:drop-shadow(0 0 3px #4FE3A5)">&gt;<tspan class="typed" font-size="9" dx="4"></tspan><tspan class="cur">_</tspan></text>
+      <path d="M24 64h30M24 74h20" stroke="#4FE3A5" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22 31q30-8 60 0" stroke="#fff" stroke-opacity=".18" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g stroke="#B5AC93" stroke-width="1.5" stroke-linecap="round"><path d="M20 104h14M20 108h14"/></g>
+      <circle cx="100" cy="105" r="3.2" fill="#4FE3A5" style="filter:drop-shadow(0 0 4px #4FE3A5)"/>
+      <ellipse cx="22" cy="22" rx="8" ry="3" fill="#fff" opacity=".7" transform="rotate(-20 22 22)"/>
+      <g transform="translate(96 22) rotate(12)"><rect x="-14" y="-6" width="30" height="24" rx="1.5" fill="#FFE97A" stroke="#E2C84A"/><text x="1" y="5" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="7.5" fill="#6B5A10">Learn</text><text x="1" y="13" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="7.5" fill="#6B5A10">first!</text></g></svg>`,
+    update:(el,p,t,state)=>{const cur=el.querySelector('.cur'),ty=el.querySelector('.typed');if(!cur)return;cur.setAttribute('opacity',(Math.floor(t/500)%2)?0:1);
+      const words=['learn','size','stop','demo','journal'],w=words[Math.min(words.length-1,Math.floor(p*words.length))];if(ty.textContent!==w)ty.textContent=w}},
+  'temple-gong':{arrive:'pendulum',
+    svg:()=>`<svg viewBox="0 0 120 170"><defs>
+      <radialGradient id="g-halo"><stop offset="0" stop-color="#FFD89A" stop-opacity=".6"/><stop offset="1" stop-color="#FFC46B" stop-opacity="0"/></radialGradient>
+      <radialGradient id="g-disc" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#F7C25A"/><stop offset=".8" stop-color="#D9822A"/><stop offset="1" stop-color="#A8561A"/></radialGradient>
+      <radialGradient id="g-boss" cx="38%" cy="35%"><stop offset="0" stop-color="#FF9A7A"/><stop offset="1" stop-color="#A82818"/></radialGradient></defs>
+      <circle cx="60" cy="96" r="74" fill="url(#g-halo)"/>
+      <g class="swing"><path d="M60 14v22" stroke="#E0442B" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="14" r="4" fill="#E0442B" stroke="#FFF3D0" stroke-width="2.5"/>
+        <path d="M54 40q6-6 12 0" stroke="#E0442B" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="60" cy="94" r="44" fill="url(#g-disc)" stroke="#FFF3D0" stroke-width="2.5"/>
+        <circle cx="60" cy="94" r="31" fill="none" stroke="#A8561A" stroke-opacity=".45" stroke-width="1.6"/>
+        <circle cx="60" cy="94" r="11" fill="url(#g-boss)" stroke="#FFF3D0" stroke-width="1.8"/><ellipse cx="56" cy="90" rx="3.4" ry="2" fill="#fff" opacity=".6"/>
+        <ellipse cx="42" cy="74" rx="11" ry="5.5" fill="#fff" opacity=".55" transform="rotate(-35 42 74)"/>
+        <path d="M86 66l2 4.4 4.4 2-4.4 2-2 4.4-2-4.4-4.4-2 4.4-2z" fill="#fff" opacity=".9"/>
+        <g transform="translate(96 40) rotate(12)"><path d="M-10 -4l6 6" stroke="#E9D6A8" stroke-width="1"/><rect x="-14" y="0" width="30" height="15" rx="3" fill="#FFF3D6" stroke="#D9B878"/><text x="1" y="11.5" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="9" fill="#A82818">Begin?</text></g></g></svg>`,
+    update:(el,p,t)=>{const g=el.querySelector('.swing');if(g)g.setAttribute('transform',`rotate(${Math.sin(t*.002)*6} 60 14)`)}},
+  'candle-chart':{
+    svg:()=>`<svg viewBox="0 0 120 170"><defs><radialGradient id="halo"><stop offset="0" stop-color="#7DFFC8" stop-opacity=".45"/><stop offset="1" stop-color="#7DFFC8" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="60" cy="88" r="76" fill="url(#halo)"/><rect x="10" y="26" width="100" height="120" rx="18" fill="rgba(10,30,50,.75)" stroke="#BFFFE6" stroke-width="2.5"/>
+      <path d="M22 60h76M22 90h76M22 120h76" stroke="#BFFFE6" stroke-opacity=".18"/><g class="cds"></g>
+      <circle cx="96" cy="40" r="5" fill="var(--acc2)"/><text x="22" y="44" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="#BFFFE6">EUR/USD</text></svg>`,
+    update:(el,p,t,state)=>{const g=el.querySelector('.cds');if(!g)return;const n=Math.max(1,Math.min(8,Math.round(1+p*7)));if(g.dataset.n==n)return;g.dataset.n=n;
+      const H=[[112,96,120,92],[98,104,110,90],[104,86,108,82],[88,94,98,80],[94,78,97,72],[80,84,88,70],[84,66,87,60],[68,56,72,50]];
+      g.innerHTML=H.slice(0,n).map(([o,c,lo,hi],i)=>{const x=26+i*10.5,up=c<o,col=up?'#4FE3A5':'#FF7A8A';return `<line x1="${x+3}" x2="${x+3}" y1="${hi}" y2="${lo}" stroke="${col}" stroke-width="1.5"/><rect x="${x}" y="${Math.min(o,c)}" width="6" height="${Math.max(2,Math.abs(o-c))}" rx="1" fill="${col}"/>`}).join('')}},
+  'dew-jar':{arrive:'drip', // WATER FROM AIR: a glowing glass jar that fills as you scroll; beads of condensation and one slow drip slide down the outside
+    svg:()=>`<svg viewBox="0 0 120 170"><defs>
+      <radialGradient id="dj-halo"><stop offset="0" stop-color="#C8F8FF" stop-opacity=".75"/><stop offset="1" stop-color="#BFF6FF" stop-opacity="0"/></radialGradient>
+      <radialGradient id="dj-glass" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#F2FDFF" stop-opacity=".6"/><stop offset=".7" stop-color="#BFEFF7" stop-opacity=".3"/><stop offset="1" stop-color="#7FD3E6" stop-opacity=".42"/></radialGradient>
+      <radialGradient id="dj-water" cx="45%" cy="35%" r="75%"><stop offset="0" stop-color="#E4FBFF"/><stop offset=".45" stop-color="#7FE0F0"/><stop offset="1" stop-color="#2B8FB8"/></radialGradient>
+      <linearGradient id="dj-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A8"/><stop offset=".55" stop-color="#E8B45A"/><stop offset="1" stop-color="#B9822E"/></linearGradient>
+      <clipPath id="dj-clip"><path d="M34 54q-10 8-10 22v60q0 18 18 18h36q18 0 18-18V76q0-14-10-22z"/></clipPath></defs>
+      <circle cx="60" cy="100" r="74" fill="url(#dj-halo)"/>
+      <path d="M34 54q-10 8-10 22v60q0 18 18 18h36q18 0 18-18V76q0-14-10-22z" fill="url(#dj-glass)" stroke="#FFF3D0" stroke-width="2.5"/>
+      <g clip-path="url(#dj-clip)"><g class="wl" transform="translate(0 12)"><rect x="0" y="100" width="120" height="90" fill="url(#dj-water)"/><path class="wv" d="M-60 100q10-5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0v7h-180z" fill="#E9FCFF" opacity=".78"/></g></g>
+      <rect x="36" y="42" width="48" height="14" rx="4" fill="url(#dj-glass)" stroke="#FFF3D0" stroke-width="2.5"/>
+      <rect x="32" y="27" width="56" height="16" rx="5" fill="url(#dj-lid)" stroke="#FFF3D0" stroke-width="2.5"/><path d="M36 32h48M36 37h48" stroke="#9A6A22" stroke-opacity=".45" stroke-width="1.2"/>
+      <ellipse cx="38" cy="98" rx="5" ry="22" fill="#fff" opacity=".55" transform="rotate(-4 38 98)"/>
+      <g fill="#fff"><circle cx="82" cy="70" r="2" opacity=".8"/><circle cx="74" cy="64" r="1.4" opacity=".7"/><circle cx="50" cy="66" r="1.3" opacity=".6"/><circle cx="66" cy="126" r="1.5" opacity=".7"/><circle cx="84" cy="114" r="1.2" opacity=".65"/></g>
+      <path class="drip" d="M90 88q3.5 5 3.5 7.5a3.5 3.5 0 0 1-7 0q0-2.5 3.5-7.5z" fill="#E9FCFF" stroke="#FFF3D0" stroke-width="1"/>
+      <g transform="translate(96 30) rotate(14)"><path d="M-9 -2l5 6" stroke="#E9D6A8" stroke-width="1"/><rect x="-14" y="2" width="38" height="16" rx="3" fill="#FFF3D6" stroke="#D9B878"/><text x="5" y="13.5" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="9" fill="#1E7FA0">Thirsty?</text></g>
+      <path class="spk" d="M82 132l1.6 3.2 3.2 1.6-3.2 1.6-1.6 3.2-1.6-3.2-3.2-1.6 3.2-1.6z" fill="#fff"/></svg>`,
+    update:(el,p,t,state)=>{const wl=el.querySelector('.wl'),wv=el.querySelector('.wv'),dr=el.querySelector('.drip'),sp=el.querySelector('.spk');if(!wl)return;
+      wl.setAttribute('transform',`translate(0 ${(12-p*46).toFixed(1)})`); // the jar fills as the reader scrolls (starts about half full)
+      wv.setAttribute('transform',`translate(${((t*.03)%40).toFixed(1)} 0)`);
+      const c=(t%2800)/2800;dr.setAttribute('transform',`translate(0 ${(c*46).toFixed(1)})`);dr.setAttribute('opacity',c<.85?1:((1-c)/.15).toFixed(2));
+      sp.setAttribute('opacity',(.35+.65*Math.abs(Math.sin(t*.0024))).toFixed(2))}},
+  'water-glass':{
+    svg:()=>`<svg viewBox="0 0 120 170"><defs><radialGradient id="halo"><stop offset="0" stop-color="#BFF3FF" stop-opacity=".55"/><stop offset="1" stop-color="#BFF3FF" stop-opacity="0"/></radialGradient><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FF0FF"/><stop offset="1" stop-color="#3FA9E8"/></linearGradient><clipPath id="gc"><path d="M24 36h72l-9 118q-1 8-9 8H42q-8 0-9-8z"/></clipPath></defs>
+      <circle cx="60" cy="100" r="74" fill="url(#halo)"/><g clip-path="url(#gc)"><rect id="wlev" x="0" y="100" width="120" height="80" fill="url(#wt)"/><path id="wave" d="M0 100q15-6 30 0t30 0t30 0t30 0v8H0z" fill="#CFF8FF" opacity=".8"/></g>
+      <path d="M24 36h72l-9 118q-1 8-9 8H42q-8 0-9-8z" fill="rgba(255,255,255,.12)" stroke="#E8FBFF" stroke-width="2.5"/><ellipse cx="38" cy="80" rx="4" ry="18" fill="#fff" opacity=".5" transform="rotate(-6 38 80)"/>
+      <path d="M86 30l14-22" stroke="#FF8FB8" stroke-width="5" stroke-linecap="round"/><circle cx="72" cy="128" r="3" fill="#fff" opacity=".8"/><circle cx="56" cy="140" r="2" fill="#fff" opacity=".7"/></svg>`,
+    update:(el,p,t)=>{const y=150-p*100;el.querySelector('#wlev')?.setAttribute('y',y);el.querySelector('#wave')?.setAttribute('transform',`translate(${-((t*.03)%60)} ${y-100})`)}}
+};
+/* ---------- RIGHT ANIMATIONS (fire when the object lands on the button) ---------- */
+let parts=[];
+/* Each BURST is a different MOTION, not just a different colour:
+   trail(r)        what falls off the object while it floats
+   land(cx,cy,bw)  the moment it hits the buy button
+   idle(br)        what keeps happening on the button afterwards
+   Particle fields: x y vx vy l(ife) d(ecay) s(ize) h(ue) g(ravity) shape [r spin, sway, orbit, text, ring] */
+const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
+let fxs=[]; // one-off drawn effects (rings, beams, lines, strokes): {t0, dur, draw(g,k,x,y)}
+const addFx=(dur,draw)=>fxs.push({t0:performance.now(),dur,draw});
+const ctLock=(x,y,bw,rgb)=>{const bh=buy.offsetHeight;addFx(1500,(g,k)=>{const c=Math.min(1,k/.3),e=1-Math.pow(1-c,4),pad=8+(1-e)*70,L=x-bw/2-pad,R=x+bw/2+pad,T=y-bh/2-pad,B=y+bh/2+pad,s=16,a=k<.8?1:(1-k)/.2;
+  g.strokeStyle=`rgba(${rgb},${a.toFixed(3)})`;g.lineWidth=2.5;g.lineCap='square';g.beginPath();[[L,T,1,1],[R,T,-1,1],[L,B,1,-1],[R,B,-1,-1]].forEach(([px,py,dx,dy])=>{g.moveTo(px,py+dy*s);g.lineTo(px,py);g.lineTo(px+dx*s,py)});g.stroke()})};
+const ctFill=(x,y,bw,delay,label)=>{const bh=buy.offsetHeight,l=x-bw/2,t=y-bh/2;setTimeout(()=>addFx(2000,(g,k)=>{const lv=Math.min(1,k/.55),a=k<.85?1:(1-k)/.15,top=t+bh-bh*lv;
+  g.save();g.beginPath();g.rect(l,t,bw,bh);g.clip();g.fillStyle=`rgba(120,220,240,${(.4*a).toFixed(3)})`;g.fillRect(l,top,bw,bh);g.fillStyle=`rgba(240,253,255,${(.95*a).toFixed(3)})`;g.fillRect(l,top-1,bw,2);g.restore();
+  g.strokeStyle=`rgba(235,250,255,${(.9*a).toFixed(3)})`;g.lineWidth=1.5;for(let i=0;i<=5;i++){const yy=t+bh-bh*i/5;g.beginPath();g.moveTo(l+bw+8,yy);g.lineTo(l+bw+(i%5?14:20),yy);g.stroke()}
+  g.font='700 12px "JetBrains Mono",monospace';g.fillStyle=`rgba(235,250,255,${a.toFixed(3)})`;g.textAlign='left';g.textBaseline='middle';g.fillText((lv>=1&&label?label:String(Math.round(lv*100))+'%'),l+bw+26,Math.max(t,top))}),delay)};
+const BURSTS={
+  'gauge-fill':{ // CLEAN TECH WATER (jerrycan): no trail. Landing: corner brackets snap shut round the button (lock-on), the button fills from the bottom with a hard level line against a tick scale and a % readout, the button clunks. Idle: now and then a scan line sweeps up the button.
+    trail:()=>{},
+    land:(x,y,bw)=>{ctLock(x,y,bw,'155,234,245');ctFill(x,y,bw,320,'FULL');setTimeout(()=>{buy.classList.add('clunk');setTimeout(()=>buy.classList.remove('clunk'),400)},300)},
+    idle:br=>{if(Math.random()<.006)addFx(900,(g,k)=>{g.fillStyle=`rgba(235,250,255,${(.7*(1-k)).toFixed(3)})`;g.fillRect(br.left,br.bottom-br.height*k,br.width,1.5)})}},
+  pressure:{ // CLEAN TECH WATER (valve tank): no trail. Landing: three square pressure pulses step out from the button, a gauge appears beside it and its needle snaps into the green, then the button fills. Idle: a faint square pulse now and then.
+    trail:()=>{},
+    land:(x,y,bw)=>{const bh=buy.offsetHeight;
+      for(let i=0;i<3;i++)setTimeout(()=>addFx(800,(g,k)=>{const q=Math.floor(k*6)/6,pad=6+q*(70+i*30);g.strokeStyle=`rgba(155,234,245,${(.9*(1-q)).toFixed(3)})`;g.lineWidth=2;g.strokeRect(x-bw/2-pad,y-bh/2-pad,bw+pad*2,bh+pad*2)}),i*150);
+      const R=34,gx=x-bw/2-R-26,gy=y; // the gauge sits beside the button (left), clear of the copy above
+      addFx(2300,(g,k)=>{const a=k<.85?1:(1-k)/.15,c=Math.min(1,k/.4),ob=c<1?1+2.7*Math.pow(c-1,3)+1.7*Math.pow(c-1,2):1,ang=-210+200*ob;g.globalAlpha=a;
+        g.fillStyle='rgba(11,26,36,.85)';g.strokeStyle='#EAF6FA';g.lineWidth=2.5;g.beginPath();g.arc(gx,gy,R,0,6.283);g.fill();g.stroke();
+        for(let d=-210;d<=30;d+=30){const r=d*Math.PI/180;g.beginPath();g.moveTo(gx+Math.cos(r)*(R-9),gy+Math.sin(r)*(R-9));g.lineTo(gx+Math.cos(r)*(R-3),gy+Math.sin(r)*(R-3));g.lineWidth=1.6;g.stroke()}
+        g.strokeStyle='#2FBF71';g.lineWidth=4;g.beginPath();g.arc(gx,gy,R-6,-40*Math.PI/180,10*Math.PI/180);g.stroke();
+        const r=ang*Math.PI/180;g.strokeStyle='#FF8A6B';g.lineWidth=2.5;g.beginPath();g.moveTo(gx,gy);g.lineTo(gx+Math.cos(r)*(R-8),gy+Math.sin(r)*(R-8));g.stroke();g.fillStyle='#EAF6FA';g.beginPath();g.arc(gx,gy,3,0,6.283);g.fill();
+        g.font='700 10px "JetBrains Mono",monospace';g.textAlign='center';g.fillText(c>=1?'FLOW OK':'',gx,gy+R+14);g.globalAlpha=1});
+      ctFill(x,y,bw,520,'FULL');setTimeout(()=>{buy.classList.add('clunk');setTimeout(()=>buy.classList.remove('clunk'),400)},420)},
+    idle:br=>{if(Math.random()<.005)addFx(900,(g,k)=>{const pad=4+k*24;g.strokeStyle=`rgba(155,234,245,${(.5*(1-k)).toFixed(3)})`;g.lineWidth=1.5;g.strokeRect(br.left-pad,br.top-pad,br.width+pad*2,br.height+pad*2)})}},
+  stardust:{ // MANIFESTATION: glitter pours from the bottle. Landing: stars spiral IN (vortex), then a column of light rises from the button and one soft halo ring opens. No spray.
+    trail:r=>parts.push({x:r.left+r.width*.5+rnd(-6,6),y:r.top+r.height*.2,vx:rnd(-.2,.2),vy:rnd(.3,1),l:1,d:.012,s:rnd(.8,2),h:pick([48,320]),g:.03,shape:'star'}),
+    land:(x,y)=>{for(let i=0;i<150;i++){const a=rnd(0,6.283),R=rnd(90,200);parts.push({orbit:{cx:x,cy:y,a,R,w:rnd(.05,.09)},x,y,vx:0,vy:0,l:1,d:.009,s:rnd(1,2.6),h:pick([48,48,320]),g:0,shape:'star'})}
+      setTimeout(()=>{addFx(1600,(g,k)=>{const h=innerHeight*.7*Math.min(1,k*2.2),w=60*(1-k*.6),gr=g.createLinearGradient(0,y-h,0,y);gr.addColorStop(0,'rgba(255,240,190,0)');gr.addColorStop(1,`rgba(255,226,140,${.55*(1-k)})`);g.fillStyle=gr;g.fillRect(x-w/2,y-h,w,h)});
+        addFx(1400,(g,k)=>{g.strokeStyle=`rgba(255,214,107,${.7*(1-k)})`;g.lineWidth=2.5;g.beginPath();g.ellipse(x,y,40+k*220,(40+k*220)*.35,0,0,6.283);g.stroke()})},650)},
+    idle:br=>{if(Math.random()<.5)parts.push({x:rnd(br.left,br.right),y:br.top,vx:rnd(-.2,.2),vy:rnd(-1.2,-.4),l:1,d:.012,s:rnd(.8,1.8),h:48,g:-.005,shape:'star'})}},
+  confetti:{ // WEIGHT LOSS: soft pink ticks peel off the tape. Landing: a measuring tape WRAPS round the button in a loop and cinches tight, then a soft checkmark draws itself above.
+    trail:r=>{if(Math.random()<.5)parts.push({x:r.left+r.width*.5,y:r.bottom-6,vx:rnd(-.3,.3),vy:rnd(.4,.9),l:1,d:.012,s:rnd(4,7),h:340,g:.01,shape:'tick'})},
+    land:(x,y,bw)=>{const rx=bw*.62,ry=46;
+      addFx(1500,(g,k)=>{const sweep=Math.min(1,k*1.6)*6.283*1.25,cinch=k>.6?1-(k-.6)*.25:1;g.lineCap='round';
+        for(let s=0;s<sweep;s+=.05){const a=-Math.PI/2+s,px=x+Math.cos(a)*rx*cinch,py=y+Math.sin(a)*ry*cinch+(s/6.283)*6;g.strokeStyle=`rgba(255,255,255,${.95*(1-Math.max(0,k-.75)*4)})`;g.lineWidth=9;g.beginPath();g.moveTo(px,py);g.lineTo(x+Math.cos(a+.05)*rx*cinch,y+Math.sin(a+.05)*ry*cinch+((s+.05)/6.283)*6);g.stroke();
+          if(Math.round(s*40)%8===0){g.strokeStyle=`rgba(217,112,140,${1-Math.max(0,k-.75)*4})`;g.lineWidth=1.5;g.beginPath();g.moveTo(px,py-3);g.lineTo(px,py+3);g.stroke()}}});
+      setTimeout(()=>addFx(1400,(g,k)=>{const p=Math.min(1,k*2),cx0=x,cy0=y-90;g.strokeStyle=`rgba(217,112,140,${1-Math.max(0,k-.6)*2.5})`;g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(cx0-22,cy0);
+        if(p<.4)g.lineTo(cx0-22+p/.4*16,cy0+p/.4*16);else{g.lineTo(cx0-6,cy0+16);g.lineTo(cx0-6+(p-.4)/.6*38,cy0+16-(p-.4)/.6*38)}g.stroke()}),900)},
+    idle:br=>{}},
+  coins:{ // FOREX: tiny up/down ticks drop off the monitor. Landing: a green price line DRAWS itself up and to the right out of the button, candles rise beneath it, coins clink onto the button.
+    trail:r=>parts.push({x:r.left+rnd(.2,.8)*r.width,y:r.bottom-10,vx:0,vy:rnd(.4,1),l:1,d:.012,s:rnd(3,6),h:pick([150,350]),g:.01,shape:'tick'}),
+    land:(x,y,bw)=>{const pts=[];let px=x-bw*.8,py=y+10;for(let i=0;i<22;i++){px+=bw*1.6/21;py+=rnd(-26,12)-4;pts.push([px,py])}
+      addFx(2200,(g,k)=>{const n=Math.max(2,Math.floor(pts.length*Math.min(1,k*1.8)));g.globalAlpha=1-Math.max(0,k-.7)/.3;g.strokeStyle='#4FE3A5';g.lineWidth=3;g.lineJoin='round';g.beginPath();pts.slice(0,n).forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.stroke();
+        pts.slice(0,n).forEach(([a,b],i)=>{if(i%2)return;const up=i%4===0;g.fillStyle=up?'#4FE3A5':'#FF7A8A';g.fillRect(a-3,b+8,6,14+(i%3)*6)});const [ea,eb]=pts[n-1];g.fillStyle='#FFD66B';g.beginPath();g.arc(ea,eb,5,0,6.283);g.fill();g.globalAlpha=1});
+      for(let i=0;i<14;i++)setTimeout(()=>parts.push({x:x+rnd(-bw*.4,bw*.4),y:y-rnd(120,220),vx:0,vy:rnd(1,2),l:1,d:.008,s:rnd(5,7),h:48,g:.3,floor:y-14,bounce:.35,r:rnd(0,6),shape:'coin'}),i*90)},
+    idle:br=>{if(Math.random()<.3)parts.push({x:rnd(br.left,br.right),y:br.bottom,vx:0,vy:-rnd(.5,1.2),l:1,d:.012,s:rnd(3,6),h:pick([150,150,350]),g:0,shape:'tick'})}},
+  petals:{ // KUNG FU: the gong hums (faint rings while it floats). Landing: the GONG STRIKES: three shockwave rings, then one bold ink-brush SLASH across the button, like a single strike.
+    trail:r=>{if(Math.random()<.12)addFx(900,(g,k)=>{g.strokeStyle=`rgba(242,169,59,${.35*(1-k)})`;g.lineWidth=1.5;g.beginPath();g.arc(r.left+r.width/2,r.top+r.height*.5,20+k*50,0,6.283);g.stroke()})},
+    land:(x,y,bw)=>{for(let i=0;i<3;i++)setTimeout(()=>addFx(1000,(g,k)=>{g.strokeStyle=`rgba(242,169,59,${.85*(1-k)})`;g.lineWidth=4*(1-k)+1;g.shadowColor='#F2A93B';g.shadowBlur=12;g.beginPath();g.arc(x,y,30+k*(170+i*50),0,6.283);g.stroke()}),i*160);
+      addFx(1300,(g,k)=>{g.strokeStyle=`rgba(255,240,214,${.9*(1-k)})`;g.lineWidth=3;g.lineCap='round';g.shadowColor='#F2A93B';g.shadowBlur=10;for(const side of[-1,1])for(let j=0;j<3;j++){const r=bw*.55+j*16+k*40;g.beginPath();g.arc(x,y,r,side<0?Math.PI*.8:-Math.PI*.2,side<0?Math.PI*1.2:Math.PI*.2);g.stroke()}});
+      buy.classList.add('gongshake');setTimeout(()=>buy.classList.remove('gongshake'),600);
+    },
+    idle:br=>{if(Math.random()<.02)addFx(1200,(g,k)=>{g.strokeStyle=`rgba(242,169,59,${.4*(1-k)})`;g.lineWidth=2;g.beginPath();g.arc((br.left+br.right)/2,(br.top+br.bottom)/2,br.height*.6+k*80,0,6.283);g.stroke()})}},
+  ripple:{ // WATER FROM AIR: beads of condensation drip off the jar. Landing: it lands like a drop of water: rings ripple out across the page, a small crown of drops leaps and falls back, then the button fills with water like a glass. Idle: now and then one slow drip lands on the button and rings out.
+    trail:r=>{if(Math.random()<.4)parts.push({x:r.left+r.width*rnd(.38,.66),y:r.bottom-r.height*.1,vx:0,vy:rnd(.3,.7),l:1,d:.012,s:rnd(1.6,2.6),h:190,g:.05,shape:'tear'})},
+    land:(x,y,bw)=>{
+      for(let i=0;i<4;i++)setTimeout(()=>addFx(1600,(g,k)=>{const R=22+k*(150+i*60);g.strokeStyle=`rgba(190,240,250,${(.85*(1-k)).toFixed(3)})`;g.lineWidth=2.6*(1-k)+.8;g.shadowColor='#9BEAF5';g.shadowBlur=8;g.beginPath();g.ellipse(x,y+8,R*1.7,R*.42,0,0,6.283);g.stroke()}),i*170);
+      for(let i=0;i<9;i++){const a=-Math.PI*(.18+.64*i/8),v=rnd(5,7.5);parts.push({x:x+Math.cos(a)*bw*.16,y:y-18,vx:Math.cos(a)*v*.6,vy:Math.sin(a)*v,l:1,d:.011,s:rnd(3,4.5),h:192,g:.28,shape:'tear'})}
+      const bh=buy.offsetHeight+18,bw2=bw+18;
+      setTimeout(()=>addFx(2000,(g,k)=>{const lvl=Math.min(1,k*1.5),top=y+bh/2-bh*lvl,a=k<.8?1:(1-k)/.2,l=x-bw2/2;
+        g.save();g.beginPath();g.roundRect(l,y-bh/2,bw2,bh,bh/2);g.clip();g.fillStyle=`rgba(120,220,240,${(.34*a).toFixed(3)})`;g.fillRect(l,top,bw2,bh);
+        g.strokeStyle=`rgba(235,252,255,${(.95*a).toFixed(3)})`;g.lineWidth=2.5;g.beginPath();for(let xx=l;xx<=l+bw2;xx+=4){const yy=top+Math.sin(xx*.08+k*14)*3;xx===l?g.moveTo(xx,yy):g.lineTo(xx,yy)}g.stroke();g.restore();
+        g.strokeStyle=`rgba(190,240,250,${(.9*a).toFixed(3)})`;g.lineWidth=2;g.beginPath();g.roundRect(l,y-bh/2,bw2,bh,bh/2);g.stroke()}),260)},
+    idle:br=>{if(Math.random()<.01){const x=rnd(br.left+br.width*.25,br.right-br.width*.25),y0=br.top-90,y1=br.top+2;
+      addFx(1400,(g,k)=>{if(k<.45){const q=k/.45,yy=y0+(y1-y0)*q*q,r=3.2;g.fillStyle='rgba(225,250,255,.95)';g.beginPath();g.moveTo(x,yy-r*1.8);g.quadraticCurveTo(x+r,yy,x,yy+r*.9);g.quadraticCurveTo(x-r,yy,x,yy-r*1.8);g.fill()}
+        else{const q=(k-.45)/.55,R=6+q*28;g.strokeStyle=`rgba(200,245,252,${(.85*(1-q)).toFixed(3)})`;g.lineWidth=1.6;g.beginPath();g.ellipse(x,y1,R,R*.3,0,0,6.283);g.stroke()}})}}},
+  splash:{ // water: drops fall; on landing a crown splash
+    trail:r=>parts.push({x:r.left+r.width*.5,y:r.bottom-6,vx:0,vy:rnd(.5,1),l:1,d:.014,s:rnd(1.5,2.5),h:195,g:.06,shape:'drop'}),
+    land:(x,y)=>{for(let i=0;i<120;i++){const a=-Math.PI*rnd(.1,.9),v=rnd(4,10);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.012,s:rnd(1.5,4),h:rnd(185,210),g:.25,shape:'drop'})}},
+    idle:br=>{}}
+};
+const ARRIVALS={
+  rail:{ms:1100,f:(e,f,t)=>{const k=1-Math.cbrt(1-e),hy=t.y-170; // CLEAN TECH: no arc, no tilt. It moves in a straight line to a point just above the button, holds, then drops straight down and stops dead (the button clunks).
+    if(k<.5){const a=Math.min(1,k/.42),ea=a<.5?4*a*a*a:1-Math.pow(-2*a+2,3)/2;return {x:f.x+(t.x-f.x)*ea,y:f.y+(hy-f.y)*ea,tilt:0,sx:1-a*.15,sy:1-a*.15}}
+    const b=(k-.5)/.5;return {x:t.x,y:hy+(t.y-hy)*b*b,tilt:0,sx:.85,sy:.85}}},
+  arc:{ms:1100,f:(e,f,t)=>({x:f.x+(t.x-f.x)*e,y:f.y+(t.y-f.y)*e-Math.sin(e*Math.PI)*innerHeight*.12,tilt:-25*e,sx:1-e*.55,sy:1-e*.55})},
+  pour:{ms:1500,f:(e,f,t)=>{const m=Math.min(1,e/.6),q=Math.max(0,(e-.6)/.4);return {x:f.x+(t.x-f.x)*m,y:f.y+(t.y-f.y-60)*m-Math.sin(m*Math.PI)*innerHeight*.1,tilt:-170*Math.min(1,q*1.5),sx:.8,sy:.8}}},
+  drop:{ms:1200,f:(e,f,t)=>{const m=Math.min(1,e/.7),b=e>.7?Math.abs(Math.sin((e-.7)/.3*Math.PI*2))*(1-e)*120:0;return {x:f.x+(t.x-f.x)*Math.min(1,e*2),y:f.y+(t.y-f.y)*m*m-b,tilt:360*e,sx:1-e*.4,sy:1-e*.4}}},
+  crtoff:{ms:1200,f:(e,f,t)=>{if(e<.35){const k=e/.35;return {x:f.x,y:f.y,tilt:0,sx:1,sy:Math.max(.04,1-k)}}const k=(e-.35)/.65;return {x:f.x+(t.x-f.x)*k,y:f.y+(t.y-f.y)*k,tilt:0,sx:Math.max(.05,1-k*1.2)+(k>.85?(k-.85)*4:0),sy:.04}}},
+  drip:{ms:1500,f:(e,f,t)=>{const k=1-Math.cbrt(1-e),hy=t.y-170; // WATER: undo the frame's ease-out so the drop accelerates as it falls. It floats up over the button, hangs a moment, then falls (stretching) and squashes on impact.
+    if(k<.38){const a=k/.38,ea=a<.5?2*a*a:1-Math.pow(-2*a+2,2)/2;return {x:f.x+(t.x-f.x)*ea,y:f.y+(hy-f.y)*ea,tilt:Math.sin(a*Math.PI)*-8,sx:1-a*.15,sy:1-a*.15}}
+    const b=(k-.38)/.62,st=Math.min(.22,b*.35),sq=b>.88?(b-.88)/.12:0;
+    return {x:t.x,y:hy+(t.y-hy)*b*b,tilt:0,sx:.85*(1-st+sq*.4),sy:.85*(1+st-sq*.5)}}},
+  pendulum:{ms:1300,f:(e,f,t)=>{const sw=Math.sin(e*Math.PI*2.5)*(1-e)*40;return {x:f.x+(t.x-f.x)*e+sw,y:f.y+(t.y-f.y)*e*e,tilt:sw*.8,sx:1-e*.45,sy:1-e*.45}}}
+};
+const QS=new URLSearchParams(location.search), CH=(T.objectChoices||[]).filter(k=>OBJECTS[k]);
+let OKEY=OBJECTS[T.rightObject]?T.rightObject:'jerrycan';try{const sv=QS.get('obj')||localStorage.getItem('ct_obj_'+P.slug);if(sv&&CH.includes(sv))OKEY=sv}catch(e){}
+const OBJ=OBJECTS[OKEY], BUR=BURSTS[OBJ.burst||T.burst]||BURSTS['gauge-fill'], ARR=ARRIVALS[OBJ.arrive]||ARRIVALS.rail;
+/* draft pages (or ?pick): a small switch to compare the objects in theme.page.objectChoices */
+if(CH.length>1&&(P.status==='draft'||QS.has('pick'))){const sw=document.createElement('div');sw.className='objswitch';sw.setAttribute('role','group');sw.setAttribute('aria-label','Preview: switch the right object');
+  sw.innerHTML='<span>Object</span>'+CH.map(k=>`<button type="button" data-o="${k}" aria-pressed="${k===OKEY}">${esc(OBJECTS[k].name||k)}</button>`).join('');document.body.append(sw);
+  sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('ct_obj_'+P.slug,b.dataset.o)}catch(x){}const u=new URL(location.href);u.searchParams.set('obj',b.dataset.o);location.href=u.toString()})}
+const robj=$('robj'); let word=OBJ.label||''; robj.innerHTML=OBJ.svg(word);
+
+/* ---------- copy ---------- */
+$('ptitle').textContent=P.name; $('mName').textContent=P.name;
+/* VIDEO (optional, per product, set in the CMS): sits right under the hero headline (default position) */
+const V=S.video||P.video;
+if(V&&V.enabled&&!(document.body.dataset.page==='gift'||S.gift)){const show=src=>{if(!src)return;const ve=$('vidEl');ve.addEventListener('loadedmetadata',()=>{if(ve.videoWidth)$('vid').hidden=false},{once:true});ve.addEventListener('error',()=>{$('vid').hidden=true;ve.removeAttribute('src')},{once:true});ve.src=src; // only shown once a real, playable video has loaded
+  S.track&&$('vidEl').addEventListener('play',()=>S.track('video_play'),{once:true})};
+  if(V.local){try{const rq=indexedDB.open('cms_media',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('files');
+    rq.onsuccess=()=>{const g=rq.result.transaction('files').objectStore('files').get(P.slug+':video');g.onsuccess=()=>show(g.result?URL.createObjectURL(g.result):(V.file?(window.VIDEO_BASE||'')+'video/'+V.file:''))}}catch(e){}}
+  else if(V.file) show((window.VIDEO_BASE||'')+'video/'+V.file);}
+if(c.eyebrow){$('pre').hidden=false;$('pre').textContent=c.eyebrow}
+$('hl').textContent=c.headline; $('sub').textContent=c.subhead;
+const cta=Object.assign({heading:'One page. Five minutes a day.',line:c.close},P.cta||{});
+$('ctaH').textContent=cta.heading; $('ctaL').textContent=cta.line;
+if(!(document.body.dataset.page==='gift'||S.gift))$('buyBtn').textContent='Download Now: '+S.price; $('mBuy').textContent=S.buyLabel;
+$('foot').innerHTML=esc(P.disclaimer||'For personal development and entertainment. Results vary and depend on your own actions.');
+if(S.ps){$('ps').hidden=false;$('ps').innerHTML='<b>P.S.</b> '+esc(S.ps)}
+if(S.banner) $('p1').insertAdjacentHTML('afterbegin',S.banner);
+
+const GIFT=document.body.dataset.page==='gift'||S.gift;
+if(GIFT){document.body.classList.add('gift');const g=P.gift||{};
+  $('pre').hidden=false;$('pre').textContent=g.eyebrow||'Free · one page';$('hl').textContent=g.headline||P.pdfs.free.title;$('sub').textContent=g.subhead||'';
+  $('vid').hidden=true;
+  const fin=$('buy');fin.querySelector('.kicker').textContent=g.kicker||'Your free page'; /* optional per product: gift.kicker, gift.button */$('ctaH').textContent=P.pdfs.free.title;$('ctaL').remove();$('ctaItems').remove();
+  fin.querySelector('.buywrap').outerHTML=`<div class="glass giftcard"><ul class="sparkle-list">${(g.bullets||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <form class="optin" id="optin"><input type="email" required placeholder="you@email.com" aria-label="Your email"><button class="buy" id="buyBtn" type="submit">${esc(g.button||'Send me the free page')}</button></form>
+    <p class="fine">Free. Unsubscribe any time. Then see the full ${esc(P.name)} guide.<br>By signing up you agree to get emails from ${esc((window.CONFIG.business||{}).name||"us")}. <a href="${(window.CONFIG.site||{}).url||""}/legal/privacy.html" target="_blank" rel="noopener" style="color:inherit">Privacy Policy</a></p></div>`;
+  fin.querySelector('.secure').remove();}
+const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+const R={
+  prose:s=>(s.paras||[]).map((p,i)=>`<p${i===0&&s.dropcap?' class="drop"':''}>${esc(p)}</p>`).join(''),
+  panel:s=>`<div class="glass">${(s.items||[]).map(i=>`<h3>${esc(i.title)}</h3><p>${esc(i.text)}</p>`).join('')}</div>`,
+  list:s=>(s.intro?`<p>${esc(s.intro)}</p>`:'')+`<ul class="sparkle-list">${li(s.items)}</ul>`+(s.outro?`<p>${esc(s.outro)}</p>`:''),
+  chapters:s=>`<ol class="chapters">${(s.items||[]).map(i=>`<li><b>${esc(i.title)}</b><span>${esc(i.text)}</span></li>`).join('')}</ol>`,
+  twoCol:s=>`<div class="two">${[s.left,s.right].map(x=>`<div class="glass"><h3>${esc(x?.title)}</h3><ul class="sparkle-list">${li(x?.items)}</ul></div>`).join('')}</div>`,
+  reviews:s=>`<div class="slots">${(S.reviews&&S.reviews.length?S.reviews.map(r=>`<div class="slot review">${r.photo?`<img src="${esc(r.photo)}" alt="">`:'<span></span>'}<div>${esc(r.text)}<b>${esc(r.name)}</b></div></div>`):s.items&&s.items.length?s.items.map(r=>`<div class="slot" style="font-style:normal;opacity:1">${esc(r)}</div>`):[1,2,3].map(()=>`<div class="slot">A real reader review goes here.</div>`)).join('')}</div>`,
+  price:s=>(s.paras||[]).map(p=>`<p>${esc(p)}</p>`).join('')+`<ul class="sparkle-list">${li(s.items)}</ul><a class="inline-cta" href="#buy">${esc(S.buyLabel)} ✦</a>`,
+  faq:s=>(s.items||[]).map(i=>`<details><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join('')};
+let secs=GIFT?[]:Array.isArray(c.sections)&&c.sections.length?c.sections.filter(s=>R[s.type]&&s.type!=='faq'):
+  [{type:'prose',dropcap:true,paras:c.body||[]},{type:'list',kicker:'What you get',heading:P.pdfs.main.title,items:c.bullets||[]}];
+/* the 'price' section is not shown on its own: its items and its heading (the reason the price feels small) join the buy section */
+const priceSec=secs.find(s=>s.type==='price'); secs=secs.filter(s=>s.type!=='price');
+/* reviews: real ones only. With none yet, the section is hidden on live pages; add ?preview to see the empty slots */
+if(!(S.reviews&&S.reviews.length)&&!new URLSearchParams(location.search).has('preview')) secs=secs.filter(s=>s.type!=='reviews');
+if(priceSec){$('ctaItems').innerHTML=li(priceSec.items);
+  if(S.showPriceLine!==false&&priceSec.heading){$('ctaPrice').hidden=false;$('ctaPrice').textContent=priceSec.heading}}
+if(!GIFT&&S.faq&&S.faq.enabled&&S.faq.items&&S.faq.items.length) secs=secs.concat([{type:'faq',kicker:'Questions',heading:S.faq.heading||'A few things people ask.',items:S.faq.items}]);
+/* BUY LINKS THROUGHOUT (rule): after a section break once at least MIDCTA_WORDS words have been read since the last buy link,
+   never after the very first section, never right before the FAQ or #buy, and never two in a row. */
+const MIDCTA_WORDS=P.midCtaWords||250, wc=h=>h.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
+let since=0; const html=secs.map((s,i)=>{const body=`<section class="page" id="s${i+1}">${s.kicker?`<p class="kicker">${esc(s.kicker)}</p>`:''}${s.heading?`<h2>${esc(s.heading)}</h2>`:''}${R[s.type](s)}</section>`;
+  since+=wc(body); const next=secs[i+1];
+  if(i>0&&next&&next.type!=='faq'&&since>=MIDCTA_WORDS){since=0;return body+`<div class="midcta"><a href="#buy" data-midcta>${esc('Download Now: '+S.price)} →</a></div>`}
+  return body}).join('');
+$('buy').insertAdjacentHTML('beforebegin',html);
+
+/* DIVIDERS (standard): an animated strip between every part, one kind per niche, all drawn the same way:
+   a 70px canvas strip, edges fading out, content travelling LEFT → RIGHT as you scroll, palette colours only.
+   Kinds: candles (forex) | constellation (manifestation) | tape (weight loss) | footprints/bamboo/monk (kung fu) | raindrops (water) | wave (generic). Add a niche = add one entry. */
+const DIVIDERS={
+  pipeline:{h:46,init:()=>null,draw:(g,W,H,d,sy,cs,time)=>{const y=H/2; // CLEAN TECH WATER: a straight pipe; flanges slide past with scroll and water segments flow left → right inside it. Hard lines, no glow.
+    const grd=g.createLinearGradient(0,0,W,0);grd.addColorStop(0,'rgba(220,239,245,0)');grd.addColorStop(.08,'rgba(220,239,245,.5)');grd.addColorStop(.92,'rgba(220,239,245,.5)');grd.addColorStop(1,'rgba(220,239,245,0)');
+    g.strokeStyle=grd;g.lineWidth=1.5;g.beginPath();g.moveTo(0,y-6.5);g.lineTo(W,y-6.5);g.moveTo(0,y+6.5);g.lineTo(W,y+6.5);g.stroke();
+    const fs=170,fo=((sy*.6)%fs+fs)%fs;for(let x=fo-fs;x<W+fs;x+=fs){const f=fade(x,W);if(f<=0)continue;g.globalAlpha=.75*f;g.fillStyle='rgba(220,239,245,.95)';g.fillRect(x-4,y-12,5,24);g.fillRect(x+3,y-12,2,24)}
+    const ds=26,doff=((sy*.6+(time||0)*.05)%ds+ds)%ds;g.fillStyle=cs.acc2;for(let x=doff-ds;x<W;x+=ds){const f=fade(x,W);if(f<=0)continue;g.globalAlpha=.85*f;g.fillRect(x,y-2,14,4)}g.globalAlpha=1}},
+  candles:{init:rnd=>Array.from({length:140},()=>({o:rnd(),c:rnd(),w:rnd()})),draw:(g,W,H,d,sy,cs)=>{const step=14,shift=(sy*.6)%step,first=Math.floor(sy*.6/step);
+    for(let k=-1;k<W/step+1;k++){const b=d.data[((k-first)%140+140)%140],x=k*step+shift,f=fade(x,W);if(f<=0)continue;
+      const mid=H/2+Math.sin((k-first)*.35+d.ph+sy*.004)*H*.18,size=(.15+b.w*.35)*H,up=b.c>b.o,top=mid-size/2;g.globalAlpha=.75*f;
+      g.strokeStyle=g.fillStyle=up?'#4FE3A5':'#FF7A8A';g.lineWidth=1.2;g.beginPath();g.moveTo(x+3,top-size*.25*b.o);g.lineTo(x+3,top+size+size*.25*b.c);g.stroke();g.fillRect(x,top+(up?size*.15:0),6,size*.85)}}},
+  constellation:{init:rnd=>Array.from({length:60},()=>({y:rnd(),s:rnd(),t:rnd()})),draw:(g,W,H,d,sy,cs,time)=>{const step=46,shift=(sy*.35)%step,first=Math.floor(sy*.35/step),pts=[];
+    for(let k=-1;k<W/step+1;k++){const s=d.data[((k-first)%60+60)%60],x=k*step+shift+s.t*18,y=H*.2+s.y*H*.6;pts.push([x,y,s])}
+    g.strokeStyle=cs.acc;g.lineWidth=1;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];g.globalAlpha=.3*Math.min(fade(x0,W),fade(x1,W));g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke()}
+    for(const [x,y,s] of pts){const f=fade(x,W);if(f<=0)continue;const tw=.55+.45*Math.sin(time*.003+s.t*9);g.globalAlpha=f*tw;g.fillStyle=s.s>.7?cs.acc:'#fff';const r=1.4+s.s*2.2;
+      g.beginPath();g.moveTo(x,y-r*2);g.lineTo(x+r*.6,y);g.lineTo(x,y+r*2);g.lineTo(x-r*.6,y);g.fill();g.fillRect(x-r*1.8,y-.4,r*3.6,.8)}}},
+  tape:{init:()=>null,draw:(g,W,H,d,sy,cs)=>{const y=H/2-9,unit=12,shift=(sy*.5)%(unit*10),first=Math.floor(sy*.5/(unit*10));
+    const grd=g.createLinearGradient(0,0,W,0);grd.addColorStop(0,'rgba(255,255,255,0)');grd.addColorStop(.12,'#fff');grd.addColorStop(.88,'#fff');grd.addColorStop(1,'rgba(255,255,255,0)');
+    g.globalAlpha=.9;g.fillStyle=grd;g.fillRect(0,y,W,18);g.font='700 8px Nunito,sans-serif';g.textAlign='center';
+    for(let k=-10;k<W/unit+10;k++){const x=k*unit+shift,f=fade(x,W);if(f<=0)continue;g.globalAlpha=f;const n=k-Math.round(shift/unit)*0;g.strokeStyle='#BDB3A6';g.lineWidth=1;
+      const big=((k%10)+10)%10===0;g.beginPath();g.moveTo(x,y);g.lineTo(x,y+(big?10:((k%5)+5)%5===0?7:4));g.stroke();if(big){g.fillStyle=cs.acc;g.fillText(String(((Math.floor(k/10)-first)%90+90)%90+10),x,y+17)}}}},
+  bamboo:{init:rnd=>Array.from({length:40},()=>({h:rnd(),l:rnd()})),draw:(g,W,H,d,sy,cs)=>{const step=26,shift=(sy*.45)%step,first=Math.floor(sy*.45/step);
+    for(let k=-1;k<W/step+1;k++){const b=d.data[((k-first)%40+40)%40],x=k*step+shift,f=fade(x,W);if(f<=0)continue;g.globalAlpha=.7*f;
+      const top=H*(.1+b.h*.3),sway=Math.sin(sy*.006+k*.7)*3;g.strokeStyle=cs.acc;g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(x,H);g.lineTo(x+sway,top);g.stroke();
+      g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=1.5;for(let y=H-12;y>top+6;y-=14){g.beginPath();g.moveTo(x-3+sway*(1-y/H),y);g.lineTo(x+3+sway*(1-y/H),y);g.stroke()}
+      if(b.l>.4){g.fillStyle=cs.acc2;g.beginPath();g.ellipse(x+sway+7,top+8,8,2.6,-.5,0,6.283);g.fill()}}}},
+  footprints:{init:()=>null,draw:(g,W,H,d,sy,cs)=>{ // kung fu: glowing footprints walk left → right with scroll; a dotted leap arc + dust puff mid-strip (the flying kick, implied)
+    const step=42,shift=(sy*.5)%(step*2),first=Math.floor(sy*.5/(step*2)),mid=W/2,y0=H/2;g.shadowColor=cs.acc;g.shadowBlur=12;
+    for(let k=-2;k<W/step+2;k++){const x=k*step+shift;if(Math.abs(x-mid)<70)continue;const f=fade(x,W);if(f<=0)continue;const left=((k%2)+2)%2===0,y=y0+(left?-8:8);
+      g.globalAlpha=.85*f;g.fillStyle=cs.acc;g.save();g.translate(x,y);g.rotate(Math.PI/2);g.beginPath();g.ellipse(0,0,5,9,0,0,6.283);g.fill();g.beginPath();g.ellipse(0,-14,4,4.5,0,0,6.283);g.fill();g.restore()}
+    g.shadowBlur=0;g.globalAlpha=.55;g.strokeStyle=cs.acc;g.lineWidth=2;g.setLineDash([3,6]);g.beginPath();g.moveTo(mid-60,y0);g.quadraticCurveTo(mid,y0-H*.5,mid+50,y0+4);g.stroke();g.setLineDash([]);
+    g.fillStyle=cs.acc;for(let i=0;i<6;i++){g.globalAlpha=.35;g.beginPath();g.arc(mid+58+Math.cos(i+sy*.01)*10,y0+8+Math.sin(i)*4,2.5,0,6.283);g.fill()}}},
+  monk:{h:160,init:()=>null,draw:(g,W,H,d,sy,cs)=>{ // kung fu: a stop-motion monk walks, runs, then a flying kick as the strip scrolls through the screen
+    const p=Math.max(0,Math.min(1,(innerHeight-d.top)/(innerHeight+d.height)));const X=60+p*(W-160),ground=H-14;
+    // poses: absolute limb angles in degrees (0 = straight down, + = toward the right). [lean, lThigh,lShin, rThigh,rShin, lArm,lFore, rArm,rFore, lift]
+    const WALK=[[4,22,10,-18,-4,-20,-10,22,40,0],[4,6,0,-4,-20,-6,-6,8,20,1],[4,-18,-4,22,10,22,40,-20,-10,0],[4,-4,-20,6,0,8,20,-6,-6,1]];
+    const RUN=[[14,45,10,-40,-95,-45,40,50,140,2],[14,10,-60,-10,-30,-10,60,10,100,6],[14,-40,-95,45,10,50,140,-45,40,2],[14,-10,-30,10,-60,10,100,-10,60,6]];
+    const KICK=[[20,60,-40,-10,-70,-30,60,40,120,0],[5,80,-30,70,-60,-120,-60,130,100,22],[-12,96,90,-55,-110,-110,-90,150,170,30]];
+    const frame=Math.floor(X/26)%4;let pose,phase;
+    if(p<.22){pose=WALK[frame];phase=0}else if(p<.38){pose=RUN[frame];phase=1}else if(p<.62){const k=Math.min(2,Math.floor((p-.38)/.06));pose=KICK[k];phase=2}else if(p<.8){pose=RUN[frame];phase=1}else{pose=WALK[frame];phase=0} // walk → run → flying kick in the MIDDLE → run → walk out
+    const [lean,lT,lS,rT,rS,lA,lF,rA,rF,lift]=pose,v=(a,l)=>[Math.sin(a*Math.PI/180)*l,Math.cos(a*Math.PI/180)*l];
+    const hipX=X,hipY=ground-26-lift,[tx,ty]=v(180+lean,20),shX=hipX+tx,shY=hipY+ty; // torso goes up
+    // ground shadow + speed lines
+    g.globalAlpha=.35;g.fillStyle='#000';g.beginPath();g.ellipse(hipX,ground+3,18-lift*.3,3,0,0,6.283);g.fill();
+    if(phase>0){g.globalAlpha=.4;g.strokeStyle=cs.acc;g.lineWidth=2;g.lineCap='round';for(let i=0;i<3;i++){const yy=hipY-8+i*9,len=phase===2?46:26;g.beginPath();g.moveTo(hipX-30-i*6,yy);g.lineTo(hipX-30-i*6-len,yy);g.stroke()}}
+    g.globalAlpha=1;g.lineCap='round';g.lineJoin='round';g.translate(hipX,ground);g.scale(1.4,1.4);g.translate(-hipX,-ground); // drawn larger
+    // ILLUSTRATED monk (same hand as the bottle): warm outline, shaded white robe, wrapped shins, sash with fluttering tails, face
+    const OUTL='#3A140D',ROBE='#FFFDF6',SHADE='#E8DCC8';
+    const seg=(x,y,a1,a2,l1,l2,w,col)=>{const [ax,ay]=v(a1,l1),[bx,by]=v(a2,l2),k=[x+ax,y+ay],e=[x+ax+bx,y+ay+by];
+      g.strokeStyle=OUTL;g.lineWidth=w+3;g.beginPath();g.moveTo(x,y);g.lineTo(...k);g.lineTo(...e);g.stroke();
+      g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(...k);g.lineTo(...e);g.stroke();return {k,e}};
+    const foot=(e,ang)=>{g.fillStyle='#2A0F0C';g.beginPath();g.ellipse(e[0]+Math.sin((ang+90)*Math.PI/180)*3,e[1]+1,5,2.6,(ang)*Math.PI/180*0,0,6.283);g.fill()};
+    const hand=e=>{g.fillStyle='#F3C9A0';g.strokeStyle=OUTL;g.lineWidth=1.5;g.beginPath();g.arc(e[0],e[1],3.2,0,6.283);g.fill();g.stroke()};
+    const wraps=(s)=>{g.strokeStyle='rgba(58,20,13,.35)';g.lineWidth=1;for(let i=.35;i<.9;i+=.18){const x=s.k[0]+(s.e[0]-s.k[0])*i,y=s.k[1]+(s.e[1]-s.k[1])*i;g.beginPath();g.moveTo(x-3,y-1);g.lineTo(x+3,y+1);g.stroke()}};
+    // sash tails flutter behind
+    const [tx2,ty2]=v(180+lean,5);g.strokeStyle=cs.acc2;g.lineWidth=3;g.beginPath();g.moveTo(hipX+tx2-2,hipY+ty2);g.quadraticCurveTo(hipX-12,hipY+4+Math.sin(sy*.05)*3,hipX-20-(phase?8:0),hipY+8+Math.sin(sy*.07)*4);g.stroke();
+    // far limbs (shaded)
+    const rL=seg(hipX,hipY,rT,rS,14,14,6.5,SHADE);wraps(rL);foot(rL.e,rS);const rAr=seg(shX,shY,rA,rF,10,9,5.5,SHADE);hand(rAr.e);
+    // robe: tapered torso + short skirt
+    const [px,py]=[-(shY-hipY),(shX-hipX)],pl=Math.hypot(px,py)||1,nx=px/pl,ny=py/pl;
+    const robe=[[shX+nx*7,shY+ny*7],[shX-nx*7,shY-ny*7],[hipX-nx*9,hipY-ny*9],[hipX-nx*11+(hipX-shX)*.35,hipY-ny*11+(hipY-shY)*.35],[hipX+nx*11+(hipX-shX)*.35,hipY+ny*11+(hipY-shY)*.35],[hipX+nx*9,hipY+ny*9]];
+    const rg=g.createLinearGradient(hipX-10,0,hipX+10,0);rg.addColorStop(0,SHADE);rg.addColorStop(.5,ROBE);rg.addColorStop(1,'#F3EAD9');
+    g.fillStyle=rg;g.strokeStyle=OUTL;g.lineWidth=1.8;g.beginPath();robe.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill();g.stroke();
+    g.strokeStyle='rgba(58,20,13,.25)';g.lineWidth=1;g.beginPath();g.moveTo(shX,shY+2);g.lineTo(hipX+(hipX-shX)*.2,hipY+(hipY-shY)*.2);g.stroke(); // robe fold
+    // sash
+    const [sx1,sy1]=v(180+lean,4);g.strokeStyle=OUTL;g.lineWidth=7.5;g.beginPath();g.moveTo(hipX-nx*9,hipY-ny*9);g.lineTo(hipX+nx*9,hipY+ny*9);g.stroke();
+    g.strokeStyle=cs.acc2;g.lineWidth=5;g.beginPath();g.moveTo(hipX-nx*9,hipY-ny*9);g.lineTo(hipX+nx*9,hipY+ny*9);g.stroke();
+    // near limbs
+    const lL=seg(hipX,hipY,lT,lS,14,14,7,ROBE);wraps(lL);foot(lL.e,lS);const lAr=seg(shX,shY,lA,lF,10,9,6,ROBE);hand(lAr.e);
+    // head: shaved, shaded, with ear, eye and brow, facing right
+    const [hx,hy]=v(180+lean,9),HX=shX+hx,HY=shY+hy;const hg=g.createRadialGradient(HX-2,HY-3,1,HX,HY,8);hg.addColorStop(0,'#FFE2C4');hg.addColorStop(1,'#E2A777');
+    g.fillStyle=hg;g.strokeStyle=OUTL;g.lineWidth=1.8;g.beginPath();g.arc(HX,HY,7,0,6.283);g.fill();g.stroke();
+    g.fillStyle='#E2A777';g.beginPath();g.arc(HX-4,HY+1,2,0,6.283);g.fill();g.fillStyle=OUTL;g.beginPath();g.arc(HX+3.2,HY-.5,1,0,6.283);g.fill();
+    g.strokeStyle=OUTL;g.lineWidth=1;g.beginPath();g.moveTo(HX+1.8,HY-2.6);g.lineTo(HX+4.6,HY-3);g.stroke();
+    g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.ellipse(HX-2,HY-4.5,2.6,1.3,-.4,0,6.283);g.fill();
+    if(phase===2&&p>.5){g.globalAlpha=.7;g.strokeStyle=cs.acc;g.lineWidth=2;const fx=lL.e[0],fy=lL.e[1];for(let i=0;i<5;i++){const a=-.8+i*.4;g.beginPath();g.moveTo(fx+Math.cos(a)*8,fy+Math.sin(a)*8);g.lineTo(fx+Math.cos(a)*17,fy+Math.sin(a)*17);g.stroke()}}
+  }},
+  raindrops:{init:rnd=>Array.from({length:50},()=>({o:rnd(),s:rnd()})),draw:(g,W,H,d,sy,cs,time)=>{ // water: a glowing waterline; drops fall onto it and ring out, travelling left → right with scroll
+    const base=H*.68,step=38,shift=(sy*.4)%step,first=Math.floor(sy*.4/step);
+    g.lineWidth=1.4;g.beginPath();for(let x=0;x<=W;x+=6){const y=base+Math.sin(x*.03+sy*.012+d.ph)*2.2;x?g.lineTo(x,y):g.moveTo(x,y)}
+    const grd=g.createLinearGradient(0,0,W,0);grd.addColorStop(0,'rgba(0,0,0,0)');grd.addColorStop(.12,cs.acc2);grd.addColorStop(.88,cs.acc2);grd.addColorStop(1,'rgba(0,0,0,0)');g.strokeStyle=grd;g.globalAlpha=.6;g.stroke();
+    for(let k=-1;k<W/step+1;k++){const b=d.data[((k-first)%50+50)%50],x=k*step+shift+b.s*10,f=fade(x,W);if(f<=0)continue;
+      const c=((time||0)*.0005+b.o)%1;
+      if(c<.6){const q=c/.6,yy=4+(base-6)*q*q,r=2+b.s*1.4;g.globalAlpha=f*.9;g.fillStyle=k%3?'#fff':cs.acc;g.beginPath();g.moveTo(x,yy-r*1.8);g.quadraticCurveTo(x+r,yy,x,yy+r*.9);g.quadraticCurveTo(x-r,yy,x,yy-r*1.8);g.fill()}
+      else{const q=(c-.6)/.4,R=3+q*16;g.globalAlpha=f*.75*(1-q);g.strokeStyle=cs.acc2;g.lineWidth=1.2;g.beginPath();g.ellipse(x,base,R,R*.28,0,0,6.283);g.stroke()}}}},
+  wave:{init:()=>null,draw:(g,W,H,d,sy,cs)=>{for(let l=0;l<2;l++){g.beginPath();g.strokeStyle=l?cs.acc2:cs.acc;g.lineWidth=1.5;for(let x=0;x<=W;x+=6){const y=H/2+Math.sin(x*.02-sy*.01+l*2+d.ph)*H*.22;x?g.lineTo(x,y):g.moveTo(x,y)}
+    const grd=g.createLinearGradient(0,0,W,0);grd.addColorStop(0,'transparent');grd.addColorStop(.15,l?cs.acc2:cs.acc);grd.addColorStop(.85,l?cs.acc2:cs.acc);grd.addColorStop(1,'transparent');g.strokeStyle=grd;g.globalAlpha=.6;g.stroke()}}}};
+const fade=(x,W)=>Math.min(1,x/80,(W-x)/80);
+const DIV=DIVIDERS[T.divider]?T.divider:'wave', dividers=[], CS={acc:getComputedStyle(root).getPropertyValue('--acc').trim()||'#FFD66B',acc2:getComputedStyle(root).getPropertyValue('--acc2').trim()||'#FF9FD0'};
+document.body.classList.add('has-divider');
+document.querySelectorAll('main .page:not(#buy)').forEach((s,i)=>{const d=document.createElement('div');d.className='divider';d.setAttribute('aria-hidden','true');d.innerHTML='<canvas></canvas>';s.after(d);
+  let seed=i*97+13;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;d.style.height=(DIVIDERS[DIV].h||70)+'px';dividers.push({cv:d.querySelector('canvas'),data:DIVIDERS[DIV].init(rnd),ph:i*1.3})});
+function drawDividers(time){for(const d of dividers){const r=d.cv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;
+  d.top=r.top;d.height=r.height;const W=r.width,H=r.height,dpr=devicePixelRatio;if(d.cv.width!==Math.round(W*dpr)||d.cv.height!==Math.round(H*dpr)){d.cv.width=W*dpr;d.cv.height=H*dpr}const g=d.cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  DIVIDERS[DIV].draw(g,W,H,d,reduce?0:scrollY,CS,reduce?0:time);g.globalAlpha=1}}
+/* object input (only objects that define one, e.g. the wish bottle) */
+if(OBJ.input){const I=OBJ.input;$('hint').hidden=false;$('hint').textContent=I.hint;
+  [['oF','oI'],['oF2','oI2']].forEach(([f,i])=>{$(f).hidden=false;$(i).placeholder=I.placeholder;$(i).setAttribute('aria-label',I.aria);$(f).querySelector('button').textContent=I.button;
+    $(i).addEventListener('input',e=>{word=e.target.value.trim()||OBJ.label;['oI','oI2'].forEach(x=>{if($(x)!==e.target)$(x).value=e.target.value});const t=robj.querySelector('.lbl');if(t){t.textContent=word;t.setAttribute('font-size',word.length>9?12:16)}});
+    $(f).addEventListener('submit',e=>{e.preventDefault();document.querySelectorAll('.objform').forEach(x=>x.classList.add('done'));$('sr').textContent=I.done(word);const r=robj.getBoundingClientRect();if(!reduce)for(let i=0;i<40;i++)BUR.trail(r)})});}
+
+/* exit popup: small card in the product's sky, with the right object as a mini illustration */
+window.decoratePopup=m=>{const card=m.querySelector('.card');card.classList.add('styled');
+  card.querySelector('.x').insertAdjacentHTML('afterend',`<div class="popobj" aria-hidden="true">${OBJ.svg(word).replace(/id="([\w-]+)"/g,'id="pop-$1"').replace(/url\(#([\w-]+)\)/g,'url(#pop-$1)')}</div><p class="popkick">Free gift · ${esc(P.pdfs.free.title)}</p>`)};
+/* ---------- animation loop ---------- */
+const cv=$('fx'),cx=cv.getContext('2d');
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}size();addEventListener('resize',size);
+const A=T.sky.a.map(hex),B=T.sky.b.map(hex),mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const buy=$('buyBtn');let Pc=0,state='float',t0=0,from=null;
+let ry=null; // CLEAN TECH: the object rides a straight vertical rail in the right gutter. It moves in firm steps (scroll snapped to 1/40) with a quick, non-bouncing follow: no swing, no tilt.
+function pos(time){const vw=innerWidth,bw=robj.offsetWidth,bh=robj.offsetHeight,gut=vw*.2;
+  const lr=document.getElementById('main').getBoundingClientRect().right-bw*.45,x=Math.max(lr,Math.min(vw-bw-4,vw-gut/2-bw/2));
+  const top=innerHeight*.14,span=innerHeight*.72,cy=top+Math.round(Pc*40)/40*span,tgt=Math.max(8,Math.min(innerHeight-bh-30,cy-bh/2));
+  if(ry===null||reduce)ry=tgt;else if(time!==pos.last){ry+=(tgt-ry)*.22;if(Math.abs(tgt-ry)<.5)ry=tgt}pos.last=time;
+  return {x,y:Math.round(ry),tilt:0}}
+function frame(time){
+  const max=root.scrollHeight-innerHeight;Pc=max>0?Math.min(1,scrollY/max):0;
+  const w=(1-Math.cos((Pc*3+(reduce?0:time*.00004))*Math.PI*2))/2; // softly to colour b and back again
+  ['--sky-top','--sky-mid','--sky-low'].forEach((v,i)=>root.style.setProperty(v,`rgb(${mix(A[i],B[i],w).join(',')})`));
+  // colour pools: each drifts on its own slow path and breathes a ↔ b out of step with the others
+  if((frame.n=(frame.n||0)+1)%2===0){const tt=reduce?0:time*.00005;for(let k=0;k<4;k++){const ph=(1-Math.cos((Pc*3+tt*.8+k*.7)*Math.PI*2))/2,c=mix(A[(k+1)%3],B[(k+2)%3],ph);
+    root.style.setProperty('--p'+k+'c',`rgba(${c.join(',')},.75)`);root.style.setProperty('--p'+k+'x',(50+38*Math.sin(tt*(1+k*.3)+k*1.7+Pc*2)).toFixed(1)+'%');root.style.setProperty('--p'+k+'y',(50+38*Math.cos(tt*(.8+k*.25)+k*2.3-Pc*2)).toFixed(1)+'%')}}
+  const br=buy.getBoundingClientRect(),inView=br.top<innerHeight*.72&&br.bottom>0;
+  if(state==='float'&&inView&&!GIFT){state='fly';t0=time;from=pos(time);$('buy').classList.add('flying')}
+  if(!GIFT&&state!=='float'&&!inView&&br.top>innerHeight*.85){state='float';buy.classList.remove('charged');robj.classList.remove('gone')}
+  let x,y,tilt,sx=1,sy=1;
+  if(state==='float')({x,y,tilt}=pos(time));
+  else{const tg={x:br.left+br.width/2-robj.offsetWidth/2,y:br.top+br.height/2-robj.offsetHeight*.7},k=reduce?1:Math.min(1,(time-t0)/ARR.ms),e=1-Math.pow(1-k,3);
+    ({x,y,tilt,sx,sy}=ARR.f(e,from,tg));
+    if(k>=1&&state==='fly'){state='landed';$('buy').classList.remove('flying');if(GIFT)setTimeout(()=>{location.href='index.html?from=gift'},1400);robj.classList.add('gone');buy.classList.add('charged');if(!reduce)BUR.land(br.left+br.width/2,br.top+br.height/2,br.width)}}
+  robj.style.transform=`translate(${x}px,${y}px) rotate(${tilt}deg) scale(${sx},${sy})`;
+  {const rl=$('rail');if(rl&&!GIFT){if(state==='float'){rl.style.left=(x+robj.offsetWidth/2)+'px';rl.style.opacity=1;const rv=$('railv');rv.style.top=(y+robj.offsetHeight+10-rl.getBoundingClientRect().top)+'px';rv.textContent='LVL '+String(Math.round(Pc*100)).padStart(2,'0')+'%'}else rl.style.opacity=.25}}
+  drawDividers(time);
+  if(OBJ.update)OBJ.update(robj,reduce?1:Pc,reduce?0:time,state);
+  if(!reduce&&state==='float'&&Math.random()<.35)BUR.trail(robj.getBoundingClientRect());
+  if(!reduce&&state==='landed')BUR.idle(br);
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  {const now=performance.now();fxs=fxs.filter(f=>now-f.t0<f.dur);for(const f of fxs){cx.save();f.draw(cx,(now-f.t0)/f.dur);cx.restore()}}
+  parts=parts.filter(p=>(p.l-=p.d)>0);
+  for(const p of parts){
+    if(p.orbit){const o=p.orbit;o.a+=o.w;o.R*=.965;p.x=o.cx+Math.cos(o.a)*o.R;p.y=o.cy+Math.sin(o.a)*o.R*.6;if(o.R<4)p.l=0}
+    else{p.x+=p.vx+(p.sway?Math.sin(p.l*20+p.s)*p.sway:0);p.y+=p.vy;const dr=p.drag||.97;p.vx*=dr;p.vy=p.vy*dr+p.g;
+      if(p.floor!=null&&p.y>p.floor&&p.vy>0){p.y=p.floor;p.vy*=-p.bounce;p.vx*=.8;p.bounce*=.5}}
+    if(p.r!=null)p.r+=.12;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=cx.strokeStyle=`hsl(${p.h} 90% 72%)`;cx.beginPath();
+    switch(p.shape){
+      case 'drop':cx.arc(p.x,p.y,p.s,0,6.283);cx.fill();break;
+      case 'tear':cx.moveTo(p.x,p.y-p.s*1.8);cx.quadraticCurveTo(p.x+p.s,p.y,p.x,p.y+p.s*.9);cx.quadraticCurveTo(p.x-p.s,p.y,p.x,p.y-p.s*1.8);cx.fill();break;
+      case 'ring':p.s+=p.grow;cx.lineWidth=3*p.l;cx.arc(p.x,p.y,p.s,0,6.283);cx.stroke();break;
+      case 'tick':cx.fillRect(p.x-1.5,p.y-p.s/2,3,p.s);cx.fillRect(p.x-.5,p.y-p.s*.8,1,p.s*1.6);break;
+      case 'coin':cx.ellipse(p.x,p.y,p.s*Math.abs(Math.cos(p.r))+.6,p.s,0,0,6.283);cx.fill();cx.fillStyle='rgba(0,0,0,.18)';cx.beginPath();cx.ellipse(p.x,p.y,(p.s*.55)*Math.abs(Math.cos(p.r))+.3,p.s*.55,0,0,6.283);cx.fill();break;
+      case 'petal':case 'rect':cx.save();cx.translate(p.x,p.y);cx.rotate(p.r||0);if(p.shape==='petal'){cx.ellipse(0,0,p.s*1.6,p.s*.7,0,0,6.283);cx.fill()}else{cx.fillStyle=`hsl(${p.h} 70% 70%)`;cx.fillRect(-p.s,-p.s*.5*Math.abs(Math.cos(p.r*1.7)),p.s*2,p.s*Math.abs(Math.cos(p.r*1.7)))}cx.restore();break;
+      default:cx.moveTo(p.x,p.y-p.s*2);cx.lineTo(p.x+p.s*.6,p.y);cx.lineTo(p.x,p.y+p.s*2);cx.lineTo(p.x-p.s*.6,p.y);cx.fill();cx.fillRect(p.x-p.s*1.8,p.y-.4,p.s*3.6,.8)}}
+  cx.globalAlpha=1;requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+document.querySelectorAll('[data-midcta]').forEach(a=>a.addEventListener('click',()=>S.track&&S.track('midcta_click')));
+if(GIFT){$('optin').addEventListener('submit',ev=>{ev.preventDefault();S.buy();
+  if(reduce||innerWidth<=760){const r=buy.getBoundingClientRect();if(!reduce)BUR.land(r.left+r.width/2,r.top+r.height/2,r.width);setTimeout(()=>{location.href='index.html?from=gift'},reduce?0:1200);return}
+  state='fly';t0=performance.now();from=pos(t0);buy.textContent='Sending…'})}
+else buy.addEventListener('click',()=>{const r=buy.getBoundingClientRect();if(!reduce)BUR.land(r.left+r.width/2,r.top+r.height/2,r.width);S.buy()});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.page:not(.hero)').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+const mbar=$('mbar');let heroGone=false,finIn=false;
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.target.id==='p1')heroGone=!e.isIntersecting;else finIn=e.isIntersecting;mbar.classList.toggle('show',heroGone&&!finIn)}),{threshold:.15});
+io2.observe($('p1'));io2.observe($('buy'));
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false})}));
+}
+</script>
+</body>
+</html>
