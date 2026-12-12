@@ -14,7 +14,7 @@
 <!--
   CORE SALES-PAGE FRAME. Every product looks "made by the same hand"; per product only these change (products.json → theme.page):
     sky          two 3-stop gradients (a, b) the background breathes between. Keep both mid-tone: never so dark or so light that text suffers.
-    particles    soft animation behind the copy: "stars" | "bubbles" | "sparks" | "none"
+    particles    soft animation behind the copy: "stars" | "bubbles" | "sparks" | "mist" | "ticks" | "embers" | "drizzle" | "none"
     rightObject  the RIGHT ANIMATION OBJECT that floats down the right gutter and flies into the buy button: see OBJECTS below
     burst        the RIGHT ANIMATION that fires when it lands on the button: see BURSTS below
     colors       ink, ink2 (body text), acc (gold-like highlight), acc2 (second highlight), card (panel tint), btnInk
@@ -52,13 +52,14 @@ h1,h2,h3{font-family:var(--fh);font-weight:400;line-height:1.1;text-wrap:balance
 .p-embers i{animation:rise linear infinite}
 .p-ticks i{animation:rise linear infinite}
 .p-sparks i{background:var(--acc);box-shadow:0 0 8px var(--acc);animation:drift ease-in-out infinite alternate}
+.p-drizzle i{animation:fall linear infinite;opacity:.5}@keyframes fall{from{transform:translateY(0) rotate(10deg)}to{transform:translateY(125vh) rotate(10deg)}}
 @keyframes drift{to{transform:translate(20px,-30px);opacity:.2}}
 .moon{position:absolute;left:7vw;top:12vh;width:clamp(60px,8vw,110px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFFBE8,#FFE6A8 60%,#F5C77A);box-shadow:0 0 60px 20px rgba(255,230,168,.25)}
 @media (max-width:760px){.moon{display:none}}
 #fx{position:fixed;inset:0;z-index:5;pointer-events:none;width:100%;height:100%}
 
 /* right animation object */
-.robj{position:fixed;top:0;left:0;z-index:4;width:clamp(84px,12vw,160px);will-change:transform;transition:opacity .4s}
+.robj{position:fixed;top:0;left:0;z-index:4;width:clamp(84px,12vw,160px);will-change:transform;transition:opacity .4s;pointer-events:none} /* decorative only: never blocks clicks (e.g. on the buy button after it lands) */
 .robj.gone{opacity:0}
 .robj svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 0 18px rgba(var(--glow),.45))}
 .objform{display:flex;gap:6px;transition:opacity .4s,transform .4s}
@@ -232,6 +233,7 @@ const PARTICLES={
   ticks:()=>Array.from({length:70},()=>{const up=Math.random()<.55;return `<i style="left:${Math.random()*100}%;top:${100+Math.random()*20}%;width:2px;height:${6+Math.random()*14}px;border-radius:1px;background:${up?'#4FE3A5':'#FF7A8A'};opacity:.35;animation-duration:${(16+Math.random()*20).toFixed(1)}s;animation-delay:-${(Math.random()*36).toFixed(1)}s"></i>`}).join(''),
   mist:()=>Array.from({length:7},(_,i)=>`<i style="left:${-20+Math.random()*80}%;top:${10+i*13}%;width:${50+Math.random()*40}vw;height:${10+Math.random()*10}vh;border-radius:50%;background:radial-gradient(ellipse,rgba(255,236,210,.10),transparent 70%);animation-duration:${(40+Math.random()*30).toFixed(0)}s;animation-delay:-${(Math.random()*60).toFixed(0)}s"></i>`).join(''),
   embers:()=>Array.from({length:45},()=>{const s=2+Math.random()*3;return `<i style="left:${Math.random()*100}%;top:${100+Math.random()*20}%;width:${s}px;height:${s}px;background:${Math.random()<.5?'#FFB347':'#FF6A3D'};box-shadow:0 0 8px #FF9A3D;opacity:.7;animation-duration:${(12+Math.random()*16).toFixed(1)}s;animation-delay:-${(Math.random()*28).toFixed(1)}s"></i>`}).join(''),
+  drizzle:()=>Array.from({length:45},()=>{const h=10+Math.random()*16;return `<i style="left:${Math.random()*100}%;top:-12%;width:1.4px;height:${h.toFixed(0)}px;border-radius:1px;background:linear-gradient(rgba(235,250,255,0),rgba(235,250,255,.6));animation-duration:${(5+Math.random()*6).toFixed(1)}s;animation-delay:-${(Math.random()*11).toFixed(1)}s"></i>`}).join(''), // water: a faint, slow drizzle
   none:()=>''};
 $('parts').className='parts p-'+T.particles; $('parts').innerHTML=(PARTICLES[T.particles]||PARTICLES.none)();
 if(T.scheme==='light'){root.style.colorScheme='light';document.querySelector('.sky').classList.add('light')}
@@ -307,6 +309,28 @@ const OBJECTS={
     update:(el,p,t,state)=>{const g=el.querySelector('.cds');if(!g)return;const n=Math.max(1,Math.min(8,Math.round(1+p*7)));if(g.dataset.n==n)return;g.dataset.n=n;
       const H=[[112,96,120,92],[98,104,110,90],[104,86,108,82],[88,94,98,80],[94,78,97,72],[80,84,88,70],[84,66,87,60],[68,56,72,50]];
       g.innerHTML=H.slice(0,n).map(([o,c,lo,hi],i)=>{const x=26+i*10.5,up=c<o,col=up?'#4FE3A5':'#FF7A8A';return `<line x1="${x+3}" x2="${x+3}" y1="${hi}" y2="${lo}" stroke="${col}" stroke-width="1.5"/><rect x="${x}" y="${Math.min(o,c)}" width="6" height="${Math.max(2,Math.abs(o-c))}" rx="1" fill="${col}"/>`}).join('')}},
+  'dew-jar':{arrive:'drip', // WATER FROM AIR: a glowing glass jar that fills as you scroll; beads of condensation and one slow drip slide down the outside
+    svg:()=>`<svg viewBox="0 0 120 170"><defs>
+      <radialGradient id="dj-halo"><stop offset="0" stop-color="#C8F8FF" stop-opacity=".75"/><stop offset="1" stop-color="#BFF6FF" stop-opacity="0"/></radialGradient>
+      <radialGradient id="dj-glass" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#F2FDFF" stop-opacity=".6"/><stop offset=".7" stop-color="#BFEFF7" stop-opacity=".3"/><stop offset="1" stop-color="#7FD3E6" stop-opacity=".42"/></radialGradient>
+      <radialGradient id="dj-water" cx="45%" cy="35%" r="75%"><stop offset="0" stop-color="#E4FBFF"/><stop offset=".45" stop-color="#7FE0F0"/><stop offset="1" stop-color="#2B8FB8"/></radialGradient>
+      <linearGradient id="dj-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A8"/><stop offset=".55" stop-color="#E8B45A"/><stop offset="1" stop-color="#B9822E"/></linearGradient>
+      <clipPath id="dj-clip"><path d="M34 54q-10 8-10 22v60q0 18 18 18h36q18 0 18-18V76q0-14-10-22z"/></clipPath></defs>
+      <circle cx="60" cy="100" r="74" fill="url(#dj-halo)"/>
+      <path d="M34 54q-10 8-10 22v60q0 18 18 18h36q18 0 18-18V76q0-14-10-22z" fill="url(#dj-glass)" stroke="#FFF3D0" stroke-width="2.5"/>
+      <g clip-path="url(#dj-clip)"><g class="wl" transform="translate(0 12)"><rect x="0" y="100" width="120" height="90" fill="url(#dj-water)"/><path class="wv" d="M-60 100q10-5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0v7h-180z" fill="#E9FCFF" opacity=".78"/></g></g>
+      <rect x="36" y="42" width="48" height="14" rx="4" fill="url(#dj-glass)" stroke="#FFF3D0" stroke-width="2.5"/>
+      <rect x="32" y="27" width="56" height="16" rx="5" fill="url(#dj-lid)" stroke="#FFF3D0" stroke-width="2.5"/><path d="M36 32h48M36 37h48" stroke="#9A6A22" stroke-opacity=".45" stroke-width="1.2"/>
+      <ellipse cx="38" cy="98" rx="5" ry="22" fill="#fff" opacity=".55" transform="rotate(-4 38 98)"/>
+      <g fill="#fff"><circle cx="82" cy="70" r="2" opacity=".8"/><circle cx="74" cy="64" r="1.4" opacity=".7"/><circle cx="50" cy="66" r="1.3" opacity=".6"/><circle cx="66" cy="126" r="1.5" opacity=".7"/><circle cx="84" cy="114" r="1.2" opacity=".65"/></g>
+      <path class="drip" d="M90 88q3.5 5 3.5 7.5a3.5 3.5 0 0 1-7 0q0-2.5 3.5-7.5z" fill="#E9FCFF" stroke="#FFF3D0" stroke-width="1"/>
+      <g transform="translate(96 30) rotate(14)"><path d="M-9 -2l5 6" stroke="#E9D6A8" stroke-width="1"/><rect x="-14" y="2" width="38" height="16" rx="3" fill="#FFF3D6" stroke="#D9B878"/><text x="5" y="13.5" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="9" fill="#1E7FA0">Thirsty?</text></g>
+      <path class="spk" d="M82 132l1.6 3.2 3.2 1.6-3.2 1.6-1.6 3.2-1.6-3.2-3.2-1.6 3.2-1.6z" fill="#fff"/></svg>`,
+    update:(el,p,t,state)=>{const wl=el.querySelector('.wl'),wv=el.querySelector('.wv'),dr=el.querySelector('.drip'),sp=el.querySelector('.spk');if(!wl)return;
+      wl.setAttribute('transform',`translate(0 ${(12-p*46).toFixed(1)})`); // the jar fills as the reader scrolls (starts about half full)
+      wv.setAttribute('transform',`translate(${((t*.03)%40).toFixed(1)} 0)`);
+      const c=(t%2800)/2800;dr.setAttribute('transform',`translate(0 ${(c*46).toFixed(1)})`);dr.setAttribute('opacity',c<.85?1:((1-c)/.15).toFixed(2));
+      sp.setAttribute('opacity',(.35+.65*Math.abs(Math.sin(t*.0024))).toFixed(2))}},
   'water-glass':{
     svg:()=>`<svg viewBox="0 0 120 170"><defs><radialGradient id="halo"><stop offset="0" stop-color="#BFF3FF" stop-opacity=".55"/><stop offset="1" stop-color="#BFF3FF" stop-opacity="0"/></radialGradient><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FF0FF"/><stop offset="1" stop-color="#3FA9E8"/></linearGradient><clipPath id="gc"><path d="M24 36h72l-9 118q-1 8-9 8H42q-8 0-9-8z"/></clipPath></defs>
       <circle cx="60" cy="100" r="74" fill="url(#halo)"/><g clip-path="url(#gc)"><rect id="wlev" x="0" y="100" width="120" height="80" fill="url(#wt)"/><path id="wave" d="M0 100q15-6 30 0t30 0t30 0t30 0v8H0z" fill="#CFF8FF" opacity=".8"/></g>
@@ -354,6 +378,19 @@ const BURSTS={
       buy.classList.add('gongshake');setTimeout(()=>buy.classList.remove('gongshake'),600);
     },
     idle:br=>{if(Math.random()<.02)addFx(1200,(g,k)=>{g.strokeStyle=`rgba(242,169,59,${.4*(1-k)})`;g.lineWidth=2;g.beginPath();g.arc((br.left+br.right)/2,(br.top+br.bottom)/2,br.height*.6+k*80,0,6.283);g.stroke()})}},
+  ripple:{ // WATER FROM AIR: beads of condensation drip off the jar. Landing: it lands like a drop of water: rings ripple out across the page, a small crown of drops leaps and falls back, then the button fills with water like a glass. Idle: now and then one slow drip lands on the button and rings out.
+    trail:r=>{if(Math.random()<.4)parts.push({x:r.left+r.width*rnd(.38,.66),y:r.bottom-r.height*.1,vx:0,vy:rnd(.3,.7),l:1,d:.012,s:rnd(1.6,2.6),h:190,g:.05,shape:'tear'})},
+    land:(x,y,bw)=>{
+      for(let i=0;i<4;i++)setTimeout(()=>addFx(1600,(g,k)=>{const R=22+k*(150+i*60);g.strokeStyle=`rgba(190,240,250,${(.85*(1-k)).toFixed(3)})`;g.lineWidth=2.6*(1-k)+.8;g.shadowColor='#9BEAF5';g.shadowBlur=8;g.beginPath();g.ellipse(x,y+8,R*1.7,R*.42,0,0,6.283);g.stroke()}),i*170);
+      for(let i=0;i<9;i++){const a=-Math.PI*(.18+.64*i/8),v=rnd(5,7.5);parts.push({x:x+Math.cos(a)*bw*.16,y:y-18,vx:Math.cos(a)*v*.6,vy:Math.sin(a)*v,l:1,d:.011,s:rnd(3,4.5),h:192,g:.28,shape:'tear'})}
+      const bh=buy.offsetHeight+18,bw2=bw+18;
+      setTimeout(()=>addFx(2000,(g,k)=>{const lvl=Math.min(1,k*1.5),top=y+bh/2-bh*lvl,a=k<.8?1:(1-k)/.2,l=x-bw2/2;
+        g.save();g.beginPath();g.roundRect(l,y-bh/2,bw2,bh,bh/2);g.clip();g.fillStyle=`rgba(120,220,240,${(.34*a).toFixed(3)})`;g.fillRect(l,top,bw2,bh);
+        g.strokeStyle=`rgba(235,252,255,${(.95*a).toFixed(3)})`;g.lineWidth=2.5;g.beginPath();for(let xx=l;xx<=l+bw2;xx+=4){const yy=top+Math.sin(xx*.08+k*14)*3;xx===l?g.moveTo(xx,yy):g.lineTo(xx,yy)}g.stroke();g.restore();
+        g.strokeStyle=`rgba(190,240,250,${(.9*a).toFixed(3)})`;g.lineWidth=2;g.beginPath();g.roundRect(l,y-bh/2,bw2,bh,bh/2);g.stroke()}),260)},
+    idle:br=>{if(Math.random()<.01){const x=rnd(br.left+br.width*.25,br.right-br.width*.25),y0=br.top-90,y1=br.top+2;
+      addFx(1400,(g,k)=>{if(k<.45){const q=k/.45,yy=y0+(y1-y0)*q*q,r=3.2;g.fillStyle='rgba(225,250,255,.95)';g.beginPath();g.moveTo(x,yy-r*1.8);g.quadraticCurveTo(x+r,yy,x,yy+r*.9);g.quadraticCurveTo(x-r,yy,x,yy-r*1.8);g.fill()}
+        else{const q=(k-.45)/.55,R=6+q*28;g.strokeStyle=`rgba(200,245,252,${(.85*(1-q)).toFixed(3)})`;g.lineWidth=1.6;g.beginPath();g.ellipse(x,y1,R,R*.3,0,0,6.283);g.stroke()}})}}},
   splash:{ // water: drops fall; on landing a crown splash
     trail:r=>parts.push({x:r.left+r.width*.5,y:r.bottom-6,vx:0,vy:rnd(.5,1),l:1,d:.014,s:rnd(1.5,2.5),h:195,g:.06,shape:'drop'}),
     land:(x,y)=>{for(let i=0;i<120;i++){const a=-Math.PI*rnd(.1,.9),v=rnd(4,10);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.012,s:rnd(1.5,4),h:rnd(185,210),g:.25,shape:'drop'})}},
@@ -364,6 +401,10 @@ const ARRIVALS={
   pour:{ms:1500,f:(e,f,t)=>{const m=Math.min(1,e/.6),q=Math.max(0,(e-.6)/.4);return {x:f.x+(t.x-f.x)*m,y:f.y+(t.y-f.y-60)*m-Math.sin(m*Math.PI)*innerHeight*.1,tilt:-170*Math.min(1,q*1.5),sx:.8,sy:.8}}},
   drop:{ms:1200,f:(e,f,t)=>{const m=Math.min(1,e/.7),b=e>.7?Math.abs(Math.sin((e-.7)/.3*Math.PI*2))*(1-e)*120:0;return {x:f.x+(t.x-f.x)*Math.min(1,e*2),y:f.y+(t.y-f.y)*m*m-b,tilt:360*e,sx:1-e*.4,sy:1-e*.4}}},
   crtoff:{ms:1200,f:(e,f,t)=>{if(e<.35){const k=e/.35;return {x:f.x,y:f.y,tilt:0,sx:1,sy:Math.max(.04,1-k)}}const k=(e-.35)/.65;return {x:f.x+(t.x-f.x)*k,y:f.y+(t.y-f.y)*k,tilt:0,sx:Math.max(.05,1-k*1.2)+(k>.85?(k-.85)*4:0),sy:.04}}},
+  drip:{ms:1500,f:(e,f,t)=>{const k=1-Math.cbrt(1-e),hy=t.y-170; // WATER: undo the frame's ease-out so the drop accelerates as it falls. It floats up over the button, hangs a moment, then falls (stretching) and squashes on impact.
+    if(k<.38){const a=k/.38,ea=a<.5?2*a*a:1-Math.pow(-2*a+2,2)/2;return {x:f.x+(t.x-f.x)*ea,y:f.y+(hy-f.y)*ea,tilt:Math.sin(a*Math.PI)*-8,sx:1-a*.15,sy:1-a*.15}}
+    const b=(k-.38)/.62,st=Math.min(.22,b*.35),sq=b>.88?(b-.88)/.12:0;
+    return {x:t.x,y:hy+(t.y-hy)*b*b,tilt:0,sx:.85*(1-st+sq*.4),sy:.85*(1+st-sq*.5)}}},
   pendulum:{ms:1300,f:(e,f,t)=>{const sw=Math.sin(e*Math.PI*2.5)*(1-e)*40;return {x:f.x+(t.x-f.x)*e+sw,y:f.y+(t.y-f.y)*e*e,tilt:sw*.8,sx:1-e*.45,sy:1-e*.45}}}
 };
 const OBJ=OBJECTS[T.rightObject]||OBJECTS['wish-bottle'], BUR=BURSTS[T.burst]||BURSTS.stardust, ARR=ARRIVALS[OBJ.arrive]||ARRIVALS.arc;
@@ -391,9 +432,9 @@ const GIFT=document.body.dataset.page==='gift'||S.gift;
 if(GIFT){document.body.classList.add('gift');const g=P.gift||{};
   $('pre').hidden=false;$('pre').textContent=g.eyebrow||'Free · one page';$('hl').textContent=g.headline||P.pdfs.free.title;$('sub').textContent=g.subhead||'';
   $('vid').hidden=true;
-  const fin=$('buy');fin.querySelector('.kicker').textContent='Your free page';$('ctaH').textContent=P.pdfs.free.title;$('ctaL').remove();$('ctaItems').remove();
+  const fin=$('buy');fin.querySelector('.kicker').textContent=g.kicker||'Your free page'; /* optional per product: gift.kicker, gift.button */$('ctaH').textContent=P.pdfs.free.title;$('ctaL').remove();$('ctaItems').remove();
   fin.querySelector('.buywrap').outerHTML=`<div class="glass giftcard"><ul class="sparkle-list">${(g.bullets||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    <form class="optin" id="optin"><input type="email" required placeholder="you@email.com" aria-label="Your email"><button class="buy" id="buyBtn" type="submit">Send me the free page</button></form>
+    <form class="optin" id="optin"><input type="email" required placeholder="you@email.com" aria-label="Your email"><button class="buy" id="buyBtn" type="submit">${esc(g.button||'Send me the free page')}</button></form>
     <p class="fine">Free. Unsubscribe any time. Then see the full ${esc(P.name)} guide.<br>By signing up you agree to get emails from ${esc((window.CONFIG.business||{}).name||"us")}. <a href="${(window.CONFIG.site||{}).url||""}/legal/privacy.html" target="_blank" rel="noopener" style="color:inherit">Privacy Policy</a></p></div>`;
   fin.querySelector('.secure').remove();}
 const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
@@ -426,7 +467,7 @@ $('buy').insertAdjacentHTML('beforebegin',html);
 
 /* DIVIDERS (standard): an animated strip between every part, one kind per niche, all drawn the same way:
    a 70px canvas strip, edges fading out, content travelling LEFT → RIGHT as you scroll, palette colours only.
-   Kinds: candles (forex) | constellation (manifestation) | tape (weight loss) | wave (generic). Add a niche = add one entry. */
+   Kinds: candles (forex) | constellation (manifestation) | tape (weight loss) | footprints/bamboo/monk (kung fu) | raindrops (water) | wave (generic). Add a niche = add one entry. */
 const DIVIDERS={
   candles:{init:rnd=>Array.from({length:140},()=>({o:rnd(),c:rnd(),w:rnd()})),draw:(g,W,H,d,sy,cs)=>{const step=14,shift=(sy*.6)%step,first=Math.floor(sy*.6/step);
     for(let k=-1;k<W/step+1;k++){const b=d.data[((k-first)%140+140)%140],x=k*step+shift,f=fade(x,W);if(f<=0)continue;
@@ -498,6 +539,14 @@ const DIVIDERS={
     g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.ellipse(HX-2,HY-4.5,2.6,1.3,-.4,0,6.283);g.fill();
     if(phase===2&&p>.5){g.globalAlpha=.7;g.strokeStyle=cs.acc;g.lineWidth=2;const fx=lL.e[0],fy=lL.e[1];for(let i=0;i<5;i++){const a=-.8+i*.4;g.beginPath();g.moveTo(fx+Math.cos(a)*8,fy+Math.sin(a)*8);g.lineTo(fx+Math.cos(a)*17,fy+Math.sin(a)*17);g.stroke()}}
   }},
+  raindrops:{init:rnd=>Array.from({length:50},()=>({o:rnd(),s:rnd()})),draw:(g,W,H,d,sy,cs,time)=>{ // water: a glowing waterline; drops fall onto it and ring out, travelling left → right with scroll
+    const base=H*.68,step=38,shift=(sy*.4)%step,first=Math.floor(sy*.4/step);
+    g.lineWidth=1.4;g.beginPath();for(let x=0;x<=W;x+=6){const y=base+Math.sin(x*.03+sy*.012+d.ph)*2.2;x?g.lineTo(x,y):g.moveTo(x,y)}
+    const grd=g.createLinearGradient(0,0,W,0);grd.addColorStop(0,'rgba(0,0,0,0)');grd.addColorStop(.12,cs.acc2);grd.addColorStop(.88,cs.acc2);grd.addColorStop(1,'rgba(0,0,0,0)');g.strokeStyle=grd;g.globalAlpha=.6;g.stroke();
+    for(let k=-1;k<W/step+1;k++){const b=d.data[((k-first)%50+50)%50],x=k*step+shift+b.s*10,f=fade(x,W);if(f<=0)continue;
+      const c=((time||0)*.0005+b.o)%1;
+      if(c<.6){const q=c/.6,yy=4+(base-6)*q*q,r=2+b.s*1.4;g.globalAlpha=f*.9;g.fillStyle=k%3?'#fff':cs.acc;g.beginPath();g.moveTo(x,yy-r*1.8);g.quadraticCurveTo(x+r,yy,x,yy+r*.9);g.quadraticCurveTo(x-r,yy,x,yy-r*1.8);g.fill()}
+      else{const q=(c-.6)/.4,R=3+q*16;g.globalAlpha=f*.75*(1-q);g.strokeStyle=cs.acc2;g.lineWidth=1.2;g.beginPath();g.ellipse(x,base,R,R*.28,0,0,6.283);g.stroke()}}}},
   wave:{init:()=>null,draw:(g,W,H,d,sy,cs)=>{for(let l=0;l<2;l++){g.beginPath();g.strokeStyle=l?cs.acc2:cs.acc;g.lineWidth=1.5;for(let x=0;x<=W;x+=6){const y=H/2+Math.sin(x*.02-sy*.01+l*2+d.ph)*H*.22;x?g.lineTo(x,y):g.moveTo(x,y)}
     const grd=g.createLinearGradient(0,0,W,0);grd.addColorStop(0,'transparent');grd.addColorStop(.15,l?cs.acc2:cs.acc);grd.addColorStop(.85,l?cs.acc2:cs.acc);grd.addColorStop(1,'transparent');g.strokeStyle=grd;g.globalAlpha=.6;g.stroke()}}}};
 const fade=(x,W)=>Math.min(1,x/80,(W-x)/80);
@@ -557,6 +606,7 @@ function frame(time){
     if(p.r!=null)p.r+=.12;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=cx.strokeStyle=`hsl(${p.h} 90% 72%)`;cx.beginPath();
     switch(p.shape){
       case 'drop':cx.arc(p.x,p.y,p.s,0,6.283);cx.fill();break;
+      case 'tear':cx.moveTo(p.x,p.y-p.s*1.8);cx.quadraticCurveTo(p.x+p.s,p.y,p.x,p.y+p.s*.9);cx.quadraticCurveTo(p.x-p.s,p.y,p.x,p.y-p.s*1.8);cx.fill();break;
       case 'ring':p.s+=p.grow;cx.lineWidth=3*p.l;cx.arc(p.x,p.y,p.s,0,6.283);cx.stroke();break;
       case 'tick':cx.fillRect(p.x-1.5,p.y-p.s/2,3,p.s);cx.fillRect(p.x-.5,p.y-p.s*.8,1,p.s*1.6);break;
       case 'coin':cx.ellipse(p.x,p.y,p.s*Math.abs(Math.cos(p.r))+.6,p.s,0,0,6.283);cx.fill();cx.fillStyle='rgba(0,0,0,.18)';cx.beginPath();cx.ellipse(p.x,p.y,(p.s*.55)*Math.abs(Math.cos(p.r))+.3,p.s*.55,0,0,6.283);cx.fill();break;

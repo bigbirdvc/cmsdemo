@@ -1,0 +1,55 @@
+<!-- Shared look for the three Water From Air PDFs: storm-to-dawn sky on covers (rain texture from make_ebooks.py),
+     cool clean-water colors inside. Loaded first in every "source" list in products.json. -->
+<style>
+@page{@top-center{color:#86AEBD}@bottom-center{color:#86AEBD}}
+.story.flow > .kicker{margin-top:9mm;font:800 8pt var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--kick)}
+.story.flow > h2.ch{break-after:avoid}
+.sky .sun{background:radial-gradient(circle,rgba(255,244,214,.95) 0,rgba(255,213,138,.75) 26%,rgba(155,234,245,.32) 52%,rgba(155,234,245,0) 70%)}
+.cover .ladder{color:rgba(11,42,62,.8)} .cover .ladder span.on{color:#0B2A3E}
+.cover .by{color:#0B2A3E}
+.cover h1 .big{letter-spacing:.02em}
+.box.try{background:#E8F8FB;border:1px solid #BFE6EE} .box.try .t{color:var(--head)}
+.box.science{background:#FFF3DC;border:1px solid #F0D49A} .box.science .t{color:var(--amber)}
+.box.note{background:#FDEDE7;border:1px solid #F4C8B8} .box.note .t{color:var(--kick)}
+.box.warn{background:#FFF0F0;border:1.5px solid #E79A9A} .box.warn .t{color:#B33A3A}
+.box.warn strong{color:#8E2626}
+.toc li{border-bottom-color:#C9E4EA}
+.letter{background:repeating-linear-gradient(180deg,transparent 0 8.5mm,#CFE9EF 8.5mm 9mm),#FBFEFF;color:#164E6B}
+.lines{background:repeating-linear-gradient(180deg,transparent 0 8.6mm,#C6E2EA 8.6mm 9mm)}
+.field i,.chapter .ln{border-bottom-color:#B9D9E2}
+.hand{color:#164E6B}
+table.t td{border-bottom-color:#D8E9EE}
+table.t.flow{break-inside:auto} table.t.flow tr{break-inside:avoid}
+table.t.tight{font-size:9.2pt} table.t.tight td{padding:1.5mm 2.2mm}
+/* the station card (reuses the dawncard frame so split checks still work) */
+.dawncard.station{background:linear-gradient(170deg,var(--sky1),var(--sky3) 70%,var(--sky5))}
+.dawncard.station .L{font:800 17pt/1 var(--sans);width:11mm;flex:none;text-align:center;color:var(--gold)}
+.dawncard.station .row > div:not(.L){flex:1}
+.opener .bigL{text-shadow:none}
+.story p{widows:3;orphans:3}
+.dawncard .row .num{margin-left:auto;font:700 8.5pt var(--sans);color:var(--gold);white-space:nowrap}
+/* story pages */
+.time{display:flex;align-items:baseline;gap:3.5mm;margin:6mm 0 2.5mm;break-after:avoid}
+.time b{font:700 20pt/1 var(--serif);color:var(--head)}
+.time span{font:800 8pt var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--kick)}
+.chapter.story p{font-size:10.9pt}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:4mm 0 5mm;break-inside:avoid}
+.tally > div{border-radius:3.5mm;padding:3.5mm 4.5mm;font-size:9.4pt;line-height:1.5}
+.tally .a{background:#FDEDE7;border:1px solid #F4C8B8}
+.tally .b{background:#E8F8FB;border:1px solid #BFE6EE}
+.tally h4{margin:0 0 1.5mm}
+.tally ul{margin:0;padding-left:4.5mm}
+/* zones */
+.zone{display:inline-block;font:800 7.5pt var(--sans);letter-spacing:.14em;text-transform:uppercase;border-radius:99px;padding:.8mm 3mm;color:#fff}
+.zone.g{background:#2E9E6B}.zone.y{background:#C9921A}.zone.r{background:#C2493F}
+/* figures */
+figure.fig{margin:4mm 0 5mm;break-inside:avoid;text-align:center}
+figure.fig svg{width:100%;height:auto}
+figure.fig figcaption{font-size:8.6pt;color:var(--ink2);margin-top:1.5mm}
+.check{list-style:none;padding-left:0}
+.check li{padding-left:7mm;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:1mm;width:3.6mm;height:3.6mm;border:1.3px solid var(--head);border-radius:1mm}
+.big-num{font:700 30pt/1 var(--serif);color:var(--head)}
+.calc{border:1.5px solid #9FD3DE;border-radius:4mm;padding:4mm 5mm;margin:3mm 0 5mm;break-inside:avoid;background:#F6FCFD}
+.calc .field b{min-width:62mm}
+</style>

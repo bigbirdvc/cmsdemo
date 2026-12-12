@@ -218,7 +218,10 @@ function motif(name){
     water:`<path d="M27 8c9 12 14 20 14 27a14 14 0 0 1-28 0c0-7 5-15 14-27z" fill="${b}"/><path d="M20 34a7 7 0 0 0 7 7" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>`
     ,lotus:`<path d="M27 14c5 6 5 14 0 22-5-8-5-16 0-22z" fill="${a}"/><path d="M27 36c-6-2-13-7-15-15 7 0 12 5 15 15zM27 36c6-2 13-7 15-15-7 0-12 5-15 15z" fill="${b}"/><path d="M12 40h30" stroke="${m}" stroke-width="2"/>`,
     bamboo:`<rect x="22" y="6" width="9" height="42" rx="3" fill="${a}"/><path d="M22 18h9M22 31h9" stroke="var(--bg)" stroke-width="2"/><path d="M31 18c6-4 11-4 14-2-5 3-9 4-14 2z" fill="${b}"/>`,
-    gong:`<path d="M10 10h34M14 10v36M40 10v36" stroke="${m}" stroke-width="3"/><circle cx="27" cy="27" r="11" fill="${a}"/><circle cx="27" cy="27" r="4" fill="${b}"/>`
+    gong:`<path d="M10 10h34M14 10v36M40 10v36" stroke="${m}" stroke-width="3"/><circle cx="27" cy="27" r="11" fill="${a}"/><circle cx="27" cy="27" r="4" fill="${b}"/>`,
+    dewjar:`<rect x="17" y="8" width="20" height="6" rx="2" fill="${b}"/><path d="M19 14h16q6 4 6 10v18q0 6-6 6H19q-6 0-6-6V24q0-6 6-10z" fill="${m}" opacity=".55"/><path d="M13 32h28v10q0 6-6 6H19q-6 0-6-6z" fill="${a}"/><circle cx="36" cy="22" r="1.6" fill="#fff"/>`,
+    raindrop:`<path d="M27 8c7 9 11 15 11 21a11 11 0 0 1-22 0c0-6 4-12 11-21z" fill="${a}"/><ellipse cx="27" cy="46" rx="16" ry="4" fill="none" stroke="${b}" stroke-width="2"/>`,
+    tank:`<rect x="14" y="14" width="26" height="34" rx="5" fill="${m}" opacity=".6"/><rect x="14" y="28" width="26" height="20" rx="5" fill="${a}"/><rect x="20" y="8" width="14" height="6" rx="2" fill="${b}"/><path d="M40 38h6v4" stroke="${b}" stroke-width="2.5" fill="none"/>`
   }[name]||'';
   return `<svg viewBox="0 0 54 54" aria-hidden="true">${s}</svg>`;
 }
@@ -236,6 +239,10 @@ function scroller(kind){
     wrap.innerHTML = `<div id="tapeclip" style="position:absolute;top:0;left:40px;width:80px;height:0;overflow:hidden">
       <svg viewBox="0 0 80 1000" width="80" height="1000" style="position:absolute;left:-40px"><rect x="34" y="0" width="22" height="1000" rx="8" fill="var(--accent)"/>${nodes}</svg></div>
       <svg id="sc" viewBox="0 0 60 60" style="position:absolute;left:44px;width:60px;height:60px"><circle cx="30" cy="30" r="27" fill="var(--accent2)"/><path d="M30 12c6 7 6 17 0 26-6-9-6-19 0-26z" fill="var(--ink)"/><path d="M30 40c-7-2-13-8-14-15 7 1 12 6 14 15zM30 40c7-2 13-8 14-15-7 1-12 6-14 15z" fill="var(--accent)"/></svg>`;
+  } else if (kind==='water-level'){
+    wrap.innerHTML = `<div style="position:absolute;top:30px;left:56px;width:22px;height:calc(100vh - 160px);border:2px solid var(--muted);border-radius:12px;overflow:hidden;opacity:.8">
+      <div id="tapeclip" style="position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(var(--accent),var(--accent2))"></div></div>
+      <svg id="sc" viewBox="0 0 60 60" style="position:absolute;left:37px;width:60px;height:60px"><path d="M30 8c10 13 16 21 16 29a16 16 0 0 1-32 0c0-8 6-16 16-29z" fill="var(--accent)"/><path d="M22 38a8 8 0 0 0 8 8" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/></svg>`;
   } else if (kind==='tape-measure'){
     let ticks=''; for(let i=0;i<=40;i++){const y=i*25; ticks+=`<line x1="${i%4?44:36}" y1="${y}" x2="56" y2="${y}" stroke="var(--bg)" stroke-width="2"/>`+(i%4?'':`<text x="30" y="${y+4}" font-size="11" text-anchor="end" fill="var(--muted)">${i*5}</text>`)}
     wrap.innerHTML = `<div id="tapeclip" style="position:absolute;top:0;left:40px;width:80px;height:0;overflow:hidden">
@@ -249,6 +256,7 @@ function scroller(kind){
     sc.style.top = y+'px';
     if (kind==='sun-system'){ wrap.querySelector('#o1').setAttribute('transform',`rotate(${p*720} 60 60)`); wrap.querySelector('#o2').setAttribute('transform',`rotate(${-p*360} 60 60)`); }
     if (kind==='tape-measure'||kind==='bamboo-staff'){ wrap.querySelector('#tapeclip').style.height = (y+10)+'px'; }
+    if (kind==='water-level'){ wrap.querySelector('#tapeclip').style.height = (p*100).toFixed(1)+'%'; }
   };
   addEventListener('scroll', update, {passive:true}); addEventListener('resize', update); requestAnimationFrame(update);
   return wrap;

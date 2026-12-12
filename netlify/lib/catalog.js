@@ -162,6 +162,49 @@ export default {
     "free": [],
     "buyer": []
    }
+  },
+  "water-from-air": {
+   "slug": "water-from-air",
+   "name": "Water From Air: The Home Water Station",
+   "prices": {
+    "front": "$7",
+    "upsell": "$27"
+   },
+   "pdfs": {
+    "free": {
+     "file": "free-first-72-hours.pdf",
+     "title": "The First 72 Hours",
+     "pages": 10
+    },
+    "main": {
+     "file": "water-from-air-home-water-station.pdf",
+     "title": "Water From Air: The Home Water Station",
+     "pages": 29
+    },
+    "upsell": {
+     "file": "never-dry-home-workbook.pdf",
+     "title": "The Never-Dry Home: 30-Day Water Independence Workbook",
+     "pages": 56
+    }
+   },
+   "clickbank": {},
+   "summary": "Your Family Doesn't Need 60 Gallons of Water a Day. It Needs About Four. — The two-minute climate check that tells you if water from air will work where you live; The buyer's checklist for the right machine, and the cheap kind to avoid; An eight-step build with a diagram and parts list; The treatment chain that makes the water safe to drink",
+   "emails": {
+    "free": [
+     "Your free story: The First 72 Hours",
+     "The 40 gallons hiding in your garage",
+     "Why 60 gallons a day is a myth (and 4 is plenty)",
+     "\"Is dehumidifier water safe to drink?\"",
+     "Last note about the water station"
+    ],
+    "buyer": [
+     "Your Home Water Station guide is here (download inside)",
+     "Before you buy a dehumidifier, check these 3 things",
+     "The habit that makes it drinking water",
+     "Want the whole water plan, one day at a time?",
+     "Quick question (one-line reply is perfect)"
+    ]
+   }
   }
  }
 };

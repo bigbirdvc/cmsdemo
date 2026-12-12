@@ -208,5 +208,72 @@
  "forex-trading-basics": {
   "free": [],
   "buyer": []
+ },
+ "water-from-air": {
+  "free": [
+   {
+    "id": "wa-f1",
+    "day": 0,
+    "subject": "Your free story: The First 72 Hours",
+    "body": "Hi {{first_name}},\n\nHere's your story: {{free_link}}\n\nIt's a ten-minute read about two families on the same street, the same storm and the same boil-water notice, and the one simple difference between them.\n\nWhen you reach the end, grab a pen for the 2-minute water check. In two minutes you'll know how many gallons your household needs for three days, how many you have right now, and whether your summer air is humid enough to make more.\n\nTomorrow: the 40 gallons that might be hiding in your garage.\n\nThe Water From Air team"
+   },
+   {
+    "id": "wa-f2",
+    "day": 1,
+    "subject": "The 40 gallons hiding in your garage",
+    "body": "Hi {{first_name}},\n\nMost homes have a water heater holding somewhere between 30 and 80 gallons. In an emergency, that's drinking water, if you get it out safely:\n\n1. Turn off the power (or set a gas heater to off or pilot) first.\n2. Let it cool.\n3. Close the cold-water valve feeding the tank.\n4. Open a hot tap in the house to let air in.\n5. Drain from the valve at the bottom into a clean container.\n6. Don't turn the heater back on until its tank is full again.\n\nIf there's any doubt about the water, treat it: 8 drops of plain, unscented 6% bleach per gallon, then wait 30 minutes.\n\nThe toilet tank (the tank, never the bowl) counts too, as long as there's no cleaning tablet in it.\n\nDid you know about your water heater? Hit reply and tell us. We read every reply.\n\nThe Water From Air team"
+   },
+   {
+    "id": "wa-f3",
+    "day": 3,
+    "subject": "Why 60 gallons a day is a myth (and 4 is plenty)",
+    "body": "Hi {{first_name}},\n\nYou may have seen water-from-air guides promising up to 60 gallons a day from a home build. Here's the problem: turning vapor into water takes energy. Even at very good efficiency, 60 gallons a day would need more electricity than two average homes use.\n\nHere's the good news: you don't need 60. The official emergency rule is one gallon per person per day, so a family of four needs about four. In humid weather, one ordinary 50-pint dehumidifier, set up the right way, can make that, often with some left over.\n\nWater From Air: The Home Water Station shows you how: the climate check, the right machine, an eight-step build and the treatment chain that makes the water safe to drink.\n\nIt's {{front_price}}: {{sales_link}}\n\nThe Water From Air team"
+   },
+   {
+    "id": "wa-f4",
+    "day": 5,
+    "subject": "\"Is dehumidifier water safe to drink?\"",
+    "body": "Hi {{first_name}},\n\nStraight from the bucket? No. The water that condenses on the cold coil is close to distilled, but on its way to you it runs over metal, through a hose and into a tank, where dust settles and bacteria can grow.\n\nTreated properly, it's good drinking water. The guide's treatment chain is simple:\n\n1. Collect it in a covered, screened, food-grade tank.\n2. Filter it through a certified filter.\n3. Disinfect it: boil for one minute, or use unscented bleach exactly as the CDC recommends.\n4. Store it in clean, dated jugs.\n\nThen a lab test (often about $20–$55 for bacteria) confirms your setup works. Repeat it once a season.\n\nThat's the part most water-from-air guides skip. It's a whole chapter in ours: {{sales_link}}\n\nThe Water From Air team"
+   },
+   {
+    "id": "wa-f5",
+    "day": 7,
+    "subject": "Last note about the water station",
+    "body": "Hi {{first_name}},\n\nThis is our last email about it.\n\nIf the story made you think, Water From Air: The Home Water Station is the next step: how to build a small, honest water source at home in one afternoon, make the water safe, and know exactly what to expect in your climate.\n\nIt's {{front_price}} and comes with a 60-day money-back guarantee, so if it isn't for you, you've lost nothing.\n\n{{sales_link}}\n\nEither way, fill a few clean jugs this weekend and write today's date on them. That's layer one, and it's the one that matters most.\n\nThe Water From Air team"
+   }
+  ],
+  "buyer": [
+   {
+    "id": "wa-b1",
+    "day": 0,
+    "subject": "Your Home Water Station guide is here (download inside)",
+    "body": "Hi {{first_name}},\n\nThank you! Here's your guide: {{download_link}}\n\nThe best way to start:\n1. Read Chapters 1–3 tonight. It takes about fifteen minutes.\n2. Open your weather app and find today's dew point. That tells you your zone.\n3. Before you buy a machine, use the checklist in Chapter 4.\n\nAnd please remember the three safety rules: never drink raw water from the machine or tank, never open the machine's sealed cooling system, and keep water away from plugs and cords.\n\nResults vary with your climate and setup. Enjoy the build.\n\nThe Water From Air team"
+   },
+   {
+    "id": "wa-b2",
+    "day": 1,
+    "subject": "Before you buy a dehumidifier, check these 3 things",
+    "body": "Hi {{first_name}},\n\nThree quick checks that make the biggest difference:\n\n· The rating. Since 2019, capacity has been tested at 65°F, so an old \"70-pint\" machine is about a \"50-pint\" machine today. Look for 50 pints under the new rating.\n· Automatic restart. After a power outage, the machine turns itself back on, so your station starts refilling the moment power returns.\n· A continuous drain (ideally a built-in pump). That's what lets the water flow into your tank instead of filling the bucket.\n\nSkip the small, cheap thermoelectric units. They make very little water.\n\nWhich machine did you pick? Hit reply and tell us.\n\nThe Water From Air team"
+   },
+   {
+    "id": "wa-b3",
+    "day": 3,
+    "subject": "The habit that makes it drinking water",
+    "body": "Hi {{first_name}},\n\nTwo things to do once your station is running:\n\n1. Flush the first day. Pour the first 24 hours of water on the garden. New hoses and tanks carry residue.\n2. Treat raw water within 24 hours, every day: filter, then boil or bleach, then into a clean jug with the date on it. About ten minutes, usually in the morning.\n\nThen book your lab test (Chapter 8). Until the result is back, treat the station as a project, not your family's drinking water.\n\nThe Water From Air team"
+   },
+   {
+    "id": "wa-b4",
+    "day": 6,
+    "skipIf": "bought-upsell",
+    "subject": "Want the whole water plan, one day at a time?",
+    "body": "Hi {{first_name}},\n\nYour station is layer three of a complete household water plan. Some people like having the other two layers laid out for them, so we made a workbook.\n\nThe Never-Dry Home is a 30-day workbook: one small task a day to put stored water, a rain barrel, your station and a written blackout plan in place. It includes a field guide (how much to store, the hidden water in your house, a rain barrel build, five ways to make water safe), weekly reviews and logs.\n\nIt's {{upsell_price}}: {{upsell_link}}\n\nThat's the only time we'll mention it.\n\nThe Water From Air team"
+   },
+   {
+    "id": "wa-b5",
+    "day": 14,
+    "subject": "Quick question (one-line reply is perfect)",
+    "body": "Hi {{first_name}},\n\nTwo weeks in. How's your station doing?\n\nIf you've measured a day, hit reply with one line: your zone and your gallons. Something like \"Green, 7 gallons on a muggy Tuesday.\" Or tell us what's not working yet, and we'll help.\n\nWe read every reply, and they help us make the guide better.\n\nThe Water From Air team"
+   }
+  ]
  }
 }

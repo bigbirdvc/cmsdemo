@@ -62,7 +62,7 @@ def share_image(p, out):
     img.save(out, optimize=True)
 
 def seo_tags(p):
-    v = next(iter(p["variants"].values())); desc = (v.get("subhead") or v["headline"]).replace('"', "&quot;")
+    v = next(iter(p["variants"].values())); desc = ((p.get("seo") or {}).get("description") or v.get("subhead") or v["headline"]).replace('"', "&quot;")  # optional per product: seo.description
     url = f'{SITE}/products/{p["slug"]}/'; title = f'{p["name"]} | {v["headline"]}'.replace('"', "&quot;")
     return (f'<meta name="description" content="{desc}">\n<link rel="canonical" href="{url}">\n'
             f'<meta property="og:type" content="product"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">\n'

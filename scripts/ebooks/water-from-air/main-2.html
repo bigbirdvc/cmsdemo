@@ -1,0 +1,311 @@
+<!-- MAIN · Part 2 of 2: parts, build, Purify, Protect, troubleshooting, station card, sources. -->
+
+<section class="chapter" id="ch5">
+  <div class="kicker">Chapter 5</div>
+  <h2 class="ch">Your Parts List</h2>
+  <p class="lead">Everything here is sold at ordinary hardware, camping or home stores. Prices are rough late-2026 ranges and will vary.</p>
+  <table class="t flow">
+    <tr><th style="width:36mm">Part</th><th>What to look for</th><th style="width:22mm">Rough cost</th></tr>
+    <tr><td><strong>Dehumidifier</strong></td><td>50 pints (2019 rating), ENERGY STAR, continuous drain, ideally a built-in pump, automatic restart (Chapter 4).</td><td>$220–$400</td></tr>
+    <tr><td><strong>Drinking-water hose</strong></td><td>A short hose or tubing labeled "drinking water safe" or "lead-free" (often NSF/ANSI 61), sized to your drain port (the manual names the fitting).</td><td>$10–$30</td></tr>
+    <tr><td><strong>Raw-water tank</strong></td><td>A food-grade container with a lid and a spigot near the bottom, big enough for a day's output: 10–15 gallons for humid weather (or two 5–7 gallon tanks you swap). HDPE (number 2), opaque so algae can't grow.</td><td>$15–$70</td></tr>
+    <tr><td><strong>Filter</strong></td><td>A gravity filter or pitcher certified to NSF/ANSI 53 for "cyst reduction," or better, a purifier certified to NSF P231. Check the certification for the exact claims.</td><td>$40–$300</td></tr>
+    <tr><td><strong>Disinfection</strong></td><td>Plain unscented household bleach (5–9%, with disinfection directions on the label) and a dropper; or a pot and a stove; or, optionally, an installed UV system certified to NSF/ANSI 55 Class A.</td><td>$3–$300</td></tr>
+    <tr><td><strong>Clean water jugs</strong></td><td>Two or more food-grade jugs (5–7 gallons) with tight caps and a spigot, for treated water only.</td><td>$15–$30 each</td></tr>
+    <tr><td><strong>Thermometer-hygrometer</strong></td><td>A small digital one that shows temperature and humidity. It turns guesses into numbers.</td><td>$10–$20</td></tr>
+    <tr><td><strong>GFCI protection</strong></td><td>A GFCI outlet (the kind with "test" and "reset" buttons), or a plug-in GFCI adapter if the outlet isn't protected.</td><td>$15–$30</td></tr>
+    <tr><td><strong>Stand and tray</strong></td><td>A sturdy, level stand if your machine drains by gravity, plus a shallow tub or tray for the raw tank to sit in.</td><td>$0–$50</td></tr>
+    <tr><td><strong>Screen and labels</strong></td><td>Fine insect mesh (1/16-inch "no-see-um" screen) and a zip tie for the hose opening; masking tape and a marker for "RAW · DO NOT DRINK" and "DRINKING WATER · date".</td><td>About $8</td></tr>
+  </table>
+  <p>Most builds land somewhere around <strong>$350–$600</strong>, and the dehumidifier is most of that. If you already own a suitable dehumidifier, the rest costs less than a couple of cases of bottled water a month for a year.</p>
+  <div class="box note"><div class="t">Don't use these</div>
+    <ul class="stars">
+      <li>Ordinary garden hose. Many aren't made for drinking water.</li>
+      <li>Containers that ever held chemicals, paint, bleach, pesticides or fuel, even after washing.</li>
+      <li>Milk jugs: hard to seal, and the plastic gets brittle.</li>
+      <li>Clear containers for raw water: light feeds algae.</li>
+    </ul></div>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="kicker">Chapter 6</div>
+  <h2 class="ch">Build It in an Afternoon</h2>
+  <p class="lead">Eight steps. No drilling into the machine, no special tools, and nothing you can't undo.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 600 290" font-family="Nunito,Arial,sans-serif">
+      <defs><linearGradient id="dg-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FE6F2"/><stop offset="1" stop-color="#2B8FB8"/></linearGradient></defs>
+      <rect x="0" y="0" width="600" height="290" rx="14" fill="#F4FBFD"/>
+      <!-- humid air in -->
+      <g stroke="#7CC9D8" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M18 92q16-8 32 0t32 0"/><path d="M18 112q16-8 32 0t32 0"/><path d="M18 132q16-8 32 0t32 0"/></g>
+      <text x="14" y="156" font-size="10.5" font-weight="800" fill="#0E4766">HUMID AIR IN</text>
+      <!-- machine on shelf -->
+      <rect x="92" y="62" width="96" height="120" rx="12" fill="#fff" stroke="#0E4766" stroke-width="2.5"/>
+      <g stroke="#9DB9C4" stroke-width="2"><path d="M104 80h72M104 90h72M104 100h72"/></g>
+      <rect x="112" y="120" width="56" height="24" rx="5" fill="#E8F8FB" stroke="#0E4766" stroke-width="1.5"/><text x="140" y="136" font-size="9" font-weight="800" text-anchor="middle" fill="#0E4766">50 PINT</text>
+      <circle cx="183" cy="160" r="5" fill="#2B8FB8" stroke="#0E4766" stroke-width="1.5"/>
+      <rect x="84" y="182" width="112" height="10" rx="3" fill="#C9A87A"/><path d="M94 192v40M186 192v40" stroke="#C9A87A" stroke-width="6"/>
+      <g stroke="#B7791F" stroke-width="2" fill="none" stroke-linecap="round"><path d="M120 54q6-10 0-20"/><path d="M140 54q6-10 0-20"/><path d="M160 54q6-10 0-20"/></g>
+      <text x="140" y="22" font-size="10" font-weight="800" text-anchor="middle" fill="#B7791F">DRIER AIR OUT</text>
+      <!-- GFCI -->
+      <rect x="40" y="200" width="26" height="36" rx="4" fill="#fff" stroke="#0E4766" stroke-width="1.5"/><rect x="46" y="208" width="14" height="5" rx="1" fill="#C2563A"/><rect x="46" y="222" width="14" height="5" rx="1" fill="#0E4766"/>
+      <path d="M66 218q20 0 30-30" stroke="#555" stroke-width="2" fill="none"/><text x="53" y="252" font-size="9.5" font-weight="800" text-anchor="middle" fill="#0E4766">GFCI</text>
+      <!-- hose -->
+      <path d="M188 160q40 0 46 40t18 24" stroke="#2B8FB8" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- raw tank -->
+      <rect x="236" y="214" width="70" height="60" rx="8" fill="#E9EEF0" stroke="#0E4766" stroke-width="2.5"/>
+      <rect x="240" y="236" width="62" height="34" rx="5" fill="url(#dg-w)" opacity=".85"/>
+      <rect x="232" y="208" width="78" height="9" rx="3" fill="#0E4766"/>
+      <path d="M252 208v-6" stroke="#2B8FB8" stroke-width="5"/>
+      <!-- arrow to filter -->
+      <path d="M314 244h40" stroke="#B7791F" stroke-width="2.5" marker-end="url(#ar)"/>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B7791F"/></marker></defs>
+      <!-- filter -->
+      <rect x="362" y="176" width="54" height="44" rx="6" fill="#fff" stroke="#0E4766" stroke-width="2.5"/><rect x="362" y="222" width="54" height="50" rx="6" fill="#E8F8FB" stroke="#0E4766" stroke-width="2.5"/>
+      <path d="M380 196v18M398 196v18" stroke="#9DB9C4" stroke-width="5" stroke-linecap="round"/>
+      <path d="M424 244h30" stroke="#B7791F" stroke-width="2.5" marker-end="url(#ar)"/>
+      <!-- disinfect: pot + drop -->
+      <path d="M462 230h50v26q0 10-10 10h-30q-10 0-10-10z" fill="#fff" stroke="#0E4766" stroke-width="2.5"/><path d="M456 230h62" stroke="#0E4766" stroke-width="2.5"/>
+      <g stroke="#C2563A" stroke-width="2" fill="none"><path d="M474 280q3-6 0-10M487 280q3-6 0-10M500 280q3-6 0-10"/></g>
+      <path d="M520 244h22" stroke="#B7791F" stroke-width="2.5" marker-end="url(#ar)"/>
+      <!-- clean jug -->
+      <path d="M548 200h36v10l6 8v50q0 6-6 6h-36q-6 0-6-6v-50l6-8z" fill="#BFE9F2" stroke="#0E4766" stroke-width="2.5"/><rect x="556" y="190" width="20" height="10" rx="2" fill="#0E4766"/>
+      <!-- labels -->
+      <g font-size="10.5" font-weight="800" fill="#0E4766" text-anchor="middle">
+        <text x="140" y="252">1 · MACHINE</text><text x="271" y="287">2 · RAW TANK</text><text x="389" y="168">3 · FILTER</text><text x="487" y="222">4 · DISINFECT</text><text x="594" y="180" text-anchor="end">5 · CLEAN JUG</text></g>
+    </svg>
+    <figcaption>The station: (1) the machine breathes fresh humid air and drains through a drinking-water hose into (2) a covered, screened raw-water tank. Within 24 hours, the water is (3) filtered, (4) disinfected and (5) stored in a clean, dated jug.</figcaption>
+  </figure>
+  <h3>Step 1 · Pick the spot</h3>
+  <p>The best spot has a steady supply of humid air, a roof overhead and a GFCI outlet nearby. A screened porch, an attached garage with the door cracked open, an enclosed patio or a utility room with an open window all work well. Most dehumidifiers are made for indoor use, so keep yours out of rain and direct sun. Avoid air-conditioned rooms: your air conditioner is already drying that air, and the two machines would just fight each other. Leave about 18 inches of space around the machine so air can flow freely.</p>
+  <h3>Step 2 · Clean everything that will touch water</h3>
+  <p>Wash the raw tank, its lid and your clean jugs with dish soap, then rinse. Sanitize them the CDC way: mix 1 teaspoon of unscented household bleach into 1 quart of water, pour it in, cap and shake so it touches every inside surface, wait at least 30 seconds, pour it out and let everything air-dry. Run some of the same solution through the hose, too.</p>
+  <h3>Step 3 · Set up the machine</h3>
+  <p>Set the machine level. If it has a built-in pump, it can sit on the floor next to the tank. If it drains by gravity, put it on a sturdy shelf or stand so that its drain port is clearly <em>higher</em> than the top of the tank. Water only runs downhill.</p>
+  <h3>Step 4 · Attach the hose</h3>
+  <p>Follow your manual to connect the hose to the continuous-drain port or the pump outlet. Usually you remove a small cap inside the bucket area and thread the hose on. Keep the hose as short as you can. For gravity draining it must slope downward the whole way: no loops, kinks or uphill sections, or water will back up into the bucket and the machine will stop.</p>
+  <h3>Step 5 · Prepare the raw tank</h3>
+  <p>Cut a hole in the tank's lid just big enough for the hose. Cover the gap around the hose with fine mesh and a zip tie, so insects and dust can't get in. Push the hose in so its end hangs about two inches <em>above</em> the full mark, never down in the water: that gap keeps standing water from creeping back up the hose. Label the tank in big letters: <strong>RAW · DO NOT DRINK</strong>. Stand it in a shallow tub or tray, lower than every plug and cord. The machine can't tell when your tank is full, so in humid weather empty it morning and evening, or use a tank that holds a full day.</p>
+  <h3>Step 6 · Switch it on</h3>
+  <p>Plug the machine into a GFCI outlet, with the cord well away from the tank. Set it to continuous mode (or the lowest humidity setting), with the fan on high. Check the manual to confirm automatic restart is on, and check the bucket-full sensor isn't tripped.</p>
+  <h3>Step 7 · Flush the first day</h3>
+  <p>A new machine, hose and tank can carry manufacturing dust and residue. Let the station run for 24 hours and pour that first batch on the garden.</p>
+  <h3>Step 8 · Measure and log</h3>
+  <p>Mark gallon lines on the outside of the tank with a measuring jug and a marker. Each day, write down the date, temperature, humidity and gallons collected. After a week you'll know your station better than any chart could tell you. And from now on, raw water gets treated within 24 hours (Chapter 7).</p>
+</section>
+
+<!-- ============ PART 3 ============ -->
+<section class="sky opener">
+  <div class="frame"></div><div class="sun"></div>
+  <div class="inner">
+    <div class="num">Part three</div>
+    <div class="bigL">Purify</div>
+    <h2>Make every drop safe</h2>
+    <div class="lede">Water from air starts out almost pure. Keeping it that way takes a filter, a disinfectant and a habit.</div>
+    <div class="parts">7 · The treatment chain · 8 · Test it, keep it clean</div>
+  </div>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="kicker">Chapter 7</div>
+  <h2 class="ch">Make It Safe to Drink</h2>
+  <p class="lead">The water that condenses on a cold coil is close to distilled water. The trouble starts a second later.</p>
+  <p>On its way to you, the water runs over the coil and drip pan, through a hose and into a tank. Dust and mold spores settle on those surfaces, a slimy film of bacteria (biofilm) can grow wherever water sits, and metal parts can add traces of metal. That's why health experts warn against drinking from a dehumidifier bucket, and why we never do. Treated properly, though, it becomes good drinking water.</p>
+  <h3>The treatment chain</h3>
+  <ol class="steps">
+    <li><strong>Collect clean.</strong> Covered, screened, food-grade raw tank. Treat within 24 hours; don't let raw water sit in the heat.</li>
+    <li><strong>Filter.</strong> Draw the raw water from the tank's spigot (or pour from a small swap tank) through your certified filter into a clean container.</li>
+    <li><strong>Disinfect.</strong> Boil, add bleach or use certified UV, exactly as below.</li>
+    <li><strong>Store.</strong> Into a clean, labeled, dated jug (Chapter 9).</li>
+  </ol>
+  <p>Most families do this once a day, in the morning (twice in very humid weather, so the raw tank never fills). It takes about ten minutes, plus the waiting time if you use bleach.</p>
+  <h3>What filters can and can't do</h3>
+  <table class="t">
+    <tr><th>Filter type</th><th style="width:22mm">Parasites</th><th style="width:22mm">Bacteria</th><th style="width:22mm">Viruses</th></tr>
+    <tr><td>1 micron or smaller, "cyst reduction" (NSF/ANSI 53 or 58)</td><td>Yes</td><td>Partly</td><td>No</td></tr>
+    <tr><td>0.3 micron or smaller</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+    <tr><td>Reverse osmosis</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Purifier certified to NSF P231</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  </table>
+  <p class="small">Based on the CDC's guide to drinking water treatment. Certifications are listed contaminant by contaminant, so read the label for what yours actually covers.</p>
+  <p>Ordinary filters don't stop viruses, so <strong>always disinfect after filtering</strong>, unless you're using a certified P231 purifier exactly as directed. Filtering first also helps disinfection work, because clear water treats far better than cloudy water.</p>
+  <h3>Three ways to disinfect</h3>
+  <div class="box try"><div class="t">1 · Boil (the surest way)</div>
+    <p>Bring the filtered water to a rolling boil for <strong>1 minute</strong> (3 minutes above 6,500 feet). Let it cool covered, then pour into a clean jug. Boiled water can taste flat: pour it back and forth between two clean containers a few times and it brightens up.</p></div>
+  <div class="box science"><div class="t">2 · Unscented household bleach</div>
+    <table class="t" style="margin:1mm 0 2mm">
+      <tr><th>Per gallon</th><th>6% bleach</th><th>8.25% bleach</th></tr>
+      <tr><td>Clear water</td><td>8 drops (about ⅛ tsp)</td><td>6 drops</td></tr>
+      <tr><td>Cloudy water (filter first if you can)</td><td>16 drops</td><td>12 drops</td></tr>
+    </table>
+    <p>Stir, then wait at least <strong>30 minutes</strong>. A faint chlorine smell afterward is normal and means it worked. No smell at all? Add the same dose again and wait 15 more minutes. Use only plain, unscented bleach whose label gives disinfection directions: never scented, color-safe or "splash-less" products, and never pool chemicals.</p></div>
+  <div class="box note"><div class="t">3 · Certified UV (optional)</div>
+    <p>An installed UV system certified to NSF/ANSI 55 Class A treats clear water as it flows through, as long as the lamp is clean and in date. For most families, boiling or bleach is simpler and cheaper.</p></div>
+  <div class="box warn"><div class="t">Water you can't fix</div>
+    <p>If water smells of fuel or chemicals, or may have touched floodwater, don't use it. Boiling, bleach and ordinary filters don't remove chemicals. The same goes for anything with a strange color, oily film or growth you can see.</p></div>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="kicker">Chapter 8</div>
+  <h2 class="ch">Test It, Then Keep It Clean</h2>
+  <p class="lead">A lab test tells you your setup works. A simple cleaning habit keeps it working.</p>
+  <h3>Test before regular drinking</h3>
+  <p>Before your family drinks from the station day to day, send a sample of your <em>treated</em> water to a state-certified drinking water laboratory. Ask for:</p>
+  <ul class="stars">
+    <li><strong>Total coliform and E. coli</strong>: shows whether your treatment and handling are working. Often about $20–$55.</li>
+    <li><strong>Lead and copper</strong>: shows whether your machine, hose and fittings are adding metals.</li>
+  </ul>
+  <p>To find a lab, call your county health department or search for your state's list of certified drinking water laboratories (the EPA links to every state's list). The lab gives you a clean sample bottle and instructions. Follow them exactly, because a careless sample can give a false result.</p>
+  <p><strong>Test again</strong> at the start of each season you run the station, after any repair, after replacing the hose or tank, and any time the water's taste, smell or color changes.</p>
+  <div class="box warn avoid"><div class="t">If lead or copper comes back high</div>
+    <p>No level of lead is known to be safe. Treat <strong>lead at 10 parts per billion or more</strong> (the action level the EPA is bringing in for city water) or <strong>copper above 1.3 parts per million</strong> as a stop sign, and be stricter still with young children or anyone pregnant in the house. Stop drinking the station water, swap the hose and fittings for lead-free, drinking-water-rated parts, and retest. Still high? The machine is the source: add a filter certified to NSF/ANSI 53 for lead, or reverse osmosis certified to NSF/ANSI 58, or keep that water for non-drinking uses.</p></div>
+  <h3>The cleaning schedule</h3>
+  <table class="t">
+    <tr><th style="width:30mm">How often</th><th>What to do</th></tr>
+    <tr><td><strong>Every day</strong></td><td>Treat the raw water within 24 hours. Glance at the hose and screen.</td></tr>
+    <tr><td><strong>Every week</strong></td><td>Empty the raw tank, wash it and its lid with dish soap, rinse well. Check the screen for holes.</td></tr>
+    <tr><td><strong>Every 2 weeks</strong></td><td>Clean the machine's air filter as the manual says. A dusty filter means less air, less water and dirtier water. Clean only what the manual allows: the coil and sealed cooling system stay closed. A musty smell that won't go away means service or replace the machine.</td></tr>
+    <tr><td><strong>Every month</strong></td><td>Sanitize the raw tank, lid and hose with 1 teaspoon of unscented bleach per quart of water (Chapter 6, Step 2), then let them air-dry.</td></tr>
+    <tr><td><strong>Every season</strong></td><td>Lab test. Check the hose for cracks or cloudiness and replace it if in doubt. Replace filter cartridges on the maker's schedule.</td></tr>
+    <tr><td><strong>Off-season</strong></td><td>Empty and sanitize everything, dry it fully, and store the hose dry. When you restart, flush the first day again.</td></tr>
+  </table>
+</section>
+
+<!-- ============ PART 4 ============ -->
+<section class="sky opener">
+  <div class="frame"></div><div class="sun"></div>
+  <div class="inner">
+    <div class="num">Part four</div>
+    <div class="bigL">Protect</div>
+    <h2>Keep it ready</h2>
+    <div class="lede">Clean storage, an honest power plan and a short list of fixes, so the station is there when you need it.</div>
+    <div class="parts">9 · Storage · 10 · Power · 11 · Fixes</div>
+  </div>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="kicker">Chapter 9</div>
+  <h2 class="ch">Store It Right</h2>
+  <p class="lead">Your station is a refill, not a reservoir. The water it makes becomes your stored supply.</p>
+  <h3>The two-tank rule</h3>
+  <p>Raw water and clean water never share a container, a scoop or a funnel. Use one color or label for raw ("RAW · DO NOT DRINK") and another for clean ("DRINKING WATER · date"). If you're ever unsure which is which, treat it again.</p>
+  <h3>Storing treated water</h3>
+  <ul class="stars">
+    <li>Use clean, sanitized, food-grade jugs with tight caps (Chapter 6, Step 2).</li>
+    <li>Label each jug "DRINKING WATER" with the date you filled it.</li>
+    <li>Keep jugs somewhere cool (about 50–70°F) and dark, away from sunlight, gasoline, paint and pesticides.</li>
+    <li>Pour from a spigot, or use a clean scoop. Never dip hands or cups into a jug.</li>
+    <li>Replace self-filled water every six months. Use the old water for cooking or the garden, and refill fresh from the station.</li>
+    <li>Choose jug sizes you can lift: water weighs about 8.3 pounds a gallon, so a full 7-gallon jug is nearly 60 pounds.</li>
+  </ul>
+  <h3>How much to keep</h3>
+  <table class="t">
+    <tr><th>People</th><th>3 days (minimum)</th><th>2 weeks (better)</th></tr>
+    <tr><td>1</td><td>3 gallons</td><td>14 gallons</td></tr>
+    <tr><td>2</td><td>6 gallons</td><td>28 gallons</td></tr>
+    <tr><td>4</td><td>12 gallons</td><td>56 gallons</td></tr>
+    <tr><td>6</td><td>18 gallons</td><td>84 gallons</td></tr>
+  </table>
+  <p>Store more for hot weather, pregnancy, nursing, illness and pets. A working station makes the two-week goal much easier: you can build it up a few gallons at a time through the humid season, and keep it fresh by rotating.</p>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="kicker">Chapter 10</div>
+  <h2 class="ch">Power, Costs and Blackouts</h2>
+  <p class="lead">Water from air runs on electricity. Know what it costs, and have a plan for when the power is gone.</p>
+  <h3>What it costs to run</h3>
+  <p>A typical 50-pint machine draws about 500 watts while it runs. Running nonstop for 24 hours, that's about 12 kilowatt-hours. At the 2026 national average of about 18 cents per kilowatt-hour, that's roughly <strong>$2.20 a day</strong>, though your rate may be higher or lower. Divide by what you collect: in the <span class="zone g">Green</span> zone (about 6–12 gallons a day) that's roughly 20–35¢ a gallon, and in the <span class="zone y">Yellow</span> zone (about 2–6 gallons) roughly 35¢–$1.10.</p>
+  <p>On a normal day, city tap water costs far less. The station isn't here to replace your tap. It's your drinking water when the tap is off or unsafe, and a way to keep your stored jugs full. Run it in the humid season and before storm season, and switch it off when the jugs are full.</p>
+  <h3>When the power goes out</h3>
+  <p>No power, no water from air. Here are your options, honestly ranked:</p>
+  <ul class="stars">
+    <li><strong>Stored water first.</strong> Your jugs carry you through the first days, power or not.</li>
+    <li><strong>A generator.</strong> A 500-watt machine is a light load for most portable generators. Safety is everything: generators go <strong>outdoors only</strong>, at least 20 feet from doors, windows and vents, never in a garage, porch or shed, even with the door open. Install battery carbon monoxide alarms inside. Use a heavy-duty outdoor cord, and never connect a generator to your home's wiring without a transfer switch installed by an electrician.</li>
+    <li><strong>Batteries and solar</strong> help only a little: a 1,000-watt-hour power station runs the machine for under two hours, and solar is weakest on the stormy days you need it most.</li>
+  </ul>
+  <div class="box try"><div class="t">Before a storm</div>
+    <ul class="check">
+      <li>Fill and date every clean jug. Fill the bathtub for flushing (not drinking).</li>
+      <li>Empty and clean the raw tank, check the hose and screen, and confirm automatic restart is on.</li>
+      <li>If flooding is possible, move the machine and tank up high.</li>
+      <li>Check the bleach, the filter, safely stored generator fuel and the CO alarm batteries.</li>
+    </ul></div>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="kicker">Chapter 11</div>
+  <h2 class="ch">Troubleshooting</h2>
+  <p class="lead">Most problems come down to air, temperature, cleanliness or a hose that doesn't slope downhill.</p>
+  <table class="t tight">
+    <tr><th style="width:44mm">Problem</th><th>Likely cause and fix</th></tr>
+    <tr><td><strong>Little or no water</strong></td><td>Air too dry or too cool (check your thermometer-hygrometer); room air already dried out (move it where fresh humid air flows); humidity setting too high (choose continuous); dirty air filter.</td></tr>
+    <tr><td><strong>Frost or ice on the coil</strong></td><td>It's below about 60°F. Let the auto-defrost work, or move the station somewhere warmer.</td></tr>
+    <tr><td><strong>It switches off on hot afternoons</strong></td><td>Above its maximum temperature (often around 90°F). Shade it, improve airflow, or let it work mainly at night.</td></tr>
+    <tr><td><strong>Bucket fills, hose stays dry</strong></td><td>Gravity hose isn't sloping down all the way, is kinked, or the drain cap is still in place. Check the manual's drain setup.</td></tr>
+    <tr><td><strong>Machine stops with "bucket full"</strong></td><td>Water backing up; the hose end is under water in the tank. Restore the air gap.</td></tr>
+    <tr><td><strong>Slime in the tank or hose</strong></td><td>Raw water sitting too long. Wash and sanitize everything, and treat raw water within 24 hours from now on.</td></tr>
+    <tr><td><strong>Musty smell</strong></td><td>Dirty filter or tank, or mold inside the machine. Clean what the manual allows. If it persists, service or replace the machine.</td></tr>
+    <tr><td><strong>Plastic taste</strong></td><td>The hose or jug isn't food-grade or drinking-water-safe. Replace it.</td></tr>
+    <tr><td><strong>Strong chlorine taste</strong></td><td>Too much bleach or not enough waiting. Recheck the drop chart, let it stand uncovered in a clean pitcher for a while, or pour it between clean containers.</td></tr>
+    <tr><td><strong>GFCI keeps tripping</strong></td><td>Moisture near the plug or cord, or a fault in the machine. Unplug it, dry everything, and have it checked before using it again.</td></tr>
+    <tr><td><strong>Lab test fails</strong></td><td>Don't drink it. Coliform: sanitize the whole chain, review Chapter 7 and retest; still positive, replace the hose and tank. Lead or copper: follow the box in Chapter 8.</td></tr>
+    <tr><td><strong>Raw tank overflowing</strong></td><td>The machine is making more than the tank holds. Empty it twice a day or move up to a 10–15 gallon tank, kept in its tray.</td></tr>
+  </table>
+</section>
+
+<section class="chapter" id="ch12">
+  <div class="kicker">Chapter 12</div>
+  <h2 class="ch">Your Station Card</h2>
+  <p class="lead">Print this page and tape it near the machine. It's the whole guide in one glance.</p>
+  <div class="dawncard station">
+    <h3>The Home Water Station</h3>
+    <div class="row"><div class="L">1</div><div><div class="w">Pull</div><div class="d">Fresh humid air · GFCI outlet · continuous mode · hose slopes down · air gap above the water · "RAW · DO NOT DRINK"</div></div></div>
+    <div class="row"><div class="L">2</div><div><div class="w">Purify</div><div class="d">Within 24 hours: filter (NSF 53 or P231) → boil 1 minute, or 8 drops of 6% unscented bleach per gallon (6 drops of 8.25%), wait 30 minutes</div></div></div>
+    <div class="row"><div class="L">3</div><div><div class="w">Protect</div><div class="d">Clean, dated jugs · 1 gallon per person per day · rotate every 6 months · generator 20+ feet outside · lab test each season</div></div></div>
+    <div class="row"><div class="L" style="font-size:16pt">✓</div><div><div class="w">Clean</div><div class="d">Daily: treat raw water · Weekly: wash the tank · Every 2 weeks: air filter · Monthly: sanitize tank and hose</div></div></div>
+    <div class="foot">Green zone: about 6–12 gallons a day · Yellow: about 2–6 · Red: store and catch first</div>
+  </div>
+  <div class="field" style="margin-top:6mm"><b>My zone (summer)</b><i></i><b>My station's best day so far</b><i></i></div>
+  <div class="field"><b>Lab test date</b><i></i><b>Next test due</b><i></i></div>
+</section>
+
+<section class="chapter">
+  <div class="kicker">Your plan</div>
+  <h2 class="ch">Three layers, one household</h2>
+  <p class="lead">The station is one layer of a complete household water plan. Each layer covers the gap the others leave.</p>
+  <table class="t">
+    <tr><th style="width:24mm">Layer</th><th>What</th><th style="width:48mm">Covers</th></tr>
+    <tr><td><strong>1 · Store</strong></td><td>Dated drinking water: 3 days minimum, 2 weeks better.</td><td>The first days of any emergency, power or no power.</td></tr>
+    <tr><td><strong>2 · Catch</strong></td><td>Rain barrel or filled bathtub for flushing, washing and cleaning.</td><td>Most household water use. Saves drinking water for drinking.</td></tr>
+    <tr><td><strong>3 · Make</strong></td><td>Your water station.</td><td>Refilling layer 1 whenever there's power and humid air.</td></tr>
+  </table>
+  <h3>Your layer checklist</h3>
+  <div class="two">
+    <ul class="check">
+      <li>Gallons needed for 3 days: ______</li>
+      <li>Gallons needed for 2 weeks: ______</li>
+      <li>Jugs filled, labeled and dated</li>
+      <li>Rotation date on the calendar (every 6 months)</li>
+      <li>Unscented bleach and a dropper on the shelf</li>
+      <li>Water heater: I know how to drain it safely</li>
+    </ul>
+    <ul class="check">
+      <li>Bathtub-filling plan for storms</li>
+      <li>Rain barrel, screened, if allowed where I live</li>
+      <li>Station built, flushed and logging</li>
+      <li>Lab test done; next one booked</li>
+      <li>Generator spot marked 20+ feet from the house</li>
+      <li>Everyone at home knows the two-tank rule</li>
+    </ul>
+  </div>
+  <div class="box science"><div class="t">Good to know</div>
+    <p>Rain barrels are legal in every state, but a few set limits. Colorado, for example, allows two barrels with up to 110 gallons in total, for outdoor use. Rainwater, like water from your station, needs filtering and disinfecting before anyone drinks it. Check your state and local rules before you set one up.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="kicker">Notes</div>
+  <h2 class="ch">Sources and safety notes</h2>
+  <p class="small">Emergency water rules: CDC, "How to Make Water Safe in an Emergency" and "How to Create an Emergency Water Supply"; EPA, "Emergency Disinfection of Drinking Water"; FEMA Ready.gov, "Water"; CDC, "How to Find Clean Water in an Emergency." Filters and treatment: CDC, "A Guide to Drinking Water Treatment and Sanitation for Backcountry and Travel Use"; NSF, standards for water treatment systems (NSF/ANSI 42, 53, 55, 58 and NSF P231). Testing: EPA, certification of laboratories for drinking water; state health departments. Generators: CDC and the US Consumer Product Safety Commission. Refrigerant rules: EPA, Section 608 of the Clean Air Act.</p>
+  <p class="small">Dehumidifier ratings and efficiency: ENERGY STAR, dehumidifier testing and capacity, and key efficiency criteria; US Department of Energy test procedure (2019). Manufacturer specifications for typical 50-pint models (late 2026). Operating temperatures: manufacturers' manuals and support pages. Electricity prices: US Energy Information Administration, Short-Term Energy Outlook (2026). Water from air research: DARPA, Atmospheric Water Extraction program; NATO STO-MP-SAS-165 proceedings; peer-reviewed reviews of atmospheric water harvesting; Calvin College senior design report "Water from Air" (2012); thesis comparing vapor-compression and thermoelectric prototypes. The output and cost ranges in Chapters 2, 3 and 10 are the author's estimates from these sources.</p>
+  <div class="divider"></div>
+  <p class="small">This guide is for general information and emergency preparedness. It isn't professional engineering, electrical, plumbing, medical or public-health advice, and it can't account for every machine, home or water condition. Follow your equipment manuals and local codes, and follow local officials' instructions during any emergency. Water you collect must be treated as described, and tested by a certified laboratory before regular drinking. Results vary with climate, equipment, maintenance and care. If you're unsure about any electrical work, use a licensed electrician.</p>
+</section>
